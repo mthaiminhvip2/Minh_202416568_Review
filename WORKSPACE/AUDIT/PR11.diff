@@ -1,0 +1,1005 @@
+diff --git a/backend/app/handovers/service.py b/backend/app/handovers/service.py
+index 6fed0ee..1df3bea 100644
+--- a/backend/app/handovers/service.py
++++ b/backend/app/handovers/service.py
+@@ -1,8 +1,4 @@
+-"""Nghiệp vụ bàn giao (doc 8.15).
+-
+-Thứ tự kiểm tra: 404 -> 403 -> 409. Hoàn thành và hủy bàn giao đổi trạng thái của cả bài,
+-yêu cầu và bàn giao trong cùng transaction, khóa bài trước rồi mới khóa bàn giao.
+-"""
++"""Nghiệp vụ bàn giao (doc 8.15)."""
+ from datetime import datetime, timezone
+ 
+ from psycopg import Connection
+@@ -11,6 +7,7 @@ from app.core.errors import ApiError, field_error
+ from app.core.schemas import paged
+ from app.handovers import repository
+ from app.handovers.schemas import HandoverUpdateRequest, HistoryQuery
++from app.notifications.service import notify
+ from app.posts import repository as posts_repo
+ from app.posts.service import POST_NOT_FOUND
+ from app.receive_requests import repository as requests_repo
+@@ -38,6 +35,15 @@ def _get(conn: Connection, handover_id: int) -> dict:
+     return handover
+ 
+ 
++def _format_handover_detail(method: str, m_time: datetime | None, m_loc: str | None) -> str:
++    parts = ["nhận trực tiếp" if method == "direct" else "giao hàng"]
++    if m_time is not None:
++        parts.append(m_time.astimezone().strftime("%H:%M %d/%m/%Y"))
++    if m_loc:
++        parts.append(f"tại {m_loc}")
++    return " - ".join(parts)
++
++
+ def get_post_handover(conn: Connection, user: dict, post_id: int) -> dict:
+     if posts_repo.get_brief(conn, post_id) is None:
+         raise ApiError(404, POST_NOT_FOUND)
+@@ -72,18 +78,34 @@ def update_handover(conn: Connection, user: dict, handover_id: int, data: Handov
+             raise ApiError(409, NOT_PENDING)
+         changes = data.model_dump(exclude_unset=True)
+         new_time = changes.get("meeting_time")
+-        # Doc: "nếu thay đổi thì không nằm trong quá khứ" -> gửi lại đúng giờ cũ thì vẫn nhận.
+         if new_time is not None and new_time != handover["meeting_time"] and new_time < datetime.now(timezone.utc):
+             raise field_error("meetingTime", PAST_TIME)
+         repository.update(conn, handover_id, changes)
++
++        changed = any(changes.get(k) != handover.get(k) for k in changes)
++        if changed:
++            post = posts_repo.get_brief(conn, handover["post_id"], include_deleted=True)
++            final_method = changes.get("receive_method", handover["receive_method"])
++            final_time = changes.get("meeting_time", handover["meeting_time"])
++            final_loc = changes.get("meeting_location", handover["meeting_location"])
++            detail = _format_handover_detail(final_method, final_time, final_loc)
++            if post is not None:
++                notify(
++                    conn,
++                    user_id=handover["receiver_id"],
++                    notif_type="handover_updated",
++                    message=f'Thông tin bàn giao "{post["title"]}" đã thay đổi: {detail}',
++                    actor_id=user["id"],
++                    post_id=post["id"],
++                    handover_id=handover_id,
++                )
+     return repository.get(conn, handover_id)
+ 
+ 
+ def _lock_for_finish(conn: Connection, handover_id: int) -> tuple[dict, dict, dict]:
+-    """Khóa bài -> bàn giao, đọc yêu cầu được chọn. Trả (bàn giao, bài, yêu cầu)."""
+     current = _get(conn, handover_id)
+     post = posts_repo.lock(conn, current["post_id"], include_deleted=True)
+-    handover = repository.lock(conn, handover_id)  # đọc lại sau khi đã khóa bài
++    handover = repository.lock(conn, handover_id)
+     request = requests_repo.get_brief(conn, handover["request_id"])
+     return handover, post, request
+ 
+@@ -100,15 +122,40 @@ def complete_handover(conn: Connection, user: dict, handover_id: int) -> dict:
+             raise ApiError(403, NOT_GIVER_COMPLETE)
+         if not _can_finish(handover, post, request):
+             raise ApiError(409, NOT_PENDING)
++
++        pending_reqs = conn.execute(
++            "SELECT id, requester_id FROM receive_requests WHERE post_id = %s AND status = 'pending'",
++            (post["id"],),
++        ).fetchall()
++
+         repository.set_status(conn, handover_id, "completed")
+         posts_repo.set_status(conn, post["id"], "given")
+         requests_repo.reject_all_pending(conn, post["id"], GIVEN_REASON)
++
++        notify(
++            conn,
++            user_id=handover["receiver_id"],
++            notif_type="handover_completed",
++            message=f'Bàn giao "{post["title"]}" đã hoàn thành. Hãy đánh giá người cho!',
++            actor_id=user["id"],
++            post_id=post["id"],
++            handover_id=handover_id,
++        )
++        for req in pending_reqs:
++            notify(
++                conn,
++                user_id=req["requester_id"],
++                notif_type="request_rejected",
++                message=f'Yêu cầu nhận "{post["title"]}" đã bị từ chối. Lý do: {GIVEN_REASON}',
++                actor_id=user["id"],
++                post_id=post["id"],
++                request_id=req["id"],
++            )
+     return {"handover": repository.get(conn, handover_id), "post": posts_repo.get_detail(conn, post["id"])}
+ 
+ 
+ def cancel_handover(conn: Connection, user: dict, handover_id: int) -> dict:
+-    """Doc 8.15 (US9.4): bàn giao -> cancelled, yêu cầu được chọn -> cancelled, bài -> available.
+-    Các yêu cầu khác vẫn chờ để chủ bài xét tiếp."""
++    """Doc 8.15 (US9.4): bàn giao -> cancelled, yêu cầu được chọn -> cancelled, bài -> available."""
+     with conn.transaction():
+         handover, post, request = _lock_for_finish(conn, handover_id)
+         if not _is_party(handover, user):
+@@ -119,6 +166,17 @@ def cancel_handover(conn: Connection, user: dict, handover_id: int) -> dict:
+         repository.set_status(conn, handover_id, "cancelled")
+         requests_repo.cancel_accepted(conn, request["id"], cancelled_by)
+         posts_repo.set_status(conn, post["id"], "available")
++
++        other_user_id = handover["receiver_id"] if user["id"] == handover["giver_id"] else handover["giver_id"]
++        notify(
++            conn,
++            user_id=other_user_id,
++            notif_type="handover_cancelled",
++            message=f'{user["full_name"]} đã hủy bàn giao "{post["title"]}"',
++            actor_id=user["id"],
++            post_id=post["id"],
++            handover_id=handover_id,
++        )
+     return {
+         "handover": repository.get(conn, handover_id),
+         "request": requests_repo.get(conn, request["id"]),
+@@ -130,4 +188,4 @@ def list_history(conn: Connection, user: dict, query: HistoryQuery) -> dict:
+     items, total = repository.list_history(
+         conn, user["id"], role=query.role, limit=query.limit, offset=query.offset
+     )
+-    return paged(items, total, query)
++    return paged(items, total, query)
+\ No newline at end of file
+diff --git a/backend/app/main.py b/backend/app/main.py
+index 0f8cf91..8c15779 100644
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -18,6 +18,7 @@ from app.core.config import get_settings
+ from app.core.db import close_pool, get_conn, open_pool
+ from app.core.errors import catch_unexpected_errors, register_exception_handlers
+ from app.handovers.router import router as handovers_router
++from app.notifications.router import router as notifications_router
+ from app.posts.router import router as posts_router
+ from app.receive_requests.router import router as requests_router
+ from app.users.router import router as users_router
+@@ -34,8 +35,6 @@ async def lifespan(app: FastAPI):
+ 
+ app = FastAPI(title="Group 8 API", version="0.2.0", lifespan=lifespan, redoc_url=None)
+ 
+-# Thứ tự quan trọng: middleware thêm sau nằm ngoài. CORS phải bọc ngoài middleware bắt lỗi
+-# để cả phản hồi lỗi 500 cũng có header CORS.
+ app.middleware("http")(catch_unexpected_errors)
+ app.add_middleware(
+     CORSMiddleware,
+@@ -52,10 +51,11 @@ app.include_router(categories_router)
+ app.include_router(posts_router)
+ app.include_router(requests_router)
+ app.include_router(handovers_router)
++app.include_router(notifications_router)
+ 
+ 
+ @app.get("/api/health", tags=["health"])
+ def health(conn: Annotated[Connection, Depends(get_conn)]):
+     """Kiểm tra server và kết nối database."""
+     conn.execute("SELECT 1")
+-    return {"status": "ok", "database": "ok"}
++    return {"status": "ok", "database": "ok"}
+\ No newline at end of file
+diff --git a/backend/app/notifications/__init__.py b/backend/app/notifications/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/backend/app/notifications/repository.py b/backend/app/notifications/repository.py
+new file mode 100644
+index 0000000..7f8800b
+--- /dev/null
++++ b/backend/app/notifications/repository.py
+@@ -0,0 +1,104 @@
++"""Truy cập bảng notifications."""
++from psycopg import Connection
++
++_SELECT = """
++    SELECT n.id, n.user_id, n.type, n.message, n.post_id, n.request_id, n.handover_id, n.review_id,
++           n.is_read, n.read_at, n.created_at,
++           u.id AS actor_id, u.full_name AS actor_full_name
++    FROM notifications n
++    LEFT JOIN users u ON u.id = n.actor_id
++"""
++
++
++def _nest(row: dict) -> dict:
++    item = {k: v for k, v in row.items() if not k.startswith("actor_")}
++    item["actor"] = (
++        {"id": row["actor_id"], "full_name": row["actor_full_name"]}
++        if row["actor_id"] is not None
++        else None
++    )
++    return item
++
++
++def create(
++    conn: Connection,
++    *,
++    user_id: int,
++    notif_type: str,
++    message: str,
++    actor_id: int | None = None,
++    post_id: int | None = None,
++    request_id: int | None = None,
++    handover_id: int | None = None,
++    review_id: int | None = None,
++) -> int:
++    row = conn.execute(
++        """
++        INSERT INTO notifications (
++            user_id, type, message, actor_id, post_id, request_id, handover_id, review_id
++        )
++        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
++        RETURNING id
++        """,
++        (user_id, notif_type, message[:500], actor_id, post_id, request_id, handover_id, review_id),
++    ).fetchone()
++    return row["id"]
++
++
++def count_unread(conn: Connection, user_id: int) -> int:
++    row = conn.execute(
++        "SELECT count(*) AS total FROM notifications WHERE user_id = %s AND is_read = FALSE",
++        (user_id,),
++    ).fetchone()
++    return row["total"]
++
++
++def list_for_user(
++    conn: Connection,
++    user_id: int,
++    *,
++    is_read: bool | None,
++    limit: int,
++    offset: int,
++) -> tuple[list[dict], int]:
++    conditions = ["n.user_id = %s"]
++    params: list = [user_id]
++    if is_read is not None:
++        conditions.append("n.is_read = %s")
++        params.append(is_read)
++    where = "WHERE " + " AND ".join(conditions)
++
++    total = conn.execute(f"SELECT count(*) AS total FROM notifications n {where}", params).fetchone()["total"]
++    rows = conn.execute(
++        f"{_SELECT} {where} ORDER BY n.created_at DESC, n.id DESC LIMIT %s OFFSET %s",
++        [*params, limit, offset],
++    ).fetchall()
++    return [_nest(r) for r in rows], total
++
++
++def get(conn: Connection, notification_id: int) -> dict | None:
++    row = conn.execute(_SELECT + " WHERE n.id = %s", (notification_id,)).fetchone()
++    return _nest(row) if row else None
++
++
++def mark_read(conn: Connection, notification_id: int) -> None:
++    conn.execute(
++        """
++        UPDATE notifications
++        SET is_read = TRUE, read_at = now()
++        WHERE id = %s AND is_read = FALSE
++        """,
++        (notification_id,),
++    )
++
++
++def mark_all_read(conn: Connection, user_id: int) -> int:
++    cur = conn.execute(
++        """
++        UPDATE notifications
++        SET is_read = TRUE, read_at = now()
++        WHERE user_id = %s AND is_read = FALSE
++        """,
++        (user_id,),
++    )
++    return cur.rowcount or 0
+\ No newline at end of file
+diff --git a/backend/app/notifications/router.py b/backend/app/notifications/router.py
+new file mode 100644
+index 0000000..fd4c48b
+--- /dev/null
++++ b/backend/app/notifications/router.py
+@@ -0,0 +1,53 @@
++"""API thông báo (doc 8.21, 8.26)."""
++from typing import Annotated
++
++from fastapi import APIRouter, Depends, Path, Query
++from psycopg import Connection
++
++from app.auth.dependencies import get_current_user
++from app.core.db import get_conn
++from app.core.schemas import PG_INT_MAX
++from app.notifications import service
++from app.notifications.schemas import (
++    NotificationListQuery,
++    NotificationSingleResponse,
++    ReadAllResponse,
++    UnreadCountResponse,
++)
++
++router = APIRouter(prefix="/api", tags=["notifications"])
++NotifId = Annotated[int, Path(ge=1, le=PG_INT_MAX)]
++
++
++@router.get("/users/me/notifications")
++def list_my_notifications(
++    query: Annotated[NotificationListQuery, Query()],
++    user: Annotated[dict, Depends(get_current_user)],
++    conn: Annotated[Connection, Depends(get_conn)],
++):
++    return service.list_my_notifications(conn, user, query)
++
++
++@router.get("/users/me/notifications/unread-count", response_model=UnreadCountResponse)
++def get_unread_count(
++    user: Annotated[dict, Depends(get_current_user)],
++    conn: Annotated[Connection, Depends(get_conn)],
++):
++    return service.get_unread_count(conn, user)
++
++
++@router.patch("/notifications/read-all", response_model=ReadAllResponse)
++def read_all_notifications(
++    user: Annotated[dict, Depends(get_current_user)],
++    conn: Annotated[Connection, Depends(get_conn)],
++):
++    return service.read_all_notifications(conn, user)
++
++
++@router.patch("/notifications/{notification_id}/read", response_model=NotificationSingleResponse)
++def read_notification(
++    notification_id: NotifId,
++    user: Annotated[dict, Depends(get_current_user)],
++    conn: Annotated[Connection, Depends(get_conn)],
++):
++    return service.read_notification(conn, user, notification_id)
+\ No newline at end of file
+diff --git a/backend/app/notifications/schemas.py b/backend/app/notifications/schemas.py
+new file mode 100644
+index 0000000..bff16ea
+--- /dev/null
++++ b/backend/app/notifications/schemas.py
+@@ -0,0 +1,62 @@
++"""Schema dữ liệu cho API thông báo (doc 8.20, 8.21)."""
++from typing import Literal
++
++from pydantic import field_validator
++
++from app.core.schemas import CamelModel, ListQuery, UserBrief, UtcDatetime, vi_error
++
++NotificationType = Literal[
++    "request_received",
++    "request_cancelled",
++    "request_accepted",
++    "request_rejected",
++    "handover_updated",
++    "handover_completed",
++    "handover_cancelled",
++    "review_received",
++    "post_hidden",
++    "post_restored",
++]
++
++
++class NotificationListQuery(ListQuery):
++    is_read: bool | None = None
++
++    @field_validator("is_read", mode="before")
++    @classmethod
++    def _parse_bool(cls, v):
++        if v is None or isinstance(v, bool):
++            return v
++        if isinstance(v, str):
++            low = v.strip().lower()
++            if low == "true":
++                return True
++            if low == "false":
++                return False
++        raise vi_error("isRead phải là true hoặc false")
++
++
++class NotificationOut(CamelModel):
++    id: int
++    type: NotificationType
++    message: str
++    actor: UserBrief | None = None
++    post_id: int | None = None
++    request_id: int | None = None
++    handover_id: int | None = None
++    review_id: int | None = None
++    is_read: bool
++    read_at: UtcDatetime | None = None
++    created_at: UtcDatetime
++
++
++class NotificationSingleResponse(CamelModel):
++    notification: NotificationOut
++
++
++class UnreadCountResponse(CamelModel):
++    unread_count: int
++
++
++class ReadAllResponse(CamelModel):
++    updated: int
+\ No newline at end of file
+diff --git a/backend/app/notifications/service.py b/backend/app/notifications/service.py
+new file mode 100644
+index 0000000..986fab4
+--- /dev/null
++++ b/backend/app/notifications/service.py
+@@ -0,0 +1,70 @@
++"""Nghiệp vụ thông báo (doc 8.21): tự sinh trong transaction & các API đọc/đánh dấu đã đọc."""
++from psycopg import Connection
++
++from app.core.errors import ApiError
++from app.core.schemas import paged
++from app.notifications import repository
++from app.notifications.schemas import NotificationListQuery
++
++NOTIFICATION_NOT_FOUND = "Không tìm thấy thông báo"
++NOT_NOTIFICATION_OWNER = "Bạn không có quyền thao tác với thông báo này"
++
++
++def notify(
++    conn: Connection,
++    *,
++    user_id: int,
++    notif_type: str,
++    message: str,
++    actor_id: int | None = None,
++    post_id: int | None = None,
++    request_id: int | None = None,
++    handover_id: int | None = None,
++    review_id: int | None = None,
++) -> int | None:
++    """Gọi bên trong `with conn.transaction():` của thao tác gây ra sự kiện.
++    Quy tắc doc 8.21: không bao giờ gửi thông báo cho chính người thực hiện thao tác.
++    """
++    if actor_id is not None and user_id == actor_id:
++        return None
++    return repository.create(
++        conn,
++        user_id=user_id,
++        notif_type=notif_type,
++        message=message,
++        actor_id=actor_id,
++        post_id=post_id,
++        request_id=request_id,
++        handover_id=handover_id,
++        review_id=review_id,
++    )
++
++
++def list_my_notifications(conn: Connection, user: dict, query: NotificationListQuery) -> dict:
++    items, total = repository.list_for_user(
++        conn, user["id"], is_read=query.is_read, limit=query.limit, offset=query.offset
++    )
++    res = paged(items, total, query)
++    res["unread_count"] = repository.count_unread(conn, user["id"])
++    return res
++
++
++def get_unread_count(conn: Connection, user: dict) -> dict:
++    return {"unread_count": repository.count_unread(conn, user["id"])}
++
++
++def read_notification(conn: Connection, user: dict, notification_id: int) -> dict:
++    notif = repository.get(conn, notification_id)
++    if notif is None:
++        raise ApiError(404, NOTIFICATION_NOT_FOUND)
++    if notif["user_id"] != user["id"]:
++        raise ApiError(403, NOT_NOTIFICATION_OWNER)
++    if not notif["is_read"]:
++        repository.mark_read(conn, notification_id)
++        notif = repository.get(conn, notification_id)
++    return {"notification": notif}
++
++
++def read_all_notifications(conn: Connection, user: dict) -> dict:
++    updated = repository.mark_all_read(conn, user["id"])
++    return {"updated": updated}
+\ No newline at end of file
+diff --git a/backend/app/posts/repository.py b/backend/app/posts/repository.py
+index 23647c5..9341478 100644
+--- a/backend/app/posts/repository.py
++++ b/backend/app/posts/repository.py
+@@ -15,17 +15,14 @@ _DETAIL_SELECT = """
+     JOIN users u ON u.id = p.owner_id
+ """
+ 
+-# Chỉ những cột này được phép sửa qua PATCH. status đổi qua set_status (luồng xét duyệt, bàn giao).
+ UPDATABLE_COLUMNS = {"title", "category_id", "description", "item_condition", "location", "image_url"}
+ 
+ 
+ def _escape_like(text: str) -> str:
+-    """Để ký tự % và _ người dùng gõ được tìm đúng nghĩa đen trong ILIKE."""
+     return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+ 
+ 
+ def _nest(row: dict, *, with_owner: bool) -> dict:
+-    """Gom các cột phẳng category_id/category_name... thành object lồng nhau như spec."""
+     post = {k: v for k, v in row.items() if not k.startswith(("category_", "owner_"))}
+     post["category"] = {"id": row["category_id"], "name": row["category_name"]}
+     if with_owner:
+@@ -39,26 +36,18 @@ def get_detail(conn: Connection, post_id: int) -> dict | None:
+ 
+ 
+ def get_brief(conn: Connection, post_id: int, *, include_deleted: bool = False) -> dict | None:
+-    """id, owner_id, status, deleted_at của bài, không khóa."""
++    """id, owner_id, title, status, deleted_at của bài, không khóa."""
+     hidden = "" if include_deleted else " AND deleted_at IS NULL"
+     return conn.execute(
+-        f"SELECT id, owner_id, status, deleted_at FROM posts WHERE id = %s{hidden}", (post_id,)
++        f"SELECT id, owner_id, title, status, deleted_at FROM posts WHERE id = %s{hidden}", (post_id,)
+     ).fetchone()
+ 
+ 
+ def lock(conn: Connection, post_id: int, *, share: bool = False, include_deleted: bool = False) -> dict | None:
+-    """Như get_brief nhưng khóa dòng tới hết transaction (phải gọi trong `with conn.transaction()`).
+-
+-    - FOR UPDATE: đổi trạng thái bài (chấp nhận, bàn giao, xóa). Các thao tác như vậy trên
+-      cùng một bài phải chờ nhau, nên không bao giờ có 2 người cùng được chấp nhận.
+-    - FOR SHARE (share=True): gửi yêu cầu nhận. Nhiều người gửi cùng lúc không chặn nhau,
+-      nhưng phải chờ nếu chủ bài đang chấp nhận hoặc xóa bài.
+-    Thứ tự khóa luôn là bài trước, rồi mới tới yêu cầu/bàn giao, để không bị deadlock.
+-    """
+     hidden = "" if include_deleted else " AND deleted_at IS NULL"
+     mode = "FOR SHARE" if share else "FOR UPDATE"
+     return conn.execute(
+-        f"SELECT id, owner_id, status, deleted_at FROM posts WHERE id = %s{hidden} {mode}", (post_id,)
++        f"SELECT id, owner_id, title, status, deleted_at FROM posts WHERE id = %s{hidden} {mode}", (post_id,)
+     ).fetchone()
+ 
+ 
+@@ -114,13 +103,12 @@ def create(conn: Connection, *, owner_id: int, title: str, category_id: int, des
+ 
+ 
+ def update(conn: Connection, post_id: int, changes: dict) -> None:
+-    """changes: {tên_cột: giá_trị_mới}. updated_at do trigger trong DB tự cập nhật."""
+     if not changes:
+         return
+     unknown = set(changes) - UPDATABLE_COLUMNS
+     if unknown:
+         raise ValueError(f"Không được sửa cột: {unknown}")
+-    assignments = ", ".join(f"{column} = %s" for column in changes)  # tên cột đã kiểm tra ở trên
++    assignments = ", ".join(f"{column} = %s" for column in changes)
+     conn.execute(
+         f"UPDATE posts SET {assignments} WHERE id = %s AND deleted_at IS NULL",
+         [*changes.values(), post_id],
+@@ -128,15 +116,12 @@ def update(conn: Connection, post_id: int, changes: dict) -> None:
+ 
+ 
+ def set_status(conn: Connection, post_id: int, status: str) -> None:
+-    """Chỉ dùng trong luồng xét duyệt/bàn giao, sau khi đã khóa bài bằng lock()."""
+     conn.execute("UPDATE posts SET status = %s WHERE id = %s", (status, post_id))
+ 
+ 
+ def hide(conn: Connection, post_id: int) -> None:
+-    """Xóa mềm: bài từng có yêu cầu thì chỉ ẩn để giữ lịch sử yêu cầu và bàn giao."""
+     conn.execute("UPDATE posts SET deleted_at = now() WHERE id = %s", (post_id,))
+ 
+ 
+ def delete(conn: Connection, post_id: int) -> None:
+-    """Xóa hẳn: chỉ dùng cho bài chưa từng có yêu cầu nào."""
+-    conn.execute("DELETE FROM posts WHERE id = %s", (post_id,))
++    conn.execute("DELETE FROM posts WHERE id = %s", (post_id,))
+\ No newline at end of file
+diff --git a/backend/app/receive_requests/service.py b/backend/app/receive_requests/service.py
+index 868c09f..47c0601 100644
+--- a/backend/app/receive_requests/service.py
++++ b/backend/app/receive_requests/service.py
+@@ -1,14 +1,10 @@
+-"""Nghiệp vụ yêu cầu nhận đồ (doc 8.13) và xét duyệt (doc 8.14).
+-
+-Thứ tự kiểm tra ở mọi API: 404 (không có) -> 403 (không có quyền) -> 409 (trạng thái không cho phép).
+-Thao tác đổi trạng thái chạy trong transaction và khóa bài trước, để hai người bấm cùng lúc
+-không thể làm sai luật (vd. hai yêu cầu cùng được chấp nhận). DB còn có ràng buộc chặn lần nữa.
+-"""
++"""Nghiệp vụ yêu cầu nhận đồ (doc 8.13) và xét duyệt (doc 8.14)."""
+ from psycopg import Connection, errors as pg_errors
+ 
+ from app.core.errors import ApiError
+ from app.core.schemas import paged
+ from app.handovers import repository as handovers_repo
++from app.notifications.service import notify
+ from app.posts import repository as posts_repo
+ from app.posts.service import POST_NOT_FOUND
+ from app.receive_requests import repository
+@@ -31,7 +27,6 @@ REVIEW_NOT_PENDING = "Yêu cầu này không còn ở trạng thái chờ duyệ
+ def create_request(conn: Connection, user: dict, post_id: int, data: CreateRequestBody) -> dict:
+     try:
+         with conn.transaction():
+-            # FOR SHARE: nếu chủ bài đang chấp nhận/xóa bài thì chờ xong rồi mới kiểm tra.
+             post = posts_repo.lock(conn, post_id, share=True)
+             if post is None:
+                 raise ApiError(404, POST_NOT_FOUND)
+@@ -50,7 +45,16 @@ def create_request(conn: Connection, user: dict, post_id: int, data: CreateReque
+                 conn, post_id=post_id, requester_id=user["id"],
+                 message=data.message, receive_method=data.receive_method,
+             )
+-    except pg_errors.UniqueViolation:  # bấm gửi 2 lần thật nhanh: DB chặn bản thứ hai
++            notify(
++                conn,
++                user_id=post["owner_id"],
++                notif_type="request_received",
++                message=f'{user["full_name"]} muốn nhận "{post["title"]}"',
++                actor_id=user["id"],
++                post_id=post_id,
++                request_id=request_id,
++            )
++    except pg_errors.UniqueViolation:
+         raise ApiError(409, ALREADY_REQUESTED)
+     return repository.get(conn, request_id)
+ 
+@@ -68,8 +72,20 @@ def cancel_request(conn: Connection, user: dict, request_id: int) -> dict:
+         raise ApiError(404, REQUEST_NOT_FOUND)
+     if current["requester_id"] != user["id"]:
+         raise ApiError(403, NOT_REQUESTER)
+-    if not repository.cancel_if_pending(conn, request_id):
+-        raise ApiError(409, CANCEL_NOT_PENDING)
++    with conn.transaction():
++        if not repository.cancel_if_pending(conn, request_id):
++            raise ApiError(409, CANCEL_NOT_PENDING)
++        post = posts_repo.get_brief(conn, current["post_id"], include_deleted=True)
++        if post is not None:
++            notify(
++                conn,
++                user_id=post["owner_id"],
++                notif_type="request_cancelled",
++                message=f'{user["full_name"]} đã hủy yêu cầu nhận "{post["title"]}"',
++                actor_id=user["id"],
++                post_id=post["id"],
++                request_id=request_id,
++            )
+     return repository.get(conn, request_id)
+ 
+ 
+@@ -88,17 +104,15 @@ def list_post_requests(conn: Connection, user: dict, post_id: int, query: Reques
+ 
+ 
+ def _check_reviewer(conn: Connection, user: dict, request_id: int, *, lock: bool) -> tuple[dict, dict]:
+-    """Trả (yêu cầu, bài) sau khi kiểm tra 404/403. lock=True: khóa bài rồi khóa yêu cầu."""
+     current = repository.get_brief(conn, request_id)
+     if current is None:
+         raise ApiError(404, REQUEST_NOT_FOUND)
+-    # include_deleted: bài đã ẩn thì không còn yêu cầu chờ, sẽ ra 409 ở bước sau thay vì 404.
+     post = (posts_repo.lock(conn, current["post_id"], include_deleted=True) if lock
+             else posts_repo.get_brief(conn, current["post_id"], include_deleted=True))
+     if post["owner_id"] != user["id"]:
+         raise ApiError(403, NOT_POST_OWNER)
+     if lock:
+-        current = repository.get_brief(conn, request_id, lock=True)  # đọc lại sau khi đã khóa
++        current = repository.get_brief(conn, request_id, lock=True)
+     return current, post
+ 
+ 
+@@ -116,7 +130,17 @@ def accept_request(conn: Connection, user: dict, request_id: int) -> dict:
+             handover_id = handovers_repo.create(
+                 conn, request_id=request_id, post_id=post["id"], receive_method=request["receive_method"]
+             )
+-    except pg_errors.UniqueViolation:  # đề phòng: DB không cho 2 yêu cầu accepted cùng một bài
++            notify(
++                conn,
++                user_id=request["requester_id"],
++                notif_type="request_accepted",
++                message=f'Yêu cầu nhận "{post["title"]}" của bạn đã được chấp nhận',
++                actor_id=user["id"],
++                post_id=post["id"],
++                request_id=request_id,
++                handover_id=handover_id,
++            )
++    except pg_errors.UniqueViolation:
+         raise ApiError(409, POST_UNAVAILABLE)
+     return {
+         "request": repository.get(conn, request_id),
+@@ -126,9 +150,21 @@ def accept_request(conn: Connection, user: dict, request_id: int) -> dict:
+ 
+ 
+ def reject_request(conn: Connection, user: dict, request_id: int, data: RejectBody | None) -> dict:
+-    _check_reviewer(conn, user, request_id, lock=False)
++    current, post = _check_reviewer(conn, user, request_id, lock=False)
+     reason = data.reason if data else None
+-    # Đổi có điều kiện ngay trong câu UPDATE: nếu yêu cầu vừa được chấp nhận/hủy thì không đổi gì.
+-    if not repository.reject_if_pending(conn, request_id, reason):
+-        raise ApiError(409, REVIEW_NOT_PENDING)
+-    return repository.get(conn, request_id)
++    with conn.transaction():
++        if not repository.reject_if_pending(conn, request_id, reason):
++            raise ApiError(409, REVIEW_NOT_PENDING)
++        msg = f'Yêu cầu nhận "{post["title"]}" đã bị từ chối'
++        if reason:
++            msg += f". Lý do: {reason}"
++        notify(
++            conn,
++            user_id=current["requester_id"],
++            notif_type="request_rejected",
++            message=msg,
++            actor_id=user["id"],
++            post_id=post["id"],
++            request_id=request_id,
++        )
++    return repository.get(conn, request_id)
+\ No newline at end of file
+diff --git a/database/migrations/sprint3.sql b/database/migrations/sprint3.sql
+new file mode 100644
+index 0000000..46e018f
+--- /dev/null
++++ b/database/migrations/sprint3.sql
+@@ -0,0 +1,21 @@
++CREATE TABLE IF NOT EXISTS notifications (
++    id SERIAL PRIMARY KEY,
++    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
++    type VARCHAR(30) NOT NULL CHECK (type IN (
++        'request_received', 'request_cancelled', 'request_accepted', 'request_rejected',
++        'handover_updated', 'handover_completed', 'handover_cancelled',
++        'review_received', 'post_hidden', 'post_restored'
++    )),
++    message VARCHAR(500) NOT NULL,
++    actor_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
++    post_id INTEGER REFERENCES posts(id) ON DELETE SET NULL,
++    request_id INTEGER REFERENCES receive_requests(id) ON DELETE SET NULL,
++    handover_id INTEGER REFERENCES handovers(id) ON DELETE SET NULL,
++    review_id INTEGER,
++    is_read BOOLEAN NOT NULL DEFAULT FALSE,
++    read_at TIMESTAMPTZ,
++    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    CONSTRAINT chk_notifications_read_at CHECK (is_read = (read_at IS NOT NULL))
++);
++CREATE INDEX IF NOT EXISTS idx_notifications_user_created ON notifications(user_id, created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_notifications_user_unread ON notifications(user_id) WHERE is_read = FALSE;
+diff --git a/frontend/js/api/notifications.js b/frontend/js/api/notifications.js
+new file mode 100644
+index 0000000..65d70ba
+--- /dev/null
++++ b/frontend/js/api/notifications.js
+@@ -0,0 +1,47 @@
++import { API_BASE } from '../config.js';
++import { getToken } from '../utils/storage.js';
++import { logout } from '../utils/auth-guard.js';
++
++async function request(path, options = {}) {
++  const token = getToken();
++  const res = await fetch(`${API_BASE}${path}`, {
++    ...options,
++    headers: {
++      'Content-Type': 'application/json',
++      ...(token ? { Authorization: `Bearer ${token}` } : {}),
++      ...(options.headers || {}),
++    },
++  });
++
++  if (res.status === 401 || res.status === 403) {
++    const data = await res.json().catch(() => ({}));
++    if (res.status === 401 || data?.message === 'Tài khoản đã bị khóa') {
++      logout();
++    }
++    throw new Error(data?.message || 'Không có quyền truy cập');
++  }
++
++  if (!res.ok) {
++    const data = await res.json().catch(() => ({}));
++    throw new Error(data?.message || 'Có lỗi xảy ra');
++  }
++  return res.json();
++}
++
++export function fetchUnreadCount() {
++  return request('/users/me/notifications/unread-count');
++}
++
++export function fetchNotifications({ isRead = null, page = 1, limit = 12 } = {}) {
++  const params = new URLSearchParams({ page: String(page), limit: String(limit) });
++  if (isRead !== null) params.set('isRead', String(isRead));
++  return request(`/users/me/notifications?${params.toString()}`);
++}
++
++export function markNotificationRead(id) {
++  return request(`/notifications/${id}/read`, { method: 'PATCH' });
++}
++
++export function markAllNotificationsRead() {
++  return request('/notifications/read-all', { method: 'PATCH' });
++}
+\ No newline at end of file
+diff --git a/frontend/js/components/header.js b/frontend/js/components/header.js
+index 68533e3..e5fc367 100644
+--- a/frontend/js/components/header.js
++++ b/frontend/js/components/header.js
+@@ -3,14 +3,169 @@
+ import { ROUTES } from '../config.js';
+ import { isLoggedIn, getCurrentUser } from '../utils/storage.js';
+ import { logout } from '../utils/auth-guard.js';
++import {
++  fetchUnreadCount,
++  fetchNotifications,
++  markNotificationRead,
++  markAllNotificationsRead,
++} from '../api/notifications.js';
++
++let pollTimer = null;
+ 
+ function el(tag, attrs = {}, text) {
+   const node = document.createElement(tag);
+   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+-  if (text !== undefined) node.textContent = text; // textContent: tránh XSS từ fullName
++  if (text !== undefined) node.textContent = text;
+   return node;
+ }
+ 
++function formatTimeAgo(isoString) {
++  const diff = Math.floor((Date.now() - new Date(isoString).getTime()) / 1000);
++  if (diff < 60) return 'Vừa xong';
++  if (diff < 3600) return `${Math.floor(diff / 60)} phút trước`;
++  if (diff < 86400) return `${Math.floor(diff / 3600)} giờ trước`;
++  return new Date(isoString).toLocaleDateString('vi-VN');
++}
++
++function getTargetUrl(notif) {
++  switch (notif.type) {
++    case 'request_received':
++    case 'request_cancelled':
++      return notif.postId ? `${ROUTES.postRequests}?postId=${notif.postId}` : ROUTES.myPosts;
++    case 'request_accepted':
++    case 'handover_updated':
++      return notif.postId ? `${ROUTES.handover}?postId=${notif.postId}` : ROUTES.myRequests;
++    case 'request_rejected':
++      return ROUTES.myRequests;
++    case 'handover_completed':
++    case 'handover_cancelled':
++      return ROUTES.history;
++    case 'review_received':
++      return ROUTES.profile;
++    case 'post_restored':
++      return notif.postId ? `${ROUTES.home}?postId=${notif.postId}` : ROUTES.myPosts;
++    case 'post_hidden':
++    default:
++      return null;
++  }
++}
++
++function createNotificationBell() {
++  const wrapper = el('div', { class: 'notif-wrapper', style: 'position:relative;display:inline-block;margin-right:8px;' });
++
++  const bellBtn = el('button', {
++    type: 'button',
++    class: 'btn btn-ghost notif-bell-btn',
++    'aria-label': 'Thông báo',
++    style: 'position:relative;font-size:1.1rem;padding:6px 10px;',
++  }, '🔔');
++
++  const badge = el('span', {
++    id: 'notif-unread-badge',
++    style: 'display:none;position:absolute;top:0;right:2px;background:#e11d48;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 5px;line-height:1.2;',
++  }, '0');
++  bellBtn.append(badge);
++
++  const dropdown = el('div', {
++    class: 'notif-dropdown',
++    style: 'display:none;position:absolute;right:0;top:110%;width:340px;max-height:420px;overflow-y:auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,0.12);z-index:1000;color:#111827;',
++  });
++
++  const updateBadge = (count) => {
++    if (count > 0) {
++      badge.textContent = count > 99 ? '99+' : String(count);
++      badge.style.display = 'inline-block';
++    } else {
++      badge.style.display = 'none';
++    }
++  };
++
++  const refreshCount = async () => {
++    try {
++      const res = await fetchUnreadCount();
++      updateBadge(res.unreadCount || 0);
++    } catch (_) {
++      // Bỏ qua lỗi mạng tạm thời khi polling
++    }
++  };
++
++  const loadDropdownList = async () => {
++    dropdown.replaceChildren();
++    const headerRow = el('div', {
++      style: 'display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #f3f4f6;font-weight:600;',
++    });
++    headerRow.append(el('span', {}, 'Thông báo'));
++
++    const readAllBtn = el('button', {
++      type: 'button',
++      style: 'background:none;border:none;color:#2563eb;font-size:12px;cursor:pointer;',
++    }, 'Đánh dấu tất cả đã đọc');
++
++    readAllBtn.addEventListener('click', async (e) => {
++      e.stopPropagation();
++      await markAllNotificationsRead();
++      updateBadge(0);
++      await loadDropdownList();
++    });
++    headerRow.append(readAllBtn);
++    dropdown.append(headerRow);
++
++    try {
++      const res = await fetchNotifications({ page: 1, limit: 12 });
++      updateBadge(res.unreadCount || 0);
++
++      if (!res.data || res.data.length === 0) {
++        dropdown.append(el('div', { style: 'padding:20px;text-align:center;color:#6b7280;font-size:14px;' }, 'Chưa có thông báo nào'));
++        return;
++      }
++
++      for (const item of res.data) {
++        const row = el('div', {
++          style: `padding:10px 14px;border-bottom:1px solid #f3f4f6;cursor:pointer;background:${item.isRead ? '#ffffff' : '#eff6ff'};`,
++        });
++        row.append(
++          el('div', { style: `font-size:13.5px;line-height:1.4;font-weight:${item.isRead ? '400' : '600'};` }, item.message),
++          el('div', { style: 'font-size:11.5px;color:#6b7280;margin-top:4px;' }, formatTimeAgo(item.createdAt)),
++        );
++
++        row.addEventListener('click', async () => {
++          if (!item.isRead) {
++            await markNotificationRead(item.id).catch(() => {});
++          }
++          const url = getTargetUrl(item);
++          if (url) {
++            window.location.href = url;
++          } else {
++            await loadDropdownList();
++          }
++        });
++
++        dropdown.append(row);
++      }
++    } catch (err) {
++      dropdown.append(el('div', { style: 'padding:16px;color:#dc2626;font-size:13px;' }, err.message));
++    }
++  };
++
++  bellBtn.addEventListener('click', async (e) => {
++    e.stopPropagation();
++    const isOpen = dropdown.style.display === 'block';
++    dropdown.style.display = isOpen ? 'none' : 'block';
++    if (!isOpen) await loadDropdownList();
++  });
++
++  document.addEventListener('click', (e) => {
++    if (!wrapper.contains(e.target)) dropdown.style.display = 'none';
++  });
++
++  refreshCount();
++  if (pollTimer) clearInterval(pollTimer);
++  pollTimer = setInterval(refreshCount, 30000);
++
++  wrapper.append(bellBtn, dropdown);
++  return wrapper;
++}
++
+ export function renderHeader(container = document.getElementById('site-header')) {
+   if (!container) return;
+   container.className = 'site-header';
+@@ -24,11 +179,12 @@ export function renderHeader(container = document.getElementById('site-header'))
+ 
+   if (isLoggedIn()) {
+     const user = getCurrentUser();
++    const bell = createNotificationBell();
+     const profileLink = el('a', { href: ROUTES.profile, class: 'nav-user' }, `Xin chào, ${user?.fullName || 'bạn'}`);
+     if (here === ROUTES.profile) profileLink.setAttribute('aria-current', 'page');
+     const logoutBtn = el('button', { type: 'button', class: 'btn btn-ghost' }, 'Đăng xuất');
+     logoutBtn.addEventListener('click', logout);
+-    nav.append(profileLink, logoutBtn);
++    nav.append(bell, profileLink, logoutBtn);
+   } else {
+     const loginLink = el('a', { href: ROUTES.login, class: 'btn btn-ghost' }, 'Đăng nhập');
+     const registerLink = el('a', { href: ROUTES.register, class: 'btn btn-primary' }, 'Đăng ký');
+@@ -42,7 +198,6 @@ export function renderHeader(container = document.getElementById('site-header'))
+   if (isLoggedIn()) container.append(activityNav(here));
+ }
+ 
+-/** Lối vào các màn trao nhận, chỉ hiện khi đã đăng nhập. */
+ function activityNav(here) {
+   const bar = el('nav', { class: 'container activity-nav', 'aria-label': 'Trao nhận đồ' });
+   const links = [
+@@ -55,4 +210,4 @@ function activityNav(here) {
+     bar.append(link);
+   }
+   return bar;
+-}
++}
+\ No newline at end of file

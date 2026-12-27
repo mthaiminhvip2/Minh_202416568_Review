@@ -1,0 +1,11 @@
+2026-12-26T21:41:07.068Z d6f3af68643c34ee9f697c58c4248b593ebc7238 159.0.8154.113 { db: 'ur202416568', ro: 'on' }
+route details [false,false]
+U22 PASS OUT_FOR_DELIVERY · Số tiền thu hộ không khớp! Đơn hàng yêu cầu thu: 240.000 ₫
+U23 PASS {"s":"OUT_FOR_DELIVERY","logs":2,"feedback":"Không thể hoàn tất giao hàng: Đường dẫn ảnh POD phải sử dụng giao thức HTTPS và được tải lên từ máy chủ lưu trữ chính thức của hệ thống"}
+U24 PASS {"code":"TRK-20261227-ELIUIU","status":"DELIVERED","logs":["AT_HUB","OUT_FOR_DELIVERY","DELIVERED"],"urlMatch":true,"geoMatch":true,"stillVisible":false}
+U25 PASS {"code":"TRK-20261227-ELIUIU","found":true,"states":[true,true,true],"maskName":true,"maskPhone":true}
+U26 PASS Không tìm thấy thông tin bưu phẩm Mã vận đơn không tồn tại trên hệ thống. Quý khách vui lòng kiểm tra lại © 2026 DeliveryHub - Hệ Thống Quản Lý Bưu Cục KiotViet Desi
+U27 PASS Không tìm thấy thông tin bưu phẩm Mã vận đơn không tồn tại trên hệ thống. Quý khách vui lòng kiểm tra lại © 2026 DeliveryHub - Hệ Thống Quản Lý Bưu Cục KiotViet Desi
+U28 PASS {"detail":true,"list":true,"logs":["AT_HUB","OUT_FOR_DELIVERY","DELIVERED"]}
+U29 PASS Đơn hàng đang ở trạng thái "DELIVERED" đã kết thúc, không thể quét nhập trạm
+FINISHED 8 { PASS: 8, FAIL: 0, BLOCKED: 0 }

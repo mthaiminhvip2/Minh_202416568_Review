@@ -1,0 +1,6 @@
+invalid binary "C:\Projects\Tr?n Th�i Minh\WORKSPACE\runtime\node_modules\@embedded-postgres\windows-x64\native\bin\initdb.exe": No such file or directory
+initdb: error: could not start process for command ""C:\Projects\Tr?n Th�i Minh\WORKSPACE\runtime\node_modules\@embedded-postgres\windows-x64\native\bin\initdb.exe" -D pg202416568 -U review202416568 --encoding=UTF8 --locale=C --auth=scram-sha-256 --pwfile=tmp202416568/POSTGRES_PASSWORD.private": error code 2
+initdb: error: could not re-execute with restricted token: error code 2
+invalid binary "C:\Projects\Tr?n Th�i Minh\WORKSPACE\runtime\node_modules\@embedded-postgres\windows-x64\native\bin\initdb.exe": No such file or directory
+invalid binary "C:\Projects\Tr?n Th�i Minh\WORKSPACE\runtime\node_modules\@embedded-postgres\windows-x64\native\bin\initdb.exe": No such file or directory
+initdb: error: program "postgres" is needed by initdb but was not found in the same directory as "initdb"

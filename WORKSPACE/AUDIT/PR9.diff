@@ -1,0 +1,2003 @@
+diff --git a/backend/app/auth/schemas.py b/backend/app/auth/schemas.py
+index b534e2d..df11cbb 100644
+--- a/backend/app/auth/schemas.py
++++ b/backend/app/auth/schemas.py
+@@ -1,50 +1,18 @@
+-import re
+ from typing import Annotated
+ 
+-from pydantic import BeforeValidator, Field, StringConstraints, field_validator
++from pydantic import Field, StringConstraints, field_validator
+ 
+ from app.core.schemas import CamelModel, vi_error
+ from app.core.security import PASSWORD_MAX_BYTES
+-from app.users.schemas import UserOut
+-
+-# Cùng regex với ràng buộc chk_users_email_format trong database/schema.sql,
+-# để email nào qua được đây thì DB cũng nhận.
+-EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+-PHONE_RE = re.compile(r"^[0-9]{10}$")
+-
+-
+-def _normalize_email(value):
+-    if value is None or (isinstance(value, str) and not value.strip()):
+-        raise vi_error("Vui lòng nhập email")
+-    if not isinstance(value, str):
+-        raise vi_error("Email không hợp lệ")
+-    email = value.strip().lower()
+-    if len(email) > 255 or not EMAIL_RE.fullmatch(email):
+-        raise vi_error("Email không đúng định dạng")
+-    return email
+-
+-
+-def _optional_phone(value):
+-    if value is None or (isinstance(value, str) and not value.strip()):
+-        return None
+-    if not isinstance(value, str) or not PHONE_RE.fullmatch(value.strip()):
+-        raise vi_error("Số điện thoại phải gồm đúng 10 chữ số")
+-    return value.strip()
+-
+-
+-def _optional_text(value):
+-    if isinstance(value, str):
+-        value = value.strip()
+-        return value or None
+-    return value
++from app.users.schemas import Address, Email, FullName, Phone, UserOut
+ 
+ 
+ class RegisterRequest(CamelModel):
+-    full_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=100)]
+-    email: Annotated[str, BeforeValidator(_normalize_email)]
++    full_name: FullName
++    email: Email
+     password: Annotated[str, Field(min_length=8)]  # không cắt khoảng trắng: mật khẩu giữ nguyên
+-    phone: Annotated[str | None, BeforeValidator(_optional_phone)] = None
+-    address: Annotated[str | None, BeforeValidator(_optional_text)] = None
++    phone: Phone = None
++    address: Address = None
+ 
+     @field_validator("password")
+     @classmethod
+diff --git a/backend/app/auth/service.py b/backend/app/auth/service.py
+index 6390f97..60e09be 100644
+--- a/backend/app/auth/service.py
++++ b/backend/app/auth/service.py
+@@ -4,8 +4,7 @@ from app.auth.schemas import LoginRequest, RegisterRequest
+ from app.core.errors import ApiError
+ from app.core.security import create_access_token, hash_password, verify_password
+ from app.users import repository as users_repo
+-
+-EMAIL_TAKEN = "Email đã được sử dụng"
++from app.users.service import EMAIL_TAKEN
+ WRONG_CREDENTIALS = "Email hoặc mật khẩu không đúng"
+ 
+ 
+diff --git a/backend/app/core/errors.py b/backend/app/core/errors.py
+index 5cf3f8c..a51f0c2 100644
+--- a/backend/app/core/errors.py
++++ b/backend/app/core/errors.py
+@@ -44,11 +44,24 @@ FIELD_LABELS = {
+     "imageUrl": "link ảnh",
+     "status": "trạng thái",
+     "page": "số trang",
+-    "limit": "số bài mỗi trang",
++    "limit": "số mục mỗi trang",
+     "q": "từ khóa",
++    "message": "lời nhắn",
++    "receiveMethod": "hình thức nhận",
++    "reason": "lý do",
++    "meetingTime": "thời gian",
++    "meetingLocation": "địa điểm",
++    "role": "vai trò",
+ }
+ # Các trường FE hiển thị dạng ô chọn: "Vui lòng chọn ..." thay vì "Vui lòng nhập ..."
+-SELECT_FIELDS = {"categoryId", "itemCondition", "status"}
++SELECT_FIELDS = {"categoryId", "itemCondition", "status", "receiveMethod", "role"}
++
++# Trường có thông báo riêng cho mọi lỗi sai giá trị (trừ khi thiếu trường).
++FIELD_MESSAGES = {
++    "page": "Số trang phải là số nguyên từ 1 trở lên",
++    "limit": "Số mục mỗi trang phải là số nguyên từ 1 đến 50",
++    "meetingTime": "Thời gian phải theo dạng ISO 8601 có múi giờ, ví dụ 2026-11-25T08:00:00Z",
++}
+ 
+ 
+ class ApiError(Exception):
+@@ -88,6 +101,8 @@ def _translate(field: str, err: dict) -> str:
+ 
+     if kind == "missing" or (kind == "string_too_short" and is_blank):
+         return f"Vui lòng {verb} {label}"
++    if field in FIELD_MESSAGES:
++        return FIELD_MESSAGES[field]
+     if kind == "string_too_short":
+         return f"{label_cap} phải có ít nhất {ctx.get('min_length')} ký tự"
+     if kind == "string_too_long":
+diff --git a/backend/app/core/schemas.py b/backend/app/core/schemas.py
+index 8d5280a..e720aa6 100644
+--- a/backend/app/core/schemas.py
++++ b/backend/app/core/schemas.py
+@@ -1,14 +1,24 @@
+ """Kiểu dữ liệu dùng chung cho các schema."""
++import math
+ from datetime import datetime, timezone
+-from typing import Annotated
++from typing import Annotated, Literal
+ 
+-from pydantic import AfterValidator, BaseModel, ConfigDict
++from pydantic import AfterValidator, BaseModel, ConfigDict, Field, ValidationInfo, model_validator
+ from pydantic.alias_generators import to_camel
+ from pydantic_core import PydanticCustomError
+ 
++from app.core.errors import FIELD_LABELS, SELECT_FIELDS
++
+ # Giới hạn của cột INTEGER trong Postgres; id lớn hơn sẽ làm câu SQL lỗi.
+ PG_INT_MAX = 2_147_483_647
+ 
++# Phân trang dùng chung (doc 8.9): mặc định 12, tối đa 50.
++DEFAULT_LIMIT = 12
++MAX_LIMIT = 50
++
++# Giá trị cố định dùng ở nhiều nhóm API (doc 8.9).
++ReceiveMethod = Literal["direct", "shipping"]
++
+ 
+ class CamelModel(BaseModel):
+     """Python dùng snake_case (category_id), JSON gửi/nhận dùng camelCase (categoryId)."""
+@@ -21,5 +31,58 @@ def vi_error(message: str) -> PydanticCustomError:
+     return PydanticCustomError("vi", message)
+ 
+ 
++def reject_null(value, info: ValidationInfo):
++    """Dùng cho PATCH: trường không gửi thì giữ nguyên, nhưng trường bắt buộc mà gửi null thì báo lỗi."""
++    if value is None:
++        field = to_camel(info.field_name)
++        verb = "chọn" if field in SELECT_FIELDS else "nhập"
++        raise vi_error(f"Vui lòng {verb} {FIELD_LABELS.get(field, field)}")
++    return value
++
++
+ # Thời gian luôn trả về theo UTC, dạng ISO 8601: "2026-11-06T00:10:00Z".
+ UtcDatetime = Annotated[datetime, AfterValidator(lambda d: d.astimezone(timezone.utc))]
++
++
++# ---------- Danh sách có phân trang ----------
++
++class ListQuery(CamelModel):
++    """Tham số chung của mọi API danh sách. Doc 8.9: page/limit sai thì trả 400, không tự điều chỉnh.
++    Tham số để trống (?status=) coi như không gửi."""
++
++    page: Annotated[int, Field(ge=1, le=1_000_000)] = 1
++    limit: Annotated[int, Field(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT
++
++    @model_validator(mode="before")
++    @classmethod
++    def _blank_to_none(cls, data):
++        if isinstance(data, dict):
++            return {k: v for k, v in data.items() if not (isinstance(v, str) and not v.strip())}
++        return data
++
++    @property
++    def offset(self) -> int:
++        return (self.page - 1) * self.limit
++
++
++class Pagination(CamelModel):
++    page: int
++    limit: int
++    total: int
++    total_pages: int
++
++
++def paged(items: list, total: int, query: ListQuery) -> dict:
++    """Gói kết quả theo format { data, pagination } (doc 8.7). Không có kết quả thì totalPages = 0."""
++    return {
++        "data": items,
++        "pagination": {"page": query.page, "limit": query.limit, "total": total,
++                       "total_pages": math.ceil(total / query.limit)},
++    }
++
++
++class UserBrief(CamelModel):
++    """Người dùng lồng trong object khác (owner, requester, partner): chỉ { id, fullName } (doc 8.12)."""
++
++    id: int
++    full_name: str
+diff --git a/backend/app/handovers/__init__.py b/backend/app/handovers/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/backend/app/handovers/repository.py b/backend/app/handovers/repository.py
+new file mode 100644
+index 0000000..d658612
+--- /dev/null
++++ b/backend/app/handovers/repository.py
+@@ -0,0 +1,101 @@
++"""Truy cập bảng handovers. giverId lấy từ posts.owner_id, receiverId từ receive_requests.requester_id."""
++from psycopg import Connection
++
++_SELECT = """
++    SELECT h.id, h.post_id, h.request_id, p.owner_id AS giver_id, r.requester_id AS receiver_id,
++           h.receive_method, h.meeting_time, h.meeting_location, h.status,
++           h.created_at, h.updated_at, h.completed_at
++    FROM handovers h
++    JOIN posts p ON p.id = h.post_id
++    JOIN receive_requests r ON r.id = h.request_id
++"""
++
++# Chỉ những cột này được sửa qua PATCH /api/handovers/:id.
++UPDATABLE_COLUMNS = {"receive_method", "meeting_time", "meeting_location"}
++
++
++def get(conn: Connection, handover_id: int) -> dict | None:
++    return conn.execute(_SELECT + " WHERE h.id = %s", (handover_id,)).fetchone()
++
++
++def get_current_for_post(conn: Connection, post_id: int) -> dict | None:
++    """Lượt đang thực hiện hoặc đã hoàn thành của bài (mỗi bài tối đa 1 lượt như vậy)."""
++    return conn.execute(
++        _SELECT + " WHERE h.post_id = %s AND h.status IN ('pending', 'completed') ORDER BY h.id DESC LIMIT 1",
++        (post_id,),
++    ).fetchone()
++
++
++def lock(conn: Connection, handover_id: int) -> dict | None:
++    """Khóa lượt bàn giao tới hết transaction. Gọi sau khi đã khóa bài (thứ tự: bài -> bàn giao)."""
++    return conn.execute(_SELECT + " WHERE h.id = %s FOR UPDATE OF h", (handover_id,)).fetchone()
++
++
++def create(conn: Connection, *, request_id: int, post_id: int, receive_method: str) -> int:
++    return conn.execute(
++        "INSERT INTO handovers (request_id, post_id, receive_method) VALUES (%s, %s, %s) RETURNING id",
++        (request_id, post_id, receive_method),
++    ).fetchone()["id"]
++
++
++def update(conn: Connection, handover_id: int, changes: dict) -> None:
++    if not changes:
++        return
++    unknown = set(changes) - UPDATABLE_COLUMNS
++    if unknown:
++        raise ValueError(f"Không được sửa cột: {unknown}")
++    assignments = ", ".join(f"{column} = %s" for column in changes)  # tên cột đã kiểm tra ở trên
++    conn.execute(f"UPDATE handovers SET {assignments} WHERE id = %s", [*changes.values(), handover_id])
++
++
++def set_status(conn: Connection, handover_id: int, status: str) -> None:
++    """completed thì ghi completed_at theo giờ server (doc 8.15)."""
++    conn.execute(
++        "UPDATE handovers SET status = %s, completed_at = CASE WHEN %s = 'completed' THEN now() END WHERE id = %s",
++        (status, status, handover_id),
++    )
++
++
++def list_history(conn: Connection, user_id: int, *, role: str | None, limit: int, offset: int):
++    """Các lượt đã hoàn thành có người dùng tham gia. role: giver (mình cho) / receiver (mình nhận)."""
++    conditions = ["h.status = 'completed'"]
++    if role == "giver":
++        conditions.append("p.owner_id = %(uid)s")
++    elif role == "receiver":
++        conditions.append("r.requester_id = %(uid)s")
++    else:
++        conditions.append("(p.owner_id = %(uid)s OR r.requester_id = %(uid)s)")
++    joins = """
++        FROM handovers h
++        JOIN posts p ON p.id = h.post_id
++        JOIN receive_requests r ON r.id = h.request_id
++    """
++    where = "WHERE " + " AND ".join(conditions)
++    params = {"uid": user_id, "limit": limit, "offset": offset}
++
++    total = conn.execute(f"SELECT count(*) AS total {joins} {where}", params).fetchone()["total"]
++    rows = conn.execute(
++        f"""
++        SELECT h.id, h.completed_at,
++               p.id AS post_id, p.title AS post_title, p.image_url AS post_image_url,
++               CASE WHEN p.owner_id = %(uid)s THEN 'giver' ELSE 'receiver' END AS role,
++               partner.id AS partner_id, partner.full_name AS partner_full_name
++        {joins}
++        JOIN users partner ON partner.id = CASE WHEN p.owner_id = %(uid)s THEN r.requester_id ELSE p.owner_id END
++        {where}
++        ORDER BY h.completed_at DESC, h.id DESC
++        LIMIT %(limit)s OFFSET %(offset)s
++        """,
++        params,
++    ).fetchall()
++    items = [
++        {
++            "id": row["id"],
++            "post": {"id": row["post_id"], "title": row["post_title"], "image_url": row["post_image_url"]},
++            "role": row["role"],
++            "partner": {"id": row["partner_id"], "full_name": row["partner_full_name"]},
++            "completed_at": row["completed_at"],
++        }
++        for row in rows
++    ]
++    return items, total
+diff --git a/backend/app/handovers/router.py b/backend/app/handovers/router.py
+new file mode 100644
+index 0000000..bb48330
+--- /dev/null
++++ b/backend/app/handovers/router.py
+@@ -0,0 +1,62 @@
++"""API bàn giao (doc 8.15). Mọi API đều cần đăng nhập."""
++from typing import Annotated
++
++from fastapi import APIRouter, Depends, Path, Query
++from psycopg import Connection
++
++from app.auth.dependencies import get_current_user
++from app.core.db import get_conn
++from app.core.schemas import PG_INT_MAX
++from app.handovers import service
++from app.handovers.schemas import (
++    CancelResponse,
++    CompleteResponse,
++    ContactResponse,
++    HandoverResponse,
++    HandoverUpdateRequest,
++    HistoryListResponse,
++    HistoryQuery,
++)
++
++router = APIRouter(prefix="/api", tags=["handovers"])
++
++Conn = Annotated[Connection, Depends(get_conn)]
++CurrentUser = Annotated[dict, Depends(get_current_user)]
++PostId = Annotated[int, Path(ge=1, le=PG_INT_MAX)]
++HandoverId = Annotated[int, Path(ge=1, le=PG_INT_MAX)]
++
++
++@router.get("/posts/{post_id}/handover", response_model=HandoverResponse)
++def get_post_handover(post_id: PostId, user: CurrentUser, conn: Conn):
++    """Lượt bàn giao đang thực hiện hoặc đã xong của bài (US10.1–10.3). Chỉ chủ bài và người nhận."""
++    return {"handover": service.get_post_handover(conn, user, post_id)}
++
++
++@router.get("/handovers/{handover_id}/contact", response_model=ContactResponse)
++def get_contact(handover_id: HandoverId, user: CurrentUser, conn: Conn):
++    """Liên hệ của bên kia (US10.1–10.2), chỉ khi bàn giao còn chờ."""
++    return {"contact": service.get_contact(conn, user, handover_id)}
++
++
++@router.patch("/handovers/{handover_id}", response_model=HandoverResponse)
++def update_handover(handover_id: HandoverId, data: HandoverUpdateRequest, user: CurrentUser, conn: Conn):
++    """Chủ bài ghi/cập nhật cách trao nhận, thời gian, địa điểm (US10.3)."""
++    return {"handover": service.update_handover(conn, user, handover_id, data)}
++
++
++@router.patch("/handovers/{handover_id}/complete", response_model=CompleteResponse)
++def complete_handover(handover_id: HandoverId, user: CurrentUser, conn: Conn):
++    """Chủ bài xác nhận đã bàn giao (US10.4): bài chuyển sang given. Không cần body."""
++    return service.complete_handover(conn, user, handover_id)
++
++
++@router.patch("/handovers/{handover_id}/cancel", response_model=CancelResponse)
++def cancel_handover(handover_id: HandoverId, user: CurrentUser, conn: Conn):
++    """Chủ bài hoặc người nhận hủy bàn giao (US9.4): bài mở lại. Không cần body."""
++    return service.cancel_handover(conn, user, handover_id)
++
++
++@router.get("/users/me/handovers", response_model=HistoryListResponse)
++def list_history(query: Annotated[HistoryQuery, Query()], user: CurrentUser, conn: Conn):
++    """Lịch sử trao nhận đã hoàn thành (US10.5). role=giver|receiver, bỏ trống = cả hai."""
++    return service.list_history(conn, user, query)
+diff --git a/backend/app/handovers/schemas.py b/backend/app/handovers/schemas.py
+new file mode 100644
+index 0000000..ea4e329
+--- /dev/null
++++ b/backend/app/handovers/schemas.py
+@@ -0,0 +1,97 @@
++from typing import Annotated, Literal
++
++from pydantic import AwareDatetime, StringConstraints, field_validator
++
++from app.core.schemas import CamelModel, ListQuery, Pagination, ReceiveMethod, UserBrief, UtcDatetime, reject_null
++from app.posts.schemas import PostOut
++from app.receive_requests.schemas import ReceiveRequestOut
++
++
++# ---------- Request ----------
++
++class HandoverUpdateRequest(CamelModel):
++    """PATCH /api/handovers/:id (doc 8.15): chỉ gửi trường muốn đổi.
++    Đã ghi thời gian/địa điểm thì không đặt lại về null được."""
++
++    receive_method: ReceiveMethod | None = None
++    meeting_time: AwareDatetime | None = None
++    meeting_location: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)] | None = None
++
++    _no_null = field_validator("receive_method", "meeting_time", "meeting_location", mode="before")(reject_null)
++
++
++class HistoryQuery(ListQuery):
++    role: Literal["giver", "receiver"] | None = None
++
++
++# ---------- Response ----------
++
++class HandoverOut(CamelModel):
++    """Object Handover theo doc 8.12."""
++
++    id: int
++    post_id: int
++    request_id: int
++    giver_id: int
++    receiver_id: int
++    receive_method: str
++    meeting_time: UtcDatetime | None
++    meeting_location: str | None
++    status: str
++    created_at: UtcDatetime
++    updated_at: UtcDatetime
++    completed_at: UtcDatetime | None
++
++
++class ContactOut(CamelModel):
++    id: int
++    full_name: str
++    email: str
++    phone: str | None
++    address: str | None
++
++
++class HistoryPostOut(CamelModel):
++    id: int
++    title: str
++    image_url: str | None
++
++
++class HistoryItemOut(CamelModel):
++    id: int
++    post: HistoryPostOut
++    role: str
++    partner: UserBrief
++    completed_at: UtcDatetime
++
++
++class HandoverResponse(CamelModel):
++    handover: HandoverOut
++
++
++class ContactResponse(CamelModel):
++    contact: ContactOut
++
++
++class AcceptResponse(CamelModel):
++    """PATCH /api/requests/:id/accept."""
++
++    request: ReceiveRequestOut
++    post: PostOut
++    handover: HandoverOut
++
++
++class CompleteResponse(CamelModel):
++    handover: HandoverOut
++    post: PostOut
++
++
++class CancelResponse(CamelModel):
++    handover: HandoverOut
++    request: ReceiveRequestOut
++    post: PostOut
++
++
++class HistoryListResponse(CamelModel):
++    data: list[HistoryItemOut]
++    pagination: Pagination
+diff --git a/backend/app/handovers/service.py b/backend/app/handovers/service.py
+new file mode 100644
+index 0000000..6fed0ee
+--- /dev/null
++++ b/backend/app/handovers/service.py
+@@ -0,0 +1,133 @@
++"""Nghiệp vụ bàn giao (doc 8.15).
++
++Thứ tự kiểm tra: 404 -> 403 -> 409. Hoàn thành và hủy bàn giao đổi trạng thái của cả bài,
++yêu cầu và bàn giao trong cùng transaction, khóa bài trước rồi mới khóa bàn giao.
++"""
++from datetime import datetime, timezone
++
++from psycopg import Connection
++
++from app.core.errors import ApiError, field_error
++from app.core.schemas import paged
++from app.handovers import repository
++from app.handovers.schemas import HandoverUpdateRequest, HistoryQuery
++from app.posts import repository as posts_repo
++from app.posts.service import POST_NOT_FOUND
++from app.receive_requests import repository as requests_repo
++from app.users import repository as users_repo
++
++HANDOVER_NOT_FOUND = "Không tìm thấy lượt bàn giao"
++NO_HANDOVER = "Bài đăng này chưa có lượt bàn giao"
++NOT_PARTY = "Chỉ chủ bài và người nhận được chọn mới xem được lượt bàn giao này"
++NOT_PARTY_CANCEL = "Chỉ chủ bài và người nhận được chọn mới hủy được lượt bàn giao này"
++NOT_GIVER_UPDATE = "Chỉ chủ bài được cập nhật thông tin bàn giao"
++NOT_GIVER_COMPLETE = "Chỉ chủ bài được xác nhận đã bàn giao"
++NOT_PENDING = "Lượt bàn giao không còn ở trạng thái chờ bàn giao"
++PAST_TIME = "Thời gian không được ở trong quá khứ"
++GIVEN_REASON = "Món đồ đã được trao"
++
++
++def _is_party(handover: dict, user: dict) -> bool:
++    return user["id"] in (handover["giver_id"], handover["receiver_id"])
++
++
++def _get(conn: Connection, handover_id: int) -> dict:
++    handover = repository.get(conn, handover_id)
++    if handover is None:
++        raise ApiError(404, HANDOVER_NOT_FOUND)
++    return handover
++
++
++def get_post_handover(conn: Connection, user: dict, post_id: int) -> dict:
++    if posts_repo.get_brief(conn, post_id) is None:
++        raise ApiError(404, POST_NOT_FOUND)
++    handover = repository.get_current_for_post(conn, post_id)
++    if handover is None:
++        raise ApiError(404, NO_HANDOVER)
++    if not _is_party(handover, user):
++        raise ApiError(403, NOT_PARTY)
++    return handover
++
++
++def get_contact(conn: Connection, user: dict, handover_id: int) -> dict:
++    """Liên hệ của bên kia, chỉ khi bàn giao còn pending."""
++    handover = _get(conn, handover_id)
++    if not _is_party(handover, user):
++        raise ApiError(403, NOT_PARTY)
++    if handover["status"] != "pending":
++        raise ApiError(409, NOT_PENDING)
++    partner_id = handover["receiver_id"] if user["id"] == handover["giver_id"] else handover["giver_id"]
++    partner = users_repo.get_by_id(conn, partner_id)
++    return {k: partner[k] for k in ("id", "full_name", "email", "phone", "address")}
++
++
++def update_handover(conn: Connection, user: dict, handover_id: int, data: HandoverUpdateRequest) -> dict:
++    with conn.transaction():
++        handover = repository.lock(conn, handover_id)
++        if handover is None:
++            raise ApiError(404, HANDOVER_NOT_FOUND)
++        if user["id"] != handover["giver_id"]:
++            raise ApiError(403, NOT_GIVER_UPDATE)
++        if handover["status"] != "pending":
++            raise ApiError(409, NOT_PENDING)
++        changes = data.model_dump(exclude_unset=True)
++        new_time = changes.get("meeting_time")
++        # Doc: "nếu thay đổi thì không nằm trong quá khứ" -> gửi lại đúng giờ cũ thì vẫn nhận.
++        if new_time is not None and new_time != handover["meeting_time"] and new_time < datetime.now(timezone.utc):
++            raise field_error("meetingTime", PAST_TIME)
++        repository.update(conn, handover_id, changes)
++    return repository.get(conn, handover_id)
++
++
++def _lock_for_finish(conn: Connection, handover_id: int) -> tuple[dict, dict, dict]:
++    """Khóa bài -> bàn giao, đọc yêu cầu được chọn. Trả (bàn giao, bài, yêu cầu)."""
++    current = _get(conn, handover_id)
++    post = posts_repo.lock(conn, current["post_id"], include_deleted=True)
++    handover = repository.lock(conn, handover_id)  # đọc lại sau khi đã khóa bài
++    request = requests_repo.get_brief(conn, handover["request_id"])
++    return handover, post, request
++
++
++def _can_finish(handover: dict, post: dict, request: dict) -> bool:
++    return handover["status"] == "pending" and post["status"] == "reserved" and request["status"] == "accepted"
++
++
++def complete_handover(conn: Connection, user: dict, handover_id: int) -> dict:
++    """Doc 8.15: bàn giao -> completed, bài -> given, các yêu cầu còn chờ -> rejected."""
++    with conn.transaction():
++        handover, post, request = _lock_for_finish(conn, handover_id)
++        if user["id"] != handover["giver_id"]:
++            raise ApiError(403, NOT_GIVER_COMPLETE)
++        if not _can_finish(handover, post, request):
++            raise ApiError(409, NOT_PENDING)
++        repository.set_status(conn, handover_id, "completed")
++        posts_repo.set_status(conn, post["id"], "given")
++        requests_repo.reject_all_pending(conn, post["id"], GIVEN_REASON)
++    return {"handover": repository.get(conn, handover_id), "post": posts_repo.get_detail(conn, post["id"])}
++
++
++def cancel_handover(conn: Connection, user: dict, handover_id: int) -> dict:
++    """Doc 8.15 (US9.4): bàn giao -> cancelled, yêu cầu được chọn -> cancelled, bài -> available.
++    Các yêu cầu khác vẫn chờ để chủ bài xét tiếp."""
++    with conn.transaction():
++        handover, post, request = _lock_for_finish(conn, handover_id)
++        if not _is_party(handover, user):
++            raise ApiError(403, NOT_PARTY_CANCEL)
++        if not _can_finish(handover, post, request):
++            raise ApiError(409, NOT_PENDING)
++        cancelled_by = "owner" if user["id"] == handover["giver_id"] else "requester"
++        repository.set_status(conn, handover_id, "cancelled")
++        requests_repo.cancel_accepted(conn, request["id"], cancelled_by)
++        posts_repo.set_status(conn, post["id"], "available")
++    return {
++        "handover": repository.get(conn, handover_id),
++        "request": requests_repo.get(conn, request["id"]),
++        "post": posts_repo.get_detail(conn, post["id"]),
++    }
++
++
++def list_history(conn: Connection, user: dict, query: HistoryQuery) -> dict:
++    items, total = repository.list_history(
++        conn, user["id"], role=query.role, limit=query.limit, offset=query.offset
++    )
++    return paged(items, total, query)
+diff --git a/backend/app/main.py b/backend/app/main.py
+index eb09506..0f8cf91 100644
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -17,7 +17,9 @@ from app.categories.router import router as categories_router
+ from app.core.config import get_settings
+ from app.core.db import close_pool, get_conn, open_pool
+ from app.core.errors import catch_unexpected_errors, register_exception_handlers
++from app.handovers.router import router as handovers_router
+ from app.posts.router import router as posts_router
++from app.receive_requests.router import router as requests_router
+ from app.users.router import router as users_router
+ 
+ logging.basicConfig(level=logging.INFO, format="%(levelname)s:     [%(name)s] %(message)s")
+@@ -30,7 +32,7 @@ async def lifespan(app: FastAPI):
+     close_pool()
+ 
+ 
+-app = FastAPI(title="Group 8 API", version="0.1.0", lifespan=lifespan, redoc_url=None)
++app = FastAPI(title="Group 8 API", version="0.2.0", lifespan=lifespan, redoc_url=None)
+ 
+ # Thứ tự quan trọng: middleware thêm sau nằm ngoài. CORS phải bọc ngoài middleware bắt lỗi
+ # để cả phản hồi lỗi 500 cũng có header CORS.
+@@ -48,6 +50,8 @@ app.include_router(auth_router)
+ app.include_router(users_router)
+ app.include_router(categories_router)
+ app.include_router(posts_router)
++app.include_router(requests_router)
++app.include_router(handovers_router)
+ 
+ 
+ @app.get("/api/health", tags=["health"])
+diff --git a/backend/app/posts/repository.py b/backend/app/posts/repository.py
+index 522af96..23647c5 100644
+--- a/backend/app/posts/repository.py
++++ b/backend/app/posts/repository.py
+@@ -1,4 +1,8 @@
+-"""Truy cập bảng posts. Mọi giá trị đều truyền qua tham số %s, không ghép chuỗi trực tiếp vào SQL."""
++"""Truy cập bảng posts. Mọi giá trị đều truyền qua tham số %s, không ghép chuỗi trực tiếp vào SQL.
++
++Bài đã ẩn (deleted_at khác NULL, doc 8.17) coi như không tồn tại: mọi hàm đọc đều bỏ qua,
++trừ khi ghi rõ include_deleted=True.
++"""
+ from psycopg import Connection
+ 
+ _DETAIL_SELECT = """
+@@ -11,8 +15,8 @@ _DETAIL_SELECT = """
+     JOIN users u ON u.id = p.owner_id
+ """
+ 
+-# Chỉ những cột này được phép sửa qua PATCH.
+-UPDATABLE_COLUMNS = {"title", "category_id", "description", "item_condition", "location", "image_url", "status"}
++# Chỉ những cột này được phép sửa qua PATCH. status đổi qua set_status (luồng xét duyệt, bàn giao).
++UPDATABLE_COLUMNS = {"title", "category_id", "description", "item_condition", "location", "image_url"}
+ 
+ 
+ def _escape_like(text: str) -> str:
+@@ -30,18 +34,42 @@ def _nest(row: dict, *, with_owner: bool) -> dict:
+ 
+ 
+ def get_detail(conn: Connection, post_id: int) -> dict | None:
+-    row = conn.execute(_DETAIL_SELECT + " WHERE p.id = %s", (post_id,)).fetchone()
++    row = conn.execute(_DETAIL_SELECT + " WHERE p.id = %s AND p.deleted_at IS NULL", (post_id,)).fetchone()
+     return _nest(row, with_owner=True) if row else None
+ 
+ 
+-def get_owner_and_status(conn: Connection, post_id: int) -> dict | None:
+-    return conn.execute("SELECT owner_id, status FROM posts WHERE id = %s", (post_id,)).fetchone()
++def get_brief(conn: Connection, post_id: int, *, include_deleted: bool = False) -> dict | None:
++    """id, owner_id, status, deleted_at của bài, không khóa."""
++    hidden = "" if include_deleted else " AND deleted_at IS NULL"
++    return conn.execute(
++        f"SELECT id, owner_id, status, deleted_at FROM posts WHERE id = %s{hidden}", (post_id,)
++    ).fetchone()
++
++
++def lock(conn: Connection, post_id: int, *, share: bool = False, include_deleted: bool = False) -> dict | None:
++    """Như get_brief nhưng khóa dòng tới hết transaction (phải gọi trong `with conn.transaction()`).
+ 
++    - FOR UPDATE: đổi trạng thái bài (chấp nhận, bàn giao, xóa). Các thao tác như vậy trên
++      cùng một bài phải chờ nhau, nên không bao giờ có 2 người cùng được chấp nhận.
++    - FOR SHARE (share=True): gửi yêu cầu nhận. Nhiều người gửi cùng lúc không chặn nhau,
++      nhưng phải chờ nếu chủ bài đang chấp nhận hoặc xóa bài.
++    Thứ tự khóa luôn là bài trước, rồi mới tới yêu cầu/bàn giao, để không bị deadlock.
++    """
++    hidden = "" if include_deleted else " AND deleted_at IS NULL"
++    mode = "FOR SHARE" if share else "FOR UPDATE"
++    return conn.execute(
++        f"SELECT id, owner_id, status, deleted_at FROM posts WHERE id = %s{hidden} {mode}", (post_id,)
++    ).fetchone()
+ 
+-def list_summaries(conn: Connection, *, category_id: int | None, location: str | None, status: str | None,
+-                   q: str | None, limit: int, offset: int) -> tuple[list[dict], int]:
+-    conditions: list[str] = []
++
++def list_summaries(conn: Connection, *, limit: int, offset: int, owner_id: int | None = None,
++                   category_id: int | None = None, location: str | None = None, status: str | None = None,
++                   q: str | None = None) -> tuple[list[dict], int]:
++    conditions: list[str] = ["p.deleted_at IS NULL"]
+     params: list = []
++    if owner_id is not None:
++        conditions.append("p.owner_id = %s")
++        params.append(owner_id)
+     if category_id is not None:
+         conditions.append("p.category_id = %s")
+         params.append(category_id)
+@@ -54,7 +82,7 @@ def list_summaries(conn: Connection, *, category_id: int | None, location: str |
+     if q:
+         conditions.append("p.title ILIKE %s")
+         params.append(f"%{_escape_like(q)}%")
+-    where = ("WHERE " + " AND ".join(conditions)) if conditions else ""
++    where = "WHERE " + " AND ".join(conditions)
+ 
+     total = conn.execute(f"SELECT count(*) AS total FROM posts p {where}", params).fetchone()["total"]
+     rows = conn.execute(
+@@ -93,8 +121,22 @@ def update(conn: Connection, post_id: int, changes: dict) -> None:
+     if unknown:
+         raise ValueError(f"Không được sửa cột: {unknown}")
+     assignments = ", ".join(f"{column} = %s" for column in changes)  # tên cột đã kiểm tra ở trên
+-    conn.execute(f"UPDATE posts SET {assignments} WHERE id = %s", [*changes.values(), post_id])
++    conn.execute(
++        f"UPDATE posts SET {assignments} WHERE id = %s AND deleted_at IS NULL",
++        [*changes.values(), post_id],
++    )
++
++
++def set_status(conn: Connection, post_id: int, status: str) -> None:
++    """Chỉ dùng trong luồng xét duyệt/bàn giao, sau khi đã khóa bài bằng lock()."""
++    conn.execute("UPDATE posts SET status = %s WHERE id = %s", (status, post_id))
++
++
++def hide(conn: Connection, post_id: int) -> None:
++    """Xóa mềm: bài từng có yêu cầu thì chỉ ẩn để giữ lịch sử yêu cầu và bàn giao."""
++    conn.execute("UPDATE posts SET deleted_at = now() WHERE id = %s", (post_id,))
+ 
+ 
+ def delete(conn: Connection, post_id: int) -> None:
++    """Xóa hẳn: chỉ dùng cho bài chưa từng có yêu cầu nào."""
+     conn.execute("DELETE FROM posts WHERE id = %s", (post_id,))
+diff --git a/backend/app/posts/schemas.py b/backend/app/posts/schemas.py
+index 55b0b0a..a7aceea 100644
+--- a/backend/app/posts/schemas.py
++++ b/backend/app/posts/schemas.py
+@@ -1,11 +1,19 @@
+-from typing import Annotated, Literal
++from typing import Annotated, Any, Literal
+ from urllib.parse import urlsplit
+ 
+-from pydantic import BeforeValidator, Field, StringConstraints, field_validator, model_validator
++from pydantic import BeforeValidator, Field, StringConstraints, field_validator
+ 
+ from app.categories.schemas import CategoryOut
+-from app.core.errors import FIELD_LABELS, SELECT_FIELDS
+-from app.core.schemas import PG_INT_MAX, CamelModel, UtcDatetime, vi_error
++from app.core.schemas import (
++    PG_INT_MAX,
++    CamelModel,
++    ListQuery,
++    Pagination,
++    UserBrief,
++    UtcDatetime,
++    reject_null,
++    vi_error,
++)
+ 
+ # Giá trị cố định theo spec 8.2, khớp CHECK trong database/schema.sql.
+ ItemCondition = Literal["new", "like_new", "used"]
+@@ -54,43 +62,30 @@ class PostUpdateRequest(CamelModel):
+     item_condition: ItemCondition | None = None
+     location: Location | None = None
+     image_url: ImageUrl = None
+-    status: PostStatus | None = None
++    # Sprint 2 (doc 8.17): không còn sửa status ở đây. Gửi lên (giá trị gì cũng vậy) thì trả 409,
++    # vì trạng thái bài chỉ đổi qua chấp nhận yêu cầu, xác nhận bàn giao và hủy bàn giao.
++    status: Any = Field(default=None, description="Không dùng nữa: gửi trường này sẽ bị trả 409")
+ 
+-    @field_validator("title", "category_id", "description", "item_condition", "location", "status", mode="before")
+-    @classmethod
+-    def _reject_null(cls, value, info):
+-        # Chỉ chạy với trường FE có gửi lên. Các trường bắt buộc không được gửi null.
+-        if value is None:
+-            field = {"category_id": "categoryId", "item_condition": "itemCondition"}.get(info.field_name, info.field_name)
+-            verb = "chọn" if field in SELECT_FIELDS else "nhập"
+-            raise vi_error(f"Vui lòng {verb} {FIELD_LABELS[field]}")
+-        return value
++    _no_null = field_validator("title", "category_id", "description", "item_condition", "location",
++                               mode="before")(reject_null)
+ 
+ 
+-class PostListQuery(CamelModel):
+-    """Tham số lọc của GET /api/posts. Tham số để trống (?q=) coi như không lọc."""
++class PostListQuery(ListQuery):
++    """Tham số lọc của GET /api/posts (doc 8.11), các điều kiện kết hợp bằng AND."""
+ 
+     category_id: CategoryId | None = None
+     location: Annotated[str | None, StringConstraints(strip_whitespace=True, max_length=255)] = None
+     status: PostStatus | None = None
+     q: Annotated[str | None, StringConstraints(strip_whitespace=True, max_length=150)] = None
+-    page: Annotated[int, Field(ge=1, le=100_000)] = 1
+-    limit: Annotated[int, Field(ge=1)] = 12  # lớn hơn 50 thì tự hạ xuống 50 (spec: tối đa 50)
+ 
+-    @model_validator(mode="before")
+-    @classmethod
+-    def _blank_to_none(cls, data):
+-        if isinstance(data, dict):
+-            return {k: v for k, v in data.items() if not (isinstance(v, str) and not v.strip())}
+-        return data
+ 
++class MyPostsQuery(ListQuery):
++    """GET /api/users/me/posts (doc 8.10)."""
+ 
+-# ---------- Response ----------
++    status: PostStatus | None = None
+ 
+-class OwnerOut(CamelModel):
+-    id: int
+-    full_name: str
+ 
++# ---------- Response ----------
+ 
+ class PostOut(CamelModel):
+     """Object Post đầy đủ theo spec 8.4 (chi tiết, tạo, sửa)."""
+@@ -103,7 +98,7 @@ class PostOut(CamelModel):
+     image_url: str | None
+     status: str
+     category: CategoryOut
+-    owner: OwnerOut
++    owner: UserBrief
+     created_at: UtcDatetime
+     updated_at: UtcDatetime
+ 
+@@ -120,13 +115,6 @@ class PostSummaryOut(CamelModel):
+     created_at: UtcDatetime
+ 
+ 
+-class Pagination(CamelModel):
+-    page: int
+-    limit: int
+-    total: int
+-    total_pages: int
+-
+-
+ class PostListResponse(CamelModel):
+     data: list[PostSummaryOut]
+     pagination: Pagination
+diff --git a/backend/app/posts/service.py b/backend/app/posts/service.py
+index 218bdc7..baacb01 100644
+--- a/backend/app/posts/service.py
++++ b/backend/app/posts/service.py
+@@ -1,34 +1,40 @@
+ """Nghiệp vụ bài đăng: kiểm tra quyền và dữ liệu trước khi gọi repository."""
+-import math
+-
+ from psycopg import Connection, errors as pg_errors
+ 
+ from app.categories import repository as categories_repo
+ from app.core.errors import ApiError, field_error
++from app.core.schemas import paged
+ from app.posts import repository
+-from app.posts.schemas import PostCreateRequest, PostListQuery, PostUpdateRequest
++from app.posts.schemas import MyPostsQuery, PostCreateRequest, PostListQuery, PostUpdateRequest
++from app.receive_requests import repository as requests_repo
+ 
+-MAX_LIMIT = 50
+ POST_NOT_FOUND = "Không tìm thấy bài đăng"
+ CATEGORY_NOT_FOUND = "Danh mục không tồn tại"
+ NOT_OWNER = "Bạn chỉ có thể sửa hoặc xóa bài đăng của mình"
++STATUS_LOCKED = "Trạng thái bài chỉ thay đổi qua xét duyệt và bàn giao"
++CANNOT_DELETE_GIVEN = "Không thể xóa bài đăng đã trao để giữ lịch sử"
++CANNOT_DELETE_RESERVED = "Món đồ đang được giữ cho người nhận, hãy hủy bàn giao trước khi xóa"
++CANNOT_DELETE_PENDING = "Bài đăng đang có yêu cầu chờ duyệt, hãy xử lý các yêu cầu trước khi xóa"
+ 
+ 
+ def list_posts(conn: Connection, query: PostListQuery) -> dict:
+-    limit = min(query.limit, MAX_LIMIT)
+     items, total = repository.list_summaries(
+         conn,
+         category_id=query.category_id,
+         location=query.location,
+         status=query.status,
+         q=query.q,
+-        limit=limit,
+-        offset=(query.page - 1) * limit,
++        limit=query.limit,
++        offset=query.offset,
++    )
++    return paged(items, total, query)
++
++
++def list_my_posts(conn: Connection, user: dict, query: MyPostsQuery) -> dict:
++    items, total = repository.list_summaries(
++        conn, owner_id=user["id"], status=query.status, limit=query.limit, offset=query.offset
+     )
+-    return {
+-        "data": items,
+-        "pagination": {"page": query.page, "limit": limit, "total": total, "total_pages": math.ceil(total / limit)},
+-    }
++    return paged(items, total, query)
+ 
+ 
+ def get_post(conn: Connection, post_id: int) -> dict:
+@@ -48,19 +54,21 @@ def create_post(conn: Connection, owner: dict, data: PostCreateRequest) -> dict:
+     return get_post(conn, post_id)
+ 
+ 
+-def _load_for_change(conn: Connection, post_id: int) -> dict:
+-    current = repository.get_owner_and_status(conn, post_id)
+-    if current is None:
++def _load_own_post(conn: Connection, user: dict, post_id: int, *, lock: bool = False) -> dict:
++    post = repository.lock(conn, post_id) if lock else repository.get_brief(conn, post_id)
++    if post is None:
+         raise ApiError(404, POST_NOT_FOUND)
+-    return current
++    if post["owner_id"] != user["id"]:  # Sprint 2 vẫn chỉ chủ bài (admin để Sprint 3)
++        raise ApiError(403, NOT_OWNER)
++    return post
+ 
+ 
+ def update_post(conn: Connection, user: dict, post_id: int, data: PostUpdateRequest) -> dict:
+-    current = _load_for_change(conn, post_id)
+-    if current["owner_id"] != user["id"]:  # spec: chỉ chủ bài được sửa
+-        raise ApiError(403, NOT_OWNER)
++    _load_own_post(conn, user, post_id)
++    if "status" in data.model_fields_set:
++        raise ApiError(409, STATUS_LOCKED)
+ 
+-    changes = data.model_dump(exclude_unset=True)  # chỉ những trường FE thật sự gửi lên
++    changes = data.model_dump(exclude_unset=True, exclude={"status"})  # chỉ những trường FE thật sự gửi lên
+     if "category_id" in changes and not categories_repo.exists(conn, changes["category_id"]):
+         raise field_error("categoryId", CATEGORY_NOT_FOUND)
+     try:
+@@ -71,9 +79,18 @@ def update_post(conn: Connection, user: dict, post_id: int, data: PostUpdateRequ
+ 
+ 
+ def delete_post(conn: Connection, user: dict, post_id: int) -> None:
+-    current = _load_for_change(conn, post_id)
+-    # Sprint 1: chỉ chủ bài được xóa, xóa được ở mọi trạng thái (kể cả given), xóa hẳn khỏi DB.
+-    # Sprint sau mới thêm xóa mềm (cột đánh dấu đã xóa) để admin xem lại.
+-    if current["owner_id"] != user["id"]:
+-        raise ApiError(403, NOT_OWNER)
+-    repository.delete(conn, post_id)
++    """Doc 8.17: bài đang có yêu cầu chờ, đang giữ hoặc đã trao thì không xóa được (409).
++    Bài chưa từng có yêu cầu thì xóa hẳn; bài từng có yêu cầu (đều đã từ chối/hủy) thì ẩn."""
++    with conn.transaction():
++        # Khóa bài để không ai gửi yêu cầu hay được chấp nhận chen vào giữa lúc kiểm tra và xóa.
++        post = _load_own_post(conn, user, post_id, lock=True)
++        if post["status"] == "given":
++            raise ApiError(409, CANNOT_DELETE_GIVEN)
++        if post["status"] == "reserved":
++            raise ApiError(409, CANNOT_DELETE_RESERVED)
++        if requests_repo.post_has_requests(conn, post_id, status="pending"):
++            raise ApiError(409, CANNOT_DELETE_PENDING)
++        if requests_repo.post_has_requests(conn, post_id):
++            repository.hide(conn, post_id)
++        else:
++            repository.delete(conn, post_id)
+diff --git a/backend/app/receive_requests/__init__.py b/backend/app/receive_requests/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/backend/app/receive_requests/repository.py b/backend/app/receive_requests/repository.py
+new file mode 100644
+index 0000000..b184904
+--- /dev/null
++++ b/backend/app/receive_requests/repository.py
+@@ -0,0 +1,144 @@
++"""Truy cập bảng receive_requests."""
++from psycopg import Connection
++
++_SELECT = """
++    SELECT r.id, r.post_id, r.message, r.receive_method, r.status, r.rejection_reason, r.cancelled_by,
++           r.created_at, r.updated_at,
++           u.id AS requester_id, u.full_name AS requester_full_name
++    FROM receive_requests r
++    JOIN users u ON u.id = r.requester_id
++"""
++
++# Yêu cầu còn hiệu lực: chặn người đó gửi thêm yêu cầu cho cùng bài (đã hủy thì được gửi lại).
++ACTIVE_STATUSES = ("pending", "accepted", "rejected")
++
++
++def _nest(row: dict) -> dict:
++    request = {k: v for k, v in row.items() if not k.startswith("requester_")}
++    request["requester"] = {"id": row["requester_id"], "full_name": row["requester_full_name"]}
++    return request
++
++
++def get(conn: Connection, request_id: int) -> dict | None:
++    row = conn.execute(_SELECT + " WHERE r.id = %s", (request_id,)).fetchone()
++    return _nest(row) if row else None
++
++
++def get_brief(conn: Connection, request_id: int, *, lock: bool = False) -> dict | None:
++    """id, post_id, requester_id, status, receive_method. lock=True: khóa dòng (trong transaction)."""
++    return conn.execute(
++        "SELECT id, post_id, requester_id, status, receive_method FROM receive_requests WHERE id = %s"
++        + (" FOR UPDATE" if lock else ""),
++        (request_id,),
++    ).fetchone()
++
++
++def find_active_status(conn: Connection, post_id: int, requester_id: int) -> str | None:
++    row = conn.execute(
++        "SELECT status FROM receive_requests WHERE post_id = %s AND requester_id = %s AND status = ANY(%s) LIMIT 1",
++        (post_id, requester_id, list(ACTIVE_STATUSES)),
++    ).fetchone()
++    return row["status"] if row else None
++
++
++def post_has_requests(conn: Connection, post_id: int, *, status: str | None = None) -> bool:
++    sql = "SELECT 1 FROM receive_requests WHERE post_id = %s"
++    params: list = [post_id]
++    if status:
++        sql += " AND status = %s"
++        params.append(status)
++    return conn.execute(sql + " LIMIT 1", params).fetchone() is not None
++
++
++def create(conn: Connection, *, post_id: int, requester_id: int, message: str | None, receive_method: str) -> int:
++    return conn.execute(
++        """
++        INSERT INTO receive_requests (post_id, requester_id, message, receive_method)
++        VALUES (%s, %s, %s, %s)
++        RETURNING id
++        """,
++        (post_id, requester_id, message, receive_method),
++    ).fetchone()["id"]
++
++
++def list_for_post(conn: Connection, post_id: int, *, status: str | None, limit: int, offset: int):
++    where, params = "WHERE r.post_id = %s", [post_id]
++    if status:
++        where += " AND r.status = %s"
++        params.append(status)
++    total = conn.execute(f"SELECT count(*) AS total FROM receive_requests r {where}", params).fetchone()["total"]
++    rows = conn.execute(
++        f"{_SELECT} {where} ORDER BY r.created_at DESC, r.id DESC LIMIT %s OFFSET %s",
++        [*params, limit, offset],
++    ).fetchall()
++    return [_nest(r) for r in rows], total
++
++
++def list_for_requester(conn: Connection, requester_id: int, *, status: str | None, limit: int, offset: int):
++    """Yêu cầu của một người, kèm thông tin rút gọn của bài (kể cả bài đã ẩn, để giữ lịch sử)."""
++    where, params = "WHERE r.requester_id = %s", [requester_id]
++    if status:
++        where += " AND r.status = %s"
++        params.append(status)
++    total = conn.execute(f"SELECT count(*) AS total FROM receive_requests r {where}", params).fetchone()["total"]
++    rows = conn.execute(
++        f"""
++        SELECT r.id, r.message, r.receive_method, r.status, r.rejection_reason, r.cancelled_by,
++               r.created_at, r.updated_at,
++               p.id AS post_id, p.title AS post_title, p.image_url AS post_image_url, p.status AS post_status
++        FROM receive_requests r
++        JOIN posts p ON p.id = r.post_id
++        {where}
++        ORDER BY r.created_at DESC, r.id DESC
++        LIMIT %s OFFSET %s
++        """,
++        [*params, limit, offset],
++    ).fetchall()
++    items = []
++    for row in rows:
++        item = {k: v for k, v in row.items() if not k.startswith("post_")}
++        item["post"] = {"id": row["post_id"], "title": row["post_title"],
++                        "image_url": row["post_image_url"], "status": row["post_status"]}
++        items.append(item)
++    return items, total
++
++
++# ---------- Đổi trạng thái ----------
++# Các hàm *_if_pending đổi trạng thái có điều kiện ngay trong câu UPDATE: nếu hai thao tác
++# chạy cùng lúc trên một yêu cầu, chỉ một cái thành công, cái còn lại nhận False.
++
++def cancel_if_pending(conn: Connection, request_id: int) -> bool:
++    row = conn.execute(
++        "UPDATE receive_requests SET status = 'cancelled', cancelled_by = 'requester' "
++        "WHERE id = %s AND status = 'pending' RETURNING id",
++        (request_id,),
++    ).fetchone()
++    return row is not None
++
++
++def reject_if_pending(conn: Connection, request_id: int, reason: str | None) -> bool:
++    row = conn.execute(
++        "UPDATE receive_requests SET status = 'rejected', rejection_reason = %s "
++        "WHERE id = %s AND status = 'pending' RETURNING id",
++        (reason, request_id),
++    ).fetchone()
++    return row is not None
++
++
++def set_accepted(conn: Connection, request_id: int) -> None:
++    conn.execute("UPDATE receive_requests SET status = 'accepted' WHERE id = %s", (request_id,))
++
++
++def cancel_accepted(conn: Connection, request_id: int, cancelled_by: str) -> None:
++    conn.execute(
++        "UPDATE receive_requests SET status = 'cancelled', cancelled_by = %s WHERE id = %s",
++        (cancelled_by, request_id),
++    )
++
++
++def reject_all_pending(conn: Connection, post_id: int, reason: str) -> None:
++    conn.execute(
++        "UPDATE receive_requests SET status = 'rejected', rejection_reason = %s "
++        "WHERE post_id = %s AND status = 'pending'",
++        (reason, post_id),
++    )
+diff --git a/backend/app/receive_requests/router.py b/backend/app/receive_requests/router.py
+new file mode 100644
+index 0000000..2f60e9c
+--- /dev/null
++++ b/backend/app/receive_requests/router.py
+@@ -0,0 +1,64 @@
++"""API yêu cầu nhận đồ (doc 8.13) và xét duyệt (doc 8.14). Mọi API đều cần đăng nhập."""
++from typing import Annotated
++
++from fastapi import APIRouter, Body, Depends, Path, Query, status
++from psycopg import Connection
++
++from app.auth.dependencies import get_current_user
++from app.core.db import get_conn
++from app.core.schemas import PG_INT_MAX
++from app.handovers.schemas import AcceptResponse
++from app.receive_requests import service
++from app.receive_requests.schemas import (
++    CreateRequestBody,
++    MyRequestListResponse,
++    ReceiveRequestListResponse,
++    ReceiveRequestResponse,
++    RejectBody,
++    RequestListQuery,
++)
++
++router = APIRouter(prefix="/api", tags=["requests"])
++
++Conn = Annotated[Connection, Depends(get_conn)]
++CurrentUser = Annotated[dict, Depends(get_current_user)]
++PostId = Annotated[int, Path(ge=1, le=PG_INT_MAX)]
++RequestId = Annotated[int, Path(ge=1, le=PG_INT_MAX)]
++
++
++@router.post("/posts/{post_id}/requests", response_model=ReceiveRequestResponse,
++             status_code=status.HTTP_201_CREATED)
++def create_request(post_id: PostId, data: CreateRequestBody, user: CurrentUser, conn: Conn):
++    """Gửi yêu cầu nhận đồ (US8.1–8.2). Bài phải còn đồ và không phải của mình."""
++    return {"request": service.create_request(conn, user, post_id, data)}
++
++
++@router.get("/users/me/requests", response_model=MyRequestListResponse)
++def list_my_requests(query: Annotated[RequestListQuery, Query()], user: CurrentUser, conn: Conn):
++    """Yêu cầu mình đã gửi và kết quả xét duyệt (US8.3, US8.5)."""
++    return service.list_my_requests(conn, user, query)
++
++
++@router.patch("/requests/{request_id}/cancel", response_model=ReceiveRequestResponse)
++def cancel_request(request_id: RequestId, user: CurrentUser, conn: Conn):
++    """Người gửi hủy yêu cầu đang chờ (US8.4). Không cần body."""
++    return {"request": service.cancel_request(conn, user, request_id)}
++
++
++@router.get("/posts/{post_id}/requests", response_model=ReceiveRequestListResponse)
++def list_post_requests(post_id: PostId, query: Annotated[RequestListQuery, Query()], user: CurrentUser, conn: Conn):
++    """Chủ bài xem các yêu cầu gửi tới bài của mình (US9.1)."""
++    return service.list_post_requests(conn, user, post_id, query)
++
++
++@router.patch("/requests/{request_id}/accept", response_model=AcceptResponse)
++def accept_request(request_id: RequestId, user: CurrentUser, conn: Conn):
++    """Chủ bài chấp nhận yêu cầu (US9.2): bài chuyển sang reserved và mở lượt bàn giao. Không cần body."""
++    return service.accept_request(conn, user, request_id)
++
++
++@router.patch("/requests/{request_id}/reject", response_model=ReceiveRequestResponse)
++def reject_request(request_id: RequestId, user: CurrentUser, conn: Conn,
++                   data: Annotated[RejectBody | None, Body()] = None):
++    """Chủ bài từ chối yêu cầu (US9.3). Body tùy chọn: { "reason": "..." }."""
++    return {"request": service.reject_request(conn, user, request_id, data)}
+diff --git a/backend/app/receive_requests/schemas.py b/backend/app/receive_requests/schemas.py
+new file mode 100644
+index 0000000..ec0f171
+--- /dev/null
++++ b/backend/app/receive_requests/schemas.py
+@@ -0,0 +1,82 @@
++from typing import Annotated, Literal
++
++from pydantic import BeforeValidator, StringConstraints
++
++from app.core.schemas import CamelModel, ListQuery, Pagination, ReceiveMethod, UserBrief, UtcDatetime
++from app.users.schemas import optional_text
++
++RequestStatus = Literal["pending", "accepted", "rejected", "cancelled"]
++
++# Lời nhắn / lý do: tùy chọn, tối đa 1000 ký tự; rỗng = null.
++LongText = Annotated[Annotated[str, StringConstraints(max_length=1000)] | None, BeforeValidator(optional_text)]
++
++
++# ---------- Request ----------
++
++class CreateRequestBody(CamelModel):
++    """POST /api/posts/:id/requests (doc 8.13)."""
++
++    message: LongText = None
++    receive_method: ReceiveMethod
++
++
++class RejectBody(CamelModel):
++    """PATCH /api/requests/:id/reject: body tùy chọn (doc 8.14)."""
++
++    reason: LongText = None
++
++
++class RequestListQuery(ListQuery):
++    status: RequestStatus | None = None
++
++
++# ---------- Response ----------
++
++class ReceiveRequestOut(CamelModel):
++    """Object ReceiveRequest theo doc 8.12. Không có thông tin liên hệ của người gửi."""
++
++    id: int
++    post_id: int
++    requester: UserBrief
++    message: str | None
++    receive_method: str
++    status: str
++    rejection_reason: str | None
++    cancelled_by: str | None
++    created_at: UtcDatetime
++    updated_at: UtcDatetime
++
++
++class RequestPostOut(CamelModel):
++    id: int
++    title: str
++    image_url: str | None
++    status: str
++
++
++class MyRequestOut(CamelModel):
++    """Một dòng trong GET /api/users/me/requests: kèm bài, không kèm requester (là chính mình)."""
++
++    id: int
++    post: RequestPostOut
++    message: str | None
++    receive_method: str
++    status: str
++    rejection_reason: str | None
++    cancelled_by: str | None
++    created_at: UtcDatetime
++    updated_at: UtcDatetime
++
++
++class ReceiveRequestResponse(CamelModel):
++    request: ReceiveRequestOut
++
++
++class ReceiveRequestListResponse(CamelModel):
++    data: list[ReceiveRequestOut]
++    pagination: Pagination
++
++
++class MyRequestListResponse(CamelModel):
++    data: list[MyRequestOut]
++    pagination: Pagination
+diff --git a/backend/app/receive_requests/service.py b/backend/app/receive_requests/service.py
+new file mode 100644
+index 0000000..868c09f
+--- /dev/null
++++ b/backend/app/receive_requests/service.py
+@@ -0,0 +1,134 @@
++"""Nghiệp vụ yêu cầu nhận đồ (doc 8.13) và xét duyệt (doc 8.14).
++
++Thứ tự kiểm tra ở mọi API: 404 (không có) -> 403 (không có quyền) -> 409 (trạng thái không cho phép).
++Thao tác đổi trạng thái chạy trong transaction và khóa bài trước, để hai người bấm cùng lúc
++không thể làm sai luật (vd. hai yêu cầu cùng được chấp nhận). DB còn có ràng buộc chặn lần nữa.
++"""
++from psycopg import Connection, errors as pg_errors
++
++from app.core.errors import ApiError
++from app.core.schemas import paged
++from app.handovers import repository as handovers_repo
++from app.posts import repository as posts_repo
++from app.posts.service import POST_NOT_FOUND
++from app.receive_requests import repository
++from app.receive_requests.schemas import CreateRequestBody, RejectBody, RequestListQuery
++
++REQUEST_NOT_FOUND = "Không tìm thấy yêu cầu nhận đồ"
++OWN_POST = "Bạn không thể xin nhận món đồ của chính mình"
++POST_UNAVAILABLE = "Món đồ không còn ở trạng thái có thể nhận"
++ALREADY_REQUESTED = "Bạn đã gửi yêu cầu nhận món đồ này"
++ALREADY_ACCEPTED = "Yêu cầu nhận món đồ này của bạn đã được chấp nhận"
++REJECTED_BEFORE = "Yêu cầu nhận món đồ này của bạn đã bị từ chối nên không gửi lại được"
++NOT_REQUESTER = "Bạn chỉ có thể hủy yêu cầu do mình gửi"
++CANCEL_NOT_PENDING = "Chỉ hủy được yêu cầu đang chờ duyệt"
++NOT_POST_OWNER = "Chỉ chủ bài được xem và xét duyệt yêu cầu của bài này"
++REVIEW_NOT_PENDING = "Yêu cầu này không còn ở trạng thái chờ duyệt"
++
++
++# ---------- Người xin nhận ----------
++
++def create_request(conn: Connection, user: dict, post_id: int, data: CreateRequestBody) -> dict:
++    try:
++        with conn.transaction():
++            # FOR SHARE: nếu chủ bài đang chấp nhận/xóa bài thì chờ xong rồi mới kiểm tra.
++            post = posts_repo.lock(conn, post_id, share=True)
++            if post is None:
++                raise ApiError(404, POST_NOT_FOUND)
++            if post["owner_id"] == user["id"]:
++                raise ApiError(403, OWN_POST)
++            active = repository.find_active_status(conn, post_id, user["id"])
++            if active == "rejected":
++                raise ApiError(409, REJECTED_BEFORE)
++            if active == "accepted":
++                raise ApiError(409, ALREADY_ACCEPTED)
++            if active == "pending":
++                raise ApiError(409, ALREADY_REQUESTED)
++            if post["status"] != "available":
++                raise ApiError(409, POST_UNAVAILABLE)
++            request_id = repository.create(
++                conn, post_id=post_id, requester_id=user["id"],
++                message=data.message, receive_method=data.receive_method,
++            )
++    except pg_errors.UniqueViolation:  # bấm gửi 2 lần thật nhanh: DB chặn bản thứ hai
++        raise ApiError(409, ALREADY_REQUESTED)
++    return repository.get(conn, request_id)
++
++
++def list_my_requests(conn: Connection, user: dict, query: RequestListQuery) -> dict:
++    items, total = repository.list_for_requester(
++        conn, user["id"], status=query.status, limit=query.limit, offset=query.offset
++    )
++    return paged(items, total, query)
++
++
++def cancel_request(conn: Connection, user: dict, request_id: int) -> dict:
++    current = repository.get_brief(conn, request_id)
++    if current is None:
++        raise ApiError(404, REQUEST_NOT_FOUND)
++    if current["requester_id"] != user["id"]:
++        raise ApiError(403, NOT_REQUESTER)
++    if not repository.cancel_if_pending(conn, request_id):
++        raise ApiError(409, CANCEL_NOT_PENDING)
++    return repository.get(conn, request_id)
++
++
++# ---------- Chủ bài xét duyệt ----------
++
++def list_post_requests(conn: Connection, user: dict, post_id: int, query: RequestListQuery) -> dict:
++    post = posts_repo.get_brief(conn, post_id)
++    if post is None:
++        raise ApiError(404, POST_NOT_FOUND)
++    if post["owner_id"] != user["id"]:
++        raise ApiError(403, NOT_POST_OWNER)
++    items, total = repository.list_for_post(
++        conn, post_id, status=query.status, limit=query.limit, offset=query.offset
++    )
++    return paged(items, total, query)
++
++
++def _check_reviewer(conn: Connection, user: dict, request_id: int, *, lock: bool) -> tuple[dict, dict]:
++    """Trả (yêu cầu, bài) sau khi kiểm tra 404/403. lock=True: khóa bài rồi khóa yêu cầu."""
++    current = repository.get_brief(conn, request_id)
++    if current is None:
++        raise ApiError(404, REQUEST_NOT_FOUND)
++    # include_deleted: bài đã ẩn thì không còn yêu cầu chờ, sẽ ra 409 ở bước sau thay vì 404.
++    post = (posts_repo.lock(conn, current["post_id"], include_deleted=True) if lock
++            else posts_repo.get_brief(conn, current["post_id"], include_deleted=True))
++    if post["owner_id"] != user["id"]:
++        raise ApiError(403, NOT_POST_OWNER)
++    if lock:
++        current = repository.get_brief(conn, request_id, lock=True)  # đọc lại sau khi đã khóa
++    return current, post
++
++
++def accept_request(conn: Connection, user: dict, request_id: int) -> dict:
++    """Doc 8.14: yêu cầu -> accepted, bài -> reserved, tạo bàn giao pending; yêu cầu khác vẫn chờ."""
++    try:
++        with conn.transaction():
++            request, post = _check_reviewer(conn, user, request_id, lock=True)
++            if request["status"] != "pending":
++                raise ApiError(409, REVIEW_NOT_PENDING)
++            if post["status"] != "available" or post["deleted_at"] is not None:
++                raise ApiError(409, POST_UNAVAILABLE)
++            repository.set_accepted(conn, request_id)
++            posts_repo.set_status(conn, post["id"], "reserved")
++            handover_id = handovers_repo.create(
++                conn, request_id=request_id, post_id=post["id"], receive_method=request["receive_method"]
++            )
++    except pg_errors.UniqueViolation:  # đề phòng: DB không cho 2 yêu cầu accepted cùng một bài
++        raise ApiError(409, POST_UNAVAILABLE)
++    return {
++        "request": repository.get(conn, request_id),
++        "post": posts_repo.get_detail(conn, post["id"]),
++        "handover": handovers_repo.get(conn, handover_id),
++    }
++
++
++def reject_request(conn: Connection, user: dict, request_id: int, data: RejectBody | None) -> dict:
++    _check_reviewer(conn, user, request_id, lock=False)
++    reason = data.reason if data else None
++    # Đổi có điều kiện ngay trong câu UPDATE: nếu yêu cầu vừa được chấp nhận/hủy thì không đổi gì.
++    if not repository.reject_if_pending(conn, request_id, reason):
++        raise ApiError(409, REVIEW_NOT_PENDING)
++    return repository.get(conn, request_id)
+diff --git a/backend/app/users/repository.py b/backend/app/users/repository.py
+index 5741ceb..040485d 100644
+--- a/backend/app/users/repository.py
++++ b/backend/app/users/repository.py
+@@ -16,11 +16,32 @@ def get_login_row(conn: Connection, email: str) -> dict | None:
+     ).fetchone()
+ 
+ 
+-def email_exists(conn: Connection, email: str) -> bool:
+-    row = conn.execute("SELECT 1 FROM users WHERE lower(email) = lower(%s)", (email,)).fetchone()
++def email_exists(conn: Connection, email: str, *, except_user_id: int | None = None) -> bool:
++    """Email đã có người dùng chưa. except_user_id: bỏ qua chính người đó (khi sửa hồ sơ)."""
++    row = conn.execute(
++        "SELECT 1 FROM users WHERE lower(email) = lower(%s) AND id IS DISTINCT FROM %s",
++        (email, except_user_id),
++    ).fetchone()
+     return row is not None
+ 
+ 
++# Chỉ những cột này được sửa qua PATCH /api/users/me (doc 8.10: không sửa id, role, mật khẩu).
++UPDATABLE_COLUMNS = {"full_name", "email", "phone", "address"}
++
++
++def update(conn: Connection, user_id: int, changes: dict) -> dict:
++    unknown = set(changes) - UPDATABLE_COLUMNS
++    if unknown:
++        raise ValueError(f"Không được sửa cột: {unknown}")
++    if not changes:
++        return get_by_id(conn, user_id)
++    assignments = ", ".join(f"{column} = %s" for column in changes)  # tên cột đã kiểm tra ở trên
++    return conn.execute(
++        f"UPDATE users SET {assignments} WHERE id = %s RETURNING {PUBLIC_COLUMNS}",
++        [*changes.values(), user_id],
++    ).fetchone()
++
++
+ def create(conn: Connection, *, full_name: str, email: str, password_hash: str,
+            phone: str | None, address: str | None) -> dict:
+     # role không truyền vào: DB mặc định 'user' (spec 8.2: đăng ký luôn tạo user).
+diff --git a/backend/app/users/router.py b/backend/app/users/router.py
+index 12cd385..3d877db 100644
+--- a/backend/app/users/router.py
++++ b/backend/app/users/router.py
+@@ -1,14 +1,34 @@
+ from typing import Annotated
+ 
+-from fastapi import APIRouter, Depends
++from fastapi import APIRouter, Depends, Query
++from psycopg import Connection
+ 
+ from app.auth.dependencies import get_current_user
+-from app.users.schemas import UserResponse
++from app.core.db import get_conn
++from app.posts import service as posts_service
++from app.posts.schemas import MyPostsQuery, PostListResponse
++from app.users import service
++from app.users.schemas import UserResponse, UserUpdateRequest
+ 
+ router = APIRouter(prefix="/api/users", tags=["users"])
+ 
++Conn = Annotated[Connection, Depends(get_conn)]
++CurrentUser = Annotated[dict, Depends(get_current_user)]
++
+ 
+ @router.get("/me", response_model=UserResponse)
+-def get_me(user: Annotated[dict, Depends(get_current_user)]):
++def get_me(user: CurrentUser):
+     """Lấy tài khoản hiện tại (cần đăng nhập)."""
+     return {"user": user}
++
++
++@router.patch("/me", response_model=UserResponse)
++def update_me(data: UserUpdateRequest, user: CurrentUser, conn: Conn):
++    """Sửa hồ sơ (US6.2): chỉ gửi trường muốn đổi. Không sửa được id, role, mật khẩu."""
++    return {"user": service.update_me(conn, user, data)}
++
++
++@router.get("/me/posts", response_model=PostListResponse)
++def list_my_posts(query: Annotated[MyPostsQuery, Query()], user: CurrentUser, conn: Conn):
++    """Bài đăng của mình (US6.3), mới nhất trước. Bài đã ẩn không hiện."""
++    return posts_service.list_my_posts(conn, user, query)
+diff --git a/backend/app/users/schemas.py b/backend/app/users/schemas.py
+index 7b4b8cb..8af2178 100644
+--- a/backend/app/users/schemas.py
++++ b/backend/app/users/schemas.py
+@@ -1,5 +1,67 @@
+-from app.core.schemas import CamelModel, UtcDatetime
++import re
++from typing import Annotated
+ 
++from pydantic import BeforeValidator, StringConstraints, field_validator
++
++from app.core.schemas import CamelModel, UtcDatetime, reject_null, vi_error
++
++# Cùng regex với ràng buộc chk_users_email_format trong database/schema.sql,
++# để email nào qua được đây thì DB cũng nhận.
++EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
++PHONE_RE = re.compile(r"^[0-9]{10}$")
++
++
++# ---------- Luật kiểm tra dùng chung cho đăng ký (auth) và sửa hồ sơ ----------
++
++def normalize_email(value):
++    if value is None or (isinstance(value, str) and not value.strip()):
++        raise vi_error("Vui lòng nhập email")
++    if not isinstance(value, str):
++        raise vi_error("Email không hợp lệ")
++    email = value.strip().lower()
++    if len(email) > 255 or not EMAIL_RE.fullmatch(email):
++        raise vi_error("Email không đúng định dạng")
++    return email
++
++
++def optional_phone(value):
++    """Rỗng hoặc null = không có số điện thoại."""
++    if value is None or (isinstance(value, str) and not value.strip()):
++        return None
++    if not isinstance(value, str) or not PHONE_RE.fullmatch(value.strip()):
++        raise vi_error("Số điện thoại phải gồm đúng 10 chữ số")
++    return value.strip()
++
++
++def optional_text(value):
++    """Cắt khoảng trắng; chuỗi rỗng = null."""
++    if isinstance(value, str):
++        value = value.strip()
++        return value or None
++    return value
++
++
++FullName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=100)]
++Email = Annotated[str, BeforeValidator(normalize_email)]
++Phone = Annotated[str | None, BeforeValidator(optional_phone)]
++Address = Annotated[str | None, BeforeValidator(optional_text)]
++
++
++# ---------- Request ----------
++
++class UserUpdateRequest(CamelModel):
++    """PATCH /api/users/me: chỉ gửi trường muốn đổi (doc 8.10).
++    phone, address gửi null hoặc rỗng = xóa. id, role, mật khẩu không có ở đây nên gửi lên cũng bị bỏ qua."""
++
++    full_name: FullName | None = None
++    email: Email | None = None
++    phone: Phone = None
++    address: Address = None
++
++    _no_null = field_validator("full_name", "email", mode="before")(reject_null)
++
++
++# ---------- Response ----------
+ 
+ class UserOut(CamelModel):
+     """Object User theo spec 8.4. Không có password_hash."""
+diff --git a/backend/app/users/service.py b/backend/app/users/service.py
+new file mode 100644
+index 0000000..8b4e984
+--- /dev/null
++++ b/backend/app/users/service.py
+@@ -0,0 +1,17 @@
++from psycopg import Connection, errors as pg_errors
++
++from app.core.errors import ApiError
++from app.users import repository
++from app.users.schemas import UserUpdateRequest
++
++EMAIL_TAKEN = "Email đã được sử dụng"
++
++
++def update_me(conn: Connection, user: dict, data: UserUpdateRequest) -> dict:
++    changes = data.model_dump(exclude_unset=True)  # chỉ những trường FE thật sự gửi lên
++    if "email" in changes and repository.email_exists(conn, changes["email"], except_user_id=user["id"]):
++        raise ApiError(409, EMAIL_TAKEN)
++    try:
++        return repository.update(conn, user["id"], changes)
++    except pg_errors.UniqueViolation:  # người khác vừa lấy email đó cùng lúc
++        raise ApiError(409, EMAIL_TAKEN)
+diff --git a/database/README.md b/database/README.md
+index 63fad59..6c0b0f0 100644
+--- a/database/README.md
++++ b/database/README.md
+@@ -1,9 +1,12 @@
+-# Thiết kế Cơ sở dữ liệu (PostgreSQL) - Sprint 1
++# Thiết kế Cơ sở dữ liệu (PostgreSQL) - Sprint 1 + 2
+ 
+-Thư mục này chứa toàn bộ mã nguồn khởi tạo cơ sở dữ liệu và dữ liệu mẫu kiểm thử cho **Sprint 1**.
++Thư mục này chứa mã nguồn khởi tạo cơ sở dữ liệu và dữ liệu mẫu cho **Sprint 1 và Sprint 2**.
+ 
+ ## 1. Danh sách các file
+-- **`schema.sql`**: Khởi tạo cấu trúc 3 bảng (`users`, `categories`, `posts`), các khóa ngoại, ràng buộc kiểm tra dữ liệu (`CHECK`), chỉ mục (`INDEX`) và `TRIGGER` tự động cập nhật `updated_at`.
++- **`schema.sql`**: Khởi tạo cấu trúc 5 bảng, các khóa ngoại, ràng buộc kiểm tra dữ liệu (`CHECK`), chỉ mục (`INDEX`) và `TRIGGER` tự động cập nhật `updated_at`.
++  - Sprint 1: `users`, `categories`, `posts`.
++  - Sprint 2 (doc 8.18): `posts.deleted_at` (bài bị ẩn), `receive_requests` (yêu cầu nhận đồ), `handovers` (lượt bàn giao).
++- **`migrations/sprint2.sql`**: Nâng cấp DB **đang chạy Sprint 1 và có dữ liệu thật** lên Sprint 2. Chỉ thêm bảng/cột, không xóa dữ liệu, chạy lại nhiều lần vẫn an toàn (xem mục 4).
+ - **`seed.sql`**: Chứa 5 danh mục. Tài khoản và bài đăng mẫu **không** nằm ở đây mà được tạo bằng `backend/scripts/seed_demo.py` (xem mục 3).
+ - **`init.sql`**: File gộp cả `schema.sql` và `seed.sql` để chạy 1 lần duy nhất.
+ 
+@@ -25,7 +28,7 @@ Thư mục này chứa toàn bộ mã nguồn khởi tạo cơ sở dữ liệu
+ 3. Mở file **`init.sql`** và nhấn **Execute / Run (F5)**.
+ 
+ ## 3. Tài khoản mẫu để kiểm thử API & Frontend
+-Sau khi chạy `init.sql`, tạo tài khoản và bài đăng mẫu bằng backend (trong thư mục `backend/`):
++Sau khi chạy `init.sql` (hoặc migration ở mục 4), tạo tài khoản, bài đăng và luồng trao nhận mẫu bằng backend (trong thư mục `backend/`):
+ ```bash
+ .venv/bin/python -m scripts.seed_demo
+ ```
+@@ -39,3 +42,31 @@ Mật khẩu chung (dùng cho `POST /api/auth/login`): **`matkhau123`**
+ | Trần Thị B | `b@gmail.com` | `user` |
+ | Nguyễn Văn A | `a@gmail.com` | `user` |
+ | Lê Hoàng C | `c@gmail.com` | `user` |
++
++## 4. Nâng cấp DB Sprint 1 lên Sprint 2
++
++DB tạo mới bằng `init.sql` đã có sẵn bảng Sprint 2. DB **đang chạy** (như Supabase của nhóm) thì **không chạy lại
++`init.sql`** vì file đó xóa bảng cũ. Thay vào đó chạy migration:
++
++1. Supabase → **SQL Editor** → **New query**.
++2. Dán nội dung `migrations/sprint2.sql` → **Run**.
++3. Kiểm tra: mục **Table Editor** có thêm `receive_requests`, `handovers`, và bảng `posts` có cột `deleted_at`.
++
++Migration chạy trong 1 transaction: lỗi giữa chừng thì không thay đổi gì. Thay đổi dữ liệu duy nhất:
++bài `reserved` chưa có người được chọn (do Sprint 1 cho đổi trạng thái bằng tay) được mở lại thành `available`,
++nếu không chủ bài sẽ không sửa trạng thái hay xóa bài đó được nữa.
++
++## 5. Các ràng buộc Sprint 2 trong DB
++
++Backend kiểm tra trước để trả lỗi rõ ràng, DB chặn thêm một lớp kể cả khi hai request tới cùng lúc:
++
++| Ràng buộc | Ý nghĩa |
++|---|---|
++| `uq_requests_active_per_requester` | Mỗi người tối đa 1 yêu cầu `pending`/`accepted`/`rejected` cho mỗi bài (đã hủy thì gửi lại được) |
++| `uq_requests_one_accepted_per_post` | Mỗi bài tối đa 1 yêu cầu được chấp nhận |
++| `uq_handovers_active_per_post` | Mỗi bài tối đa 1 lượt bàn giao đang chạy hoặc đã xong |
++| `handovers.request_id UNIQUE` | Mỗi yêu cầu tạo tối đa 1 lượt bàn giao |
++| `fk_handovers_request_post` | `post_id` của bàn giao luôn khớp `post_id` của yêu cầu |
++| `chk_requests_cancelled_by_status` | `cancelled_by` có giá trị khi và chỉ khi yêu cầu đã hủy |
++| `chk_handovers_completed_at` | `completed_at` có giá trị khi và chỉ khi đã bàn giao xong |
++| `ON DELETE RESTRICT` | Bài/người dùng đã có yêu cầu thì không xóa hẳn được, để giữ lịch sử |
+diff --git a/database/init.sql b/database/init.sql
+index 8e9ebc2..5590554 100644
+--- a/database/init.sql
++++ b/database/init.sql
+@@ -1,9 +1,11 @@
+ -- ============================================================================
+--- SPRINT 1: THIẾT KẾ CƠ SỞ DỮ LIỆU POSTGRESQL (SCHEMA)
++-- THIẾT KẾ CƠ SỞ DỮ LIỆU POSTGRESQL (SCHEMA) - SPRINT 1 + SPRINT 2
+ -- Hệ thống: Chia sẻ / Trao tặng đồ cũ
+ -- ============================================================================
+ 
+ -- Xóa bảng cũ nếu cần chạy lại từ đầu
++DROP TABLE IF EXISTS handovers CASCADE;
++DROP TABLE IF EXISTS receive_requests CASCADE;
+ DROP TABLE IF EXISTS posts CASCADE;
+ DROP TABLE IF EXISTS categories CASCADE;
+ DROP TABLE IF EXISTS users CASCADE;
+@@ -50,7 +52,9 @@ CREATE TABLE posts (
+     status VARCHAR(20) NOT NULL DEFAULT 'available'
+         CONSTRAINT chk_posts_status CHECK (status IN ('available', 'reserved', 'given')),
+     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    -- Sprint 2: bài từng có yêu cầu thì xóa = ẩn (ghi thời điểm), NULL = đang hiển thị.
++    deleted_at TIMESTAMPTZ
+ );
+ 
+ -- 4. INDEX tối ưu hiệu năng truy vấn cho API (GET /api/posts)
+@@ -73,6 +77,86 @@ BEFORE UPDATE ON posts
+ FOR EACH ROW
+ EXECUTE FUNCTION update_updated_at_column();
+ 
++-- ============================================================================
++-- SPRINT 2: YÊU CẦU NHẬN ĐỒ VÀ BÀN GIAO (doc mục 8.18)
++-- Các ràng buộc dưới đây giữ đúng luật nghiệp vụ ngay trong DB, kể cả khi
++-- hai request tới cùng lúc (backend vẫn kiểm tra trước để trả lỗi rõ ràng).
++-- ============================================================================
++
++-- 6. Bảng RECEIVE_REQUESTS (Yêu cầu nhận đồ)
++CREATE TABLE IF NOT EXISTS receive_requests (
++    id SERIAL PRIMARY KEY,
++    -- RESTRICT: bài hoặc người dùng đã có yêu cầu thì không xóa cứng được, để giữ lịch sử.
++    post_id INTEGER NOT NULL
++        REFERENCES posts(id) ON DELETE RESTRICT,
++    requester_id INTEGER NOT NULL
++        REFERENCES users(id) ON DELETE RESTRICT,
++    message VARCHAR(1000),
++    receive_method VARCHAR(20) NOT NULL
++        CONSTRAINT chk_requests_receive_method CHECK (receive_method IN ('direct', 'shipping')),
++    status VARCHAR(20) NOT NULL DEFAULT 'pending'
++        CONSTRAINT chk_requests_status CHECK (status IN ('pending', 'accepted', 'rejected', 'cancelled')),
++    rejection_reason VARCHAR(1000),
++    cancelled_by VARCHAR(20)
++        CONSTRAINT chk_requests_cancelled_by CHECK (cancelled_by IN ('requester', 'owner')),
++    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    -- cancelled_by chỉ có giá trị khi đã hủy; lý do từ chối chỉ có khi bị từ chối.
++    CONSTRAINT chk_requests_cancelled_by_status CHECK ((status = 'cancelled') = (cancelled_by IS NOT NULL)),
++    CONSTRAINT chk_requests_reason_status CHECK (rejection_reason IS NULL OR status = 'rejected'),
++    -- Để handovers tham chiếu cặp (id, post_id): post_id ở hai bảng luôn khớp nhau.
++    CONSTRAINT uq_requests_id_post UNIQUE (id, post_id)
++);
++
++-- Mỗi người chỉ có 1 yêu cầu còn hiệu lực (pending/accepted/rejected) cho mỗi bài.
++-- Yêu cầu đã hủy (cancelled) không tính, nên được gửi lại.
++CREATE UNIQUE INDEX IF NOT EXISTS uq_requests_active_per_requester
++    ON receive_requests(post_id, requester_id) WHERE status IN ('pending', 'accepted', 'rejected');
++-- Mỗi bài tối đa 1 yêu cầu được chấp nhận.
++CREATE UNIQUE INDEX IF NOT EXISTS uq_requests_one_accepted_per_post
++    ON receive_requests(post_id) WHERE status = 'accepted';
++CREATE INDEX IF NOT EXISTS idx_requests_post_created ON receive_requests(post_id, created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_requests_requester_created ON receive_requests(requester_id, created_at DESC);
++
++-- 7. Bảng HANDOVERS (Lượt bàn giao)
++-- giver = posts.owner_id, receiver = receive_requests.requester_id: không lưu trùng.
++CREATE TABLE IF NOT EXISTS handovers (
++    id SERIAL PRIMARY KEY,
++    request_id INTEGER NOT NULL UNIQUE,  -- mỗi yêu cầu tạo tối đa 1 lượt bàn giao
++    post_id INTEGER NOT NULL
++        REFERENCES posts(id) ON DELETE RESTRICT,
++    receive_method VARCHAR(20) NOT NULL
++        CONSTRAINT chk_handovers_receive_method CHECK (receive_method IN ('direct', 'shipping')),
++    meeting_time TIMESTAMPTZ,
++    meeting_location VARCHAR(255)
++        CONSTRAINT chk_handovers_location_not_empty CHECK (meeting_location IS NULL OR char_length(trim(meeting_location)) > 0),
++    status VARCHAR(20) NOT NULL DEFAULT 'pending'
++        CONSTRAINT chk_handovers_status CHECK (status IN ('pending', 'completed', 'cancelled')),
++    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    completed_at TIMESTAMPTZ,
++    CONSTRAINT fk_handovers_request_post FOREIGN KEY (request_id, post_id)
++        REFERENCES receive_requests(id, post_id) ON DELETE RESTRICT,
++    CONSTRAINT chk_handovers_completed_at CHECK ((status = 'completed') = (completed_at IS NOT NULL))
++);
++
++-- Mỗi bài tối đa 1 lượt bàn giao đang thực hiện hoặc đã hoàn thành (lượt đã hủy không tính).
++CREATE UNIQUE INDEX IF NOT EXISTS uq_handovers_active_per_post
++    ON handovers(post_id) WHERE status IN ('pending', 'completed');
++
++-- 8. TRIGGER cập nhật updated_at cho 2 bảng mới (dùng lại hàm ở mục 5)
++DROP TRIGGER IF EXISTS trg_requests_updated_at ON receive_requests;
++CREATE TRIGGER trg_requests_updated_at
++BEFORE UPDATE ON receive_requests
++FOR EACH ROW
++EXECUTE FUNCTION update_updated_at_column();
++
++DROP TRIGGER IF EXISTS trg_handovers_updated_at ON handovers;
++CREATE TRIGGER trg_handovers_updated_at
++BEFORE UPDATE ON handovers
++FOR EACH ROW
++EXECUTE FUNCTION update_updated_at_column();
++
+ -- ============================================================================
+ -- SPRINT 1: DỮ LIỆU KHỞI TẠO (SEED DATA)
+ -- Chỉ chứa danh mục. Tài khoản và bài đăng mẫu được tạo bằng script của backend
+diff --git a/database/migrations/sprint2.sql b/database/migrations/sprint2.sql
+new file mode 100644
+index 0000000..6b11d96
+--- /dev/null
++++ b/database/migrations/sprint2.sql
+@@ -0,0 +1,100 @@
++-- ============================================================================
++-- MIGRATION SPRINT 1 -> SPRINT 2
++-- Dùng cho DB đã chạy schema Sprint 1 và đang có dữ liệu thật: chỉ THÊM, không xóa.
++-- Chạy lại nhiều lần vẫn an toàn. DB tạo mới từ init.sql thì không cần file này.
++-- ============================================================================
++BEGIN;
++
++-- Bài từng có yêu cầu thì xóa = ẩn (doc mục 8.17). NULL = đang hiển thị.
++ALTER TABLE posts ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
++
++-- ============================================================================
++-- SPRINT 2: YÊU CẦU NHẬN ĐỒ VÀ BÀN GIAO (doc mục 8.18)
++-- Các ràng buộc dưới đây giữ đúng luật nghiệp vụ ngay trong DB, kể cả khi
++-- hai request tới cùng lúc (backend vẫn kiểm tra trước để trả lỗi rõ ràng).
++-- ============================================================================
++
++-- 6. Bảng RECEIVE_REQUESTS (Yêu cầu nhận đồ)
++CREATE TABLE IF NOT EXISTS receive_requests (
++    id SERIAL PRIMARY KEY,
++    -- RESTRICT: bài hoặc người dùng đã có yêu cầu thì không xóa cứng được, để giữ lịch sử.
++    post_id INTEGER NOT NULL
++        REFERENCES posts(id) ON DELETE RESTRICT,
++    requester_id INTEGER NOT NULL
++        REFERENCES users(id) ON DELETE RESTRICT,
++    message VARCHAR(1000),
++    receive_method VARCHAR(20) NOT NULL
++        CONSTRAINT chk_requests_receive_method CHECK (receive_method IN ('direct', 'shipping')),
++    status VARCHAR(20) NOT NULL DEFAULT 'pending'
++        CONSTRAINT chk_requests_status CHECK (status IN ('pending', 'accepted', 'rejected', 'cancelled')),
++    rejection_reason VARCHAR(1000),
++    cancelled_by VARCHAR(20)
++        CONSTRAINT chk_requests_cancelled_by CHECK (cancelled_by IN ('requester', 'owner')),
++    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    -- cancelled_by chỉ có giá trị khi đã hủy; lý do từ chối chỉ có khi bị từ chối.
++    CONSTRAINT chk_requests_cancelled_by_status CHECK ((status = 'cancelled') = (cancelled_by IS NOT NULL)),
++    CONSTRAINT chk_requests_reason_status CHECK (rejection_reason IS NULL OR status = 'rejected'),
++    -- Để handovers tham chiếu cặp (id, post_id): post_id ở hai bảng luôn khớp nhau.
++    CONSTRAINT uq_requests_id_post UNIQUE (id, post_id)
++);
++
++-- Mỗi người chỉ có 1 yêu cầu còn hiệu lực (pending/accepted/rejected) cho mỗi bài.
++-- Yêu cầu đã hủy (cancelled) không tính, nên được gửi lại.
++CREATE UNIQUE INDEX IF NOT EXISTS uq_requests_active_per_requester
++    ON receive_requests(post_id, requester_id) WHERE status IN ('pending', 'accepted', 'rejected');
++-- Mỗi bài tối đa 1 yêu cầu được chấp nhận.
++CREATE UNIQUE INDEX IF NOT EXISTS uq_requests_one_accepted_per_post
++    ON receive_requests(post_id) WHERE status = 'accepted';
++CREATE INDEX IF NOT EXISTS idx_requests_post_created ON receive_requests(post_id, created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_requests_requester_created ON receive_requests(requester_id, created_at DESC);
++
++-- 7. Bảng HANDOVERS (Lượt bàn giao)
++-- giver = posts.owner_id, receiver = receive_requests.requester_id: không lưu trùng.
++CREATE TABLE IF NOT EXISTS handovers (
++    id SERIAL PRIMARY KEY,
++    request_id INTEGER NOT NULL UNIQUE,  -- mỗi yêu cầu tạo tối đa 1 lượt bàn giao
++    post_id INTEGER NOT NULL
++        REFERENCES posts(id) ON DELETE RESTRICT,
++    receive_method VARCHAR(20) NOT NULL
++        CONSTRAINT chk_handovers_receive_method CHECK (receive_method IN ('direct', 'shipping')),
++    meeting_time TIMESTAMPTZ,
++    meeting_location VARCHAR(255)
++        CONSTRAINT chk_handovers_location_not_empty CHECK (meeting_location IS NULL OR char_length(trim(meeting_location)) > 0),
++    status VARCHAR(20) NOT NULL DEFAULT 'pending'
++        CONSTRAINT chk_handovers_status CHECK (status IN ('pending', 'completed', 'cancelled')),
++    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    completed_at TIMESTAMPTZ,
++    CONSTRAINT fk_handovers_request_post FOREIGN KEY (request_id, post_id)
++        REFERENCES receive_requests(id, post_id) ON DELETE RESTRICT,
++    CONSTRAINT chk_handovers_completed_at CHECK ((status = 'completed') = (completed_at IS NOT NULL))
++);
++
++-- Mỗi bài tối đa 1 lượt bàn giao đang thực hiện hoặc đã hoàn thành (lượt đã hủy không tính).
++CREATE UNIQUE INDEX IF NOT EXISTS uq_handovers_active_per_post
++    ON handovers(post_id) WHERE status IN ('pending', 'completed');
++
++-- 8. TRIGGER cập nhật updated_at cho 2 bảng mới (dùng lại hàm ở mục 5)
++DROP TRIGGER IF EXISTS trg_requests_updated_at ON receive_requests;
++CREATE TRIGGER trg_requests_updated_at
++BEFORE UPDATE ON receive_requests
++FOR EACH ROW
++EXECUTE FUNCTION update_updated_at_column();
++
++DROP TRIGGER IF EXISTS trg_handovers_updated_at ON handovers;
++CREATE TRIGGER trg_handovers_updated_at
++BEFORE UPDATE ON handovers
++FOR EACH ROW
++EXECUTE FUNCTION update_updated_at_column();
++
++-- 9. DỌN DỮ LIỆU SPRINT 1
++-- Sprint 1 cho đổi status bằng tay. Từ Sprint 2, bài 'reserved' phải có người được chọn
++-- (yêu cầu accepted + lượt bàn giao), nếu không chủ bài sẽ kẹt: không sửa trạng thái,
++-- không xóa được. Nên mở lại các bài 'reserved' chưa có người được chọn.
++-- Bài 'given' cũ giữ nguyên làm lịch sử (theo luật mới cũng không xóa được).
++UPDATE posts SET status = 'available'
++WHERE status = 'reserved'
++  AND NOT EXISTS (SELECT 1 FROM receive_requests r WHERE r.post_id = posts.id AND r.status = 'accepted');
++
++COMMIT;
+diff --git a/database/schema.sql b/database/schema.sql
+index b671d12..0148aca 100644
+--- a/database/schema.sql
++++ b/database/schema.sql
+@@ -1,9 +1,11 @@
+ -- ============================================================================
+--- SPRINT 1: THIẾT KẾ CƠ SỞ DỮ LIỆU POSTGRESQL (SCHEMA)
++-- THIẾT KẾ CƠ SỞ DỮ LIỆU POSTGRESQL (SCHEMA) - SPRINT 1 + SPRINT 2
+ -- Hệ thống: Chia sẻ / Trao tặng đồ cũ
+ -- ============================================================================
+ 
+ -- Xóa bảng cũ nếu cần chạy lại từ đầu
++DROP TABLE IF EXISTS handovers CASCADE;
++DROP TABLE IF EXISTS receive_requests CASCADE;
+ DROP TABLE IF EXISTS posts CASCADE;
+ DROP TABLE IF EXISTS categories CASCADE;
+ DROP TABLE IF EXISTS users CASCADE;
+@@ -50,7 +52,9 @@ CREATE TABLE posts (
+     status VARCHAR(20) NOT NULL DEFAULT 'available'
+         CONSTRAINT chk_posts_status CHECK (status IN ('available', 'reserved', 'given')),
+     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    -- Sprint 2: bài từng có yêu cầu thì xóa = ẩn (ghi thời điểm), NULL = đang hiển thị.
++    deleted_at TIMESTAMPTZ
+ );
+ 
+ -- 4. INDEX tối ưu hiệu năng truy vấn cho API (GET /api/posts)
+@@ -72,3 +76,83 @@ CREATE TRIGGER trg_posts_updated_at
+ BEFORE UPDATE ON posts
+ FOR EACH ROW
+ EXECUTE FUNCTION update_updated_at_column();
++
++-- ============================================================================
++-- SPRINT 2: YÊU CẦU NHẬN ĐỒ VÀ BÀN GIAO (doc mục 8.18)
++-- Các ràng buộc dưới đây giữ đúng luật nghiệp vụ ngay trong DB, kể cả khi
++-- hai request tới cùng lúc (backend vẫn kiểm tra trước để trả lỗi rõ ràng).
++-- ============================================================================
++
++-- 6. Bảng RECEIVE_REQUESTS (Yêu cầu nhận đồ)
++CREATE TABLE IF NOT EXISTS receive_requests (
++    id SERIAL PRIMARY KEY,
++    -- RESTRICT: bài hoặc người dùng đã có yêu cầu thì không xóa cứng được, để giữ lịch sử.
++    post_id INTEGER NOT NULL
++        REFERENCES posts(id) ON DELETE RESTRICT,
++    requester_id INTEGER NOT NULL
++        REFERENCES users(id) ON DELETE RESTRICT,
++    message VARCHAR(1000),
++    receive_method VARCHAR(20) NOT NULL
++        CONSTRAINT chk_requests_receive_method CHECK (receive_method IN ('direct', 'shipping')),
++    status VARCHAR(20) NOT NULL DEFAULT 'pending'
++        CONSTRAINT chk_requests_status CHECK (status IN ('pending', 'accepted', 'rejected', 'cancelled')),
++    rejection_reason VARCHAR(1000),
++    cancelled_by VARCHAR(20)
++        CONSTRAINT chk_requests_cancelled_by CHECK (cancelled_by IN ('requester', 'owner')),
++    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    -- cancelled_by chỉ có giá trị khi đã hủy; lý do từ chối chỉ có khi bị từ chối.
++    CONSTRAINT chk_requests_cancelled_by_status CHECK ((status = 'cancelled') = (cancelled_by IS NOT NULL)),
++    CONSTRAINT chk_requests_reason_status CHECK (rejection_reason IS NULL OR status = 'rejected'),
++    -- Để handovers tham chiếu cặp (id, post_id): post_id ở hai bảng luôn khớp nhau.
++    CONSTRAINT uq_requests_id_post UNIQUE (id, post_id)
++);
++
++-- Mỗi người chỉ có 1 yêu cầu còn hiệu lực (pending/accepted/rejected) cho mỗi bài.
++-- Yêu cầu đã hủy (cancelled) không tính, nên được gửi lại.
++CREATE UNIQUE INDEX IF NOT EXISTS uq_requests_active_per_requester
++    ON receive_requests(post_id, requester_id) WHERE status IN ('pending', 'accepted', 'rejected');
++-- Mỗi bài tối đa 1 yêu cầu được chấp nhận.
++CREATE UNIQUE INDEX IF NOT EXISTS uq_requests_one_accepted_per_post
++    ON receive_requests(post_id) WHERE status = 'accepted';
++CREATE INDEX IF NOT EXISTS idx_requests_post_created ON receive_requests(post_id, created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_requests_requester_created ON receive_requests(requester_id, created_at DESC);
++
++-- 7. Bảng HANDOVERS (Lượt bàn giao)
++-- giver = posts.owner_id, receiver = receive_requests.requester_id: không lưu trùng.
++CREATE TABLE IF NOT EXISTS handovers (
++    id SERIAL PRIMARY KEY,
++    request_id INTEGER NOT NULL UNIQUE,  -- mỗi yêu cầu tạo tối đa 1 lượt bàn giao
++    post_id INTEGER NOT NULL
++        REFERENCES posts(id) ON DELETE RESTRICT,
++    receive_method VARCHAR(20) NOT NULL
++        CONSTRAINT chk_handovers_receive_method CHECK (receive_method IN ('direct', 'shipping')),
++    meeting_time TIMESTAMPTZ,
++    meeting_location VARCHAR(255)
++        CONSTRAINT chk_handovers_location_not_empty CHECK (meeting_location IS NULL OR char_length(trim(meeting_location)) > 0),
++    status VARCHAR(20) NOT NULL DEFAULT 'pending'
++        CONSTRAINT chk_handovers_status CHECK (status IN ('pending', 'completed', 'cancelled')),
++    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    completed_at TIMESTAMPTZ,
++    CONSTRAINT fk_handovers_request_post FOREIGN KEY (request_id, post_id)
++        REFERENCES receive_requests(id, post_id) ON DELETE RESTRICT,
++    CONSTRAINT chk_handovers_completed_at CHECK ((status = 'completed') = (completed_at IS NOT NULL))
++);
++
++-- Mỗi bài tối đa 1 lượt bàn giao đang thực hiện hoặc đã hoàn thành (lượt đã hủy không tính).
++CREATE UNIQUE INDEX IF NOT EXISTS uq_handovers_active_per_post
++    ON handovers(post_id) WHERE status IN ('pending', 'completed');
++
++-- 8. TRIGGER cập nhật updated_at cho 2 bảng mới (dùng lại hàm ở mục 5)
++DROP TRIGGER IF EXISTS trg_requests_updated_at ON receive_requests;
++CREATE TRIGGER trg_requests_updated_at
++BEFORE UPDATE ON receive_requests
++FOR EACH ROW
++EXECUTE FUNCTION update_updated_at_column();
++
++DROP TRIGGER IF EXISTS trg_handovers_updated_at ON handovers;
++CREATE TRIGGER trg_handovers_updated_at
++BEFORE UPDATE ON handovers
++FOR EACH ROW
++EXECUTE FUNCTION update_updated_at_column();

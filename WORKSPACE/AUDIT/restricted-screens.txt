@@ -1,0 +1,8 @@
+after1/D03-appointment.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.
+before2/D03-appointment.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.
+after1/D04-pending.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.
+before2/D04-pending.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.
+urverify1/U44-repeat.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.
+urverify1/U45-repeat.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.
+urverify1/U46-repeat.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.
+urverify1/U47-repeat.png · RESTRICTED · có chuỗi giống thông tin liên hệ thử ở màn hình, dùng kết quả đã lọc thay thế.

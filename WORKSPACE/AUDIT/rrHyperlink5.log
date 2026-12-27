@@ -1,0 +1,14 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+{"kind":"sheet","id":"ws/gaj2km","name":"Định danh","index":0,"range":"A1:A158","address":"A1:A158"}
+{"kind":"sheet","id":"ws/lrmxpq","name":"UR - Review Record","index":1,"range":"A1:G30","address":"A1:G30"}
+{"kind":"sheet","id":"ws/bvz4rb","name":"UR - Findings","index":2,"range":"A1:L9","address":"A1:L9"}
+{"kind":"sheet","id":"ws/qdu3b3","name":"UR - Checklist","index":3,"range":"A1:Q55","address":"A1:Q55"}
+{"kind":"notice","message":"Truncated: omitted 3 lines. Increase maxChars, narrow range, or use tableMaxRows/tableMaxCols/tableMaxCellChars."}
+{"kind":"formula","name":"fx.HYPERLINK","summary":"Creates a shortcut or jump that opens a document stored on your hard drive, a network server, or on the Internet","category":"lookup-reference","examples":["=HYPERLINK(\"https://example.com\",\"Example\")"],"notes":["linkLocation (value|range, required): Is the text giving the path and file name to the document to be opened, a hard drive location, UNC address, or URL path","friendlyName (value|range, optional): Is text or a number that is displayed in the cell. If omitted, the cell displays the Link_location text"]}
+Hyperlink [ [ 'Danh mục', 'Nghiệm thu 7 US' ] ] [
+  [
+    '=HYPERLINK("https://drive.google.com/file/d/1LC3wIHdPyVHfqYS567facYitB3tv3CMI/view","Danh mục")',
+    '=HYPERLINK("https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view","Nghiệm thu 7 US")'
+  ]
+]
+Inspect result written to file: rr_202416568/test-links.xlsx.inspect.ndjson

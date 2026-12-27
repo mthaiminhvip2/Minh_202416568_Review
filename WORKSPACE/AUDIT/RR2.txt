@@ -1,0 +1,33 @@
+1 {'A1': 'UR | REVIEW RECORD'}
+2 {'A2': 'Định danh reviewer'}
+3 {'A3': 'Chọn đúng dòng phân công của mình trong danh sách tại ô B2. Các sheet còn lại tự động lấy định danh. Điền cột D, F, G; cột E được tự động tính. Thay toàn bộ dữ liệu minh họa bằng kết quả thực tế.'}
+4 {'A4': 'A: kiểm tra lỗi bên trong tài liệu hoặc giữa các tài liệu. B: kiểm tra sai lệch giữa tài liệu và sản phẩm thực tế. V: xác minh lỗi. Với KHAC, mô tả tình huống và căn cứ ở cột G.'}
+5 {'A5': 'UR04: thiết kế ít nhất 5 test case bổ sung và thực hiện toàn bộ. UR06: xác minh ít nhất 3 lỗi mới hợp lệ và kiểm tra lại ít nhất 2 lỗi đã ghi nhận nếu có. Dùng AI khi giảng viên kiểm tra: 0 điểm quá trình.'}
+6 {'A6': 'Task ID', 'B6': 'Subtask ID', 'C6': 'Nhiệm vụ review / tình huống', 'D6': 'Đối tượng đã review', 'E6': 'Finding ID (tự động tính)', 'F6': 'Minh chứng (link)', 'G6': 'Nội dung ghi nhận'}
+7 {'A7': 'UR01', 'B7': 'UR01-A01', 'C7': 'Rà soát Product Vision: bài toán, người dùng, giá trị cốt lõi', 'D7': 'Product Vision', 'E7': '—', 'F7': 'https://example.invalid/vision', 'G7': 'Xác định 2 nhóm nghiệp vụ: đặt lịch và hủy lịch.'}
+8 {'A8': 'UR01', 'B8': 'UR01-A02', 'C8': 'Chọn ≥3 User Stories thuộc ≥2 nhóm nghiệp vụ; đối chiếu với Product Vision và Product Backlog', 'D8': 'US-03, US-12, US-15', 'E8': '—', 'F8': 'https://example.invalid/stories', 'G8': '3 story, 2 nhóm nghiệp vụ.'}
+9 {'A9': 'UR01', 'B9': 'UR01-A03', 'C9': 'Kiểm tra Acceptance Criteria rõ ràng, đầy đủ, kiểm thử được', 'D9': 'US-03, US-12, US-15', 'F9': 'https://example.invalid/stories', 'G9': 'US-03 có AC mơ hồ, không đo được.'}
+10 {'A10': 'UR01', 'B10': 'UR01-A04', 'C10': 'Phát hiện yêu cầu thiếu, mâu thuẫn hoặc không phù hợp giữa các artefact yêu cầu'}
+11 {'A11': 'UR01', 'B11': 'UR01-xxx', 'C11': 'Khác (mô tả cụ thể)'}
+12 {'A12': 'UR02', 'B12': 'UR02-B01', 'C12': 'Nghiệm thu các US đã chọn ở UR01; thực hiện chức năng và kiểm từng AC trên Increment cuối', 'D12': 'US-03, US-12, US-15', 'F12': 'https://example.invalid/acceptance', 'G12': 'US-15: hủy trước 36h thất bại dù đáp ứng AC.'}
+13 {'A13': 'UR02', 'B13': 'UR02-B02', 'C13': 'Đối chiếu kết quả nghiệm thu với mức độ hoàn thành US/PBI khai báo'}
+14 {'A14': 'UR02', 'B14': 'UR02-xxx', 'C14': 'Khác (mô tả cụ thể)'}
+15 {'A15': 'UR03', 'B15': 'UR03-A01', 'C15': 'Nhận diện thiếu/mâu thuẫn nội tại trong Prototype/Wireframe, Use Case, Activity Diagram nếu có'}
+16 {'A16': 'UR03', 'B16': 'UR03-B01', 'C16': 'Chọn ≥3 màn hình; đối chiếu giao diện thực tế với Prototype/Wireframe'}
+17 {'A17': 'UR03', 'B17': 'UR03-B02', 'C17': 'Đối chiếu luồng thao tác thực tế với Use Case Diagram, Activity Diagram'}
+18 {'A18': 'UR03', 'B18': 'UR03-B03', 'C18': 'Kiểm chứng bất tiện hoặc sai lệch gây ảnh hưởng người dùng; khác thiết kế đơn thuần không tính lỗi'}
+19 {'A19': 'UR03', 'B19': 'UR03-xxx', 'C19': 'Khác (mô tả cụ thể)'}
+20 {'A20': 'UR04', 'B20': 'UR04-A01', 'C20': 'Rà bộ Test Scenarios, Functional/UI Test Cases: chất lượng, độ phủ, trường hợp còn thiếu'}
+21 {'A21': 'UR04', 'B21': 'UR04-B01', 'C21': 'Thiết kế và chạy test độc lập: tình huống bình thường, dữ liệu tự tạo', 'D21': 'TC-01, TC-02', 'E21': '—', 'F21': 'https://example.invalid/test', 'G21': '2/2 PASS (minh họa)'}
+22 {'A22': 'UR04', 'B22': 'UR04-B02', 'C22': 'Thiết kế và chạy test độc lập: ngoại lệ, dữ liệu tự tạo', 'D22': 'TC-03, TC-04: slot đầy', 'F22': 'https://example.invalid/booking', 'G22': '1/2 PASS; nhận lịch khi slot đầy.'}
+23 {'A23': 'UR04', 'B23': 'UR04-B03', 'C23': 'Thiết kế và chạy test độc lập: dữ liệu biên nếu phù hợp', 'D23': 'TC-05', 'E23': '—', 'F23': 'https://example.invalid/test', 'G23': '1/1 PASS (minh họa)'}
+24 {'A24': 'UR04', 'B24': 'UR04-xxx', 'C24': 'Khác (mô tả cụ thể)'}
+25 {'A25': 'UR05', 'B25': 'UR05-B01', 'C25': 'Thực hiện từ đầu đến cuối một kịch bản thể hiện giá trị cốt lõi; kiểm tra nghiệp vụ thiếu/sai'}
+26 {'A26': 'UR05', 'B26': 'UR05-B02', 'C26': 'Đối chiếu khả năng thực tế với Slide và Video demo'}
+27 {'A27': 'UR05', 'B27': 'UR05-xxx', 'C27': 'Khác'}
+28 {'A28': 'UR06', 'B28': 'UR06-V01', 'C28': 'Kiểm tra lại ≥2 lỗi nhóm đã ghi nhận (nếu có); ghi bug ID và kết quả kiểm chứng'}
+29 {'A29': 'UR06', 'B29': 'UR06-V02', 'C29': 'Xác minh ≥3 lỗi mới từ UR01–UR05; căn cứ, ảnh hưởng, báo cáo nhóm và tiếp nhận phản hồi', 'D29': '03 finding mới minh họa', 'F29': 'https://example.invalid/evidence', 'G29': 'Tham chiếu các Finding ID; chờ phản hồi nhóm.'}
+30 {'A30': 'UR06', 'B30': 'UR06-xxx', 'C30': 'Khác (mô tả cụ thể)'}
+['A1:G1', 'A3:G3', 'A4:G4', 'A5:G5']
+{'type': 'list', 'allowBlank': '1', 'showErrorMessage': '1', 'sqref': 'B2'} 'Định danh'!$A:$A
+{'A1': 'IFERROR(__xludf.DUMMYFUNCTION("""UR | REVIEW RECORD""&IF($B$2="""","""","" — Nhóm được review: ""&IFERROR(REGEXEXTRACT(TO_TEXT($B$2),""(?i)(?:^|\\s)UR\\s+(SE_[A-Za-z0-9]+)""),""KIỂM TRA""))"),"UR | REVIEW RECORD")', 'E7': 'IFERROR(__xludf.DUMMYFUNCTION("IFERROR(TEXTJOIN("", "",TRUE,FILTER(\'UR - Findings\'!$A$7:$A1015,\'UR - Findings\'!$C$7:$C1015=B7)),IF(D7="""","""",""—""))"),"—")'}

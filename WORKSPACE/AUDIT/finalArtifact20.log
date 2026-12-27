@@ -1,0 +1,16 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+{"kind":"sheet","id":"ws/ffwa8j","name":"Định danh","index":0,"range":"A1:A158","address":"A1:A158"}
+{"kind":"sheet","id":"ws/c3yfvv","name":"UR - Review Record","index":1,"range":"A1:G30","address":"A1:G30"}
+{"kind":"sheet","id":"ws/mkgbmx","name":"UR - Findings","index":2,"range":"A1:L9","address":"A1:L9"}
+{"kind":"sheet","id":"ws/02eifp","name":"UR - Checklist","index":3,"range":"A1:Q55","address":"A1:Q55"}
+{"kind":"notice","message":"Truncated: omitted 3 lines. Increase maxChars, narrow range, or use tableMaxRows/tableMaxCols/tableMaxCellChars."}
+UR - Review Record 73 header UR | REVIEW RECORD errors 0 []
+UR - Findings 75 header UR | FINDING RECORD errors 0 []
+UR - Checklist 300 header UR | KIỂM ĐẾM CHECKLIST errors 0 []
+DR - Review Record 48 header DR | REVIEW RECORD errors 0 []
+DR - Findings 33 header DR | FINDING RECORD errors 0 []
+DR - Checklist 420 header DR | KIỂM ĐẾM CHECKLIST errors 0 []
+Check {"UR - Checklist":{"ok":26,"blank":23},"DR - Checklist":{"ok":39,"blank":10}} {"kind":"notice","message":"Cell search matched 0 entries."}
+Verified ../FINAL_OUTPUT/IT3180 172880 – RR - 202416568.xlsx
+Rendered previews 13
+In-memory probes 14 mismatches [] nextRows [["UR - Findings","A15:C15",["","UR01","UR01-A02"]],["DR - Findings","A9:C9",["","DR02","DR02-01"]]]

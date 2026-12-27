@@ -1,0 +1,142 @@
+{
+ "execution": "2026-12-27T04:35:24.167Z",
+ "filename": "IT3180 172880 – RR - 202416568.xlsx",
+ "sheets": [
+  {
+   "name": "Định danh",
+   "identity": true
+  },
+  {
+   "name": "UR - Review Record",
+   "identity": true,
+   "head": "UR | REVIEW RECORD",
+   "applied": 73,
+   "links": 48,
+   "errs": []
+  },
+  {
+   "name": "UR - Findings",
+   "identity": true,
+   "head": "UR | FINDING RECORD",
+   "applied": 75,
+   "links": 8,
+   "errs": []
+  },
+  {
+   "name": "UR - Checklist",
+   "identity": true,
+   "head": "UR | KIỂM ĐẾM CHECKLIST",
+   "applied": 300,
+   "links": 67,
+   "errs": []
+  },
+  {
+   "name": "DR - Review Record",
+   "identity": true,
+   "head": "DR | REVIEW RECORD",
+   "applied": 48,
+   "links": 32,
+   "errs": []
+  },
+  {
+   "name": "DR - Findings",
+   "identity": true,
+   "head": "DR | FINDING RECORD",
+   "applied": 33,
+   "links": 12,
+   "errs": []
+  },
+  {
+   "name": "DR - Checklist",
+   "identity": true,
+   "head": "DR | KIỂM ĐẾM CHECKLIST",
+   "applied": 420,
+   "links": 88,
+   "errs": []
+  }
+ ],
+ "samples": [
+  {
+   "id": null,
+   "task": "UR04",
+   "sub": "UR04-B03",
+   "summary": "—",
+   "ref": "202416568-UR04-B03-01"
+  },
+  {
+   "id": null,
+   "task": "UR04",
+   "sub": "UR04-B02",
+   "summary": null,
+   "ref": "202416568-UR04-B02-02"
+  },
+  {
+   "id": null,
+   "task": "UR04",
+   "sub": "UR04-B02",
+   "summary": null,
+   "ref": "202416568-UR04-B02-03"
+  },
+  {
+   "id": null,
+   "task": "UR02",
+   "sub": "UR02-B01",
+   "summary": null,
+   "ref": "202416568-UR02-B01-04"
+  },
+  {
+   "id": null,
+   "task": "UR05",
+   "sub": "UR05-B01",
+   "summary": null,
+   "ref": "202416568-UR05-B01-05"
+  },
+  {
+   "id": null,
+   "task": "UR03",
+   "sub": "UR03-B03",
+   "summary": null,
+   "ref": "202416568-UR03-B03-06"
+  },
+  {
+   "id": null,
+   "task": "UR05",
+   "sub": "UR05-B02",
+   "summary": null,
+   "ref": "202416568-UR05-B02-07"
+  },
+  {
+   "id": null,
+   "task": "UR05",
+   "sub": "UR05-B02",
+   "summary": null,
+   "ref": "202416568-UR05-B02-08"
+  },
+  {
+   "id": null,
+   "task": "DR07",
+   "sub": "DR07-01",
+   "summary": null,
+   "ref": "202416568-DR07-01-01"
+  },
+  {
+   "id": null,
+   "task": "DR03",
+   "sub": "DR03-01",
+   "summary": null,
+   "ref": "202416568-DR03-01-02"
+  }
+ ],
+ "totals": {
+  "UR - Checklist": {
+   "ok": 26,
+   "blank": 23
+  },
+  "DR - Checklist": {
+   "ok": 39,
+   "blank": 10
+  }
+ },
+ "errors": [],
+ "errorScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+}

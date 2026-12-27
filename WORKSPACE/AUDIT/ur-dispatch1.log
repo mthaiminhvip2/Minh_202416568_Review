@@ -1,0 +1,10 @@
+2026-12-26T21:39:02.795Z d6f3af68643c34ee9f697c58c4248b593ebc7238 159.0.8154.113 { db: 'ur202416568', ro: 'on' }
+U16 PASS ["TRK-20261227-ELIUIU",1,true,true]
+U17 FAIL {"active":2,"options":0,"enabled":false}
+(node:3384) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+U18 PASS {"options":2,"can":true,"states":[["TRK-20261227-ELIUIU","OUT_FOR_DELIVERY",true],["TRK-20261227-KOFNQS","OUT_FOR_DELIVERY",true],["TRK-20261227-COFAPS","OUT_FOR_DELIVERY",true]],"logs":[["AT_HUB","OUT_FOR_DELIVERY"],["AT_HUB","OUT_FOR_DELIVERY"],["AT_HUB","OUT_FOR_DELIVERY"]]}
+U19 PASS /login
+U20 PASS /shipper/deliveries, có đơn false
+U21 PASS Mã vận đơn không tồn tại trên hệ thống. Quý khách vui lòng kiểm tra lại
+FINISHED 6 { PASS: 5, FAIL: 1, BLOCKED: 0 }

@@ -1,0 +1,44 @@
+08 commit 2f6260ba6b6f9f1749ac702234a8c35f2227d2f0
+08 tree 4839d8f855401c9c89416670c826b624422eb663
+08 authors {'Thái Sơn': 12, 'tuanpham8c12-droid': 1, 'Hoàng Huy': 1, 'Le Khanh Ngoc': 31, 'Johnluyf': 2, 'Nguyễn Việt Dũng': 15, 'Binh Ngo': 1, 'Littlecloud7': 7, 'Bình Ngô': 1, 'DevVoid-echo': 1}
+08 md 29
+08 api 9
+08 services 8
+08 repos 8
+08 schemas 10
+08 html 14
+08 db ['categories', 'handovers', 'notifications', 'posts', 'receive_requests', 'reviews', 'users']
+08 testfiles ['backend/tests/test_admin.py', 'backend/tests/test_api.py', 'backend/tests/test_auth_token.py', 'backend/tests/test_docs.py', 'backend/tests/test_notification_time.py', 'backend/tests/test_reviews.py', 'backend/tests/test_seed.py', 'backend/tests/test_sprint2.py', 'frontend/posts/tests/api-contract.test.mjs', 'tests/system/cases_integration.py', 'tests/system/cases_sprint1.py', 'tests/system/cases_sprint2.py', 'tests/system/cases_sprint3.py']
+08 evidence 46
+08 screenshots 34
+08 logcnt 5
+08 uml 6
+08 trace 52
+08 ui 48
+08 group-system [155, 155]
+08 icu [155, 20, 87, [], []]
+08 fixicu [155, 20, 87, [], []]
+08 prs [20, 19, 0]
+15 commit d6f3af68643c34ee9f697c58c4248b593ebc7238
+15 tree 1b14f833fc885c96580d48e3975d07379431eee6
+15 authors {'HPB': 3, 'Phạm Đức Anh': 3, 'Đàm Gia Huy': 1, 'Nguyễn Minh Thái Sơn': 2, 'Trương Hữu Việt Anh': 1, 'Nguyễn Hải Nam': 4, 'Nguyễn Việt Dũng': 2, 'Hoàng Phú Bình': 2, 'Đào Tiến Đạt': 3}
+15 specs 7
+15 us 26
+15 ac 58
+15 tc 58
+15 pages 17
+15 routes 1
+15 mocks 6
+15 prisma ['CODSettlement', 'CODSettlementDetail', 'DeliveryZone', 'Hub', 'Order', 'OrderStatusLog', 'ShipperZone', 'User']
+15 md 16
+15 pptx 2
+15 test-presentation 15
+15 test-application 80
+15 test-infrastructure 37
+15 test-domain 14
+15 test-e2e 15
+15 test- 161
+0 229186098
+1 259526883
+2 192614091
+3 in progress

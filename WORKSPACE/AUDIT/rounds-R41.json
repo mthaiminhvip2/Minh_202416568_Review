@@ -1,0 +1,119 @@
+{
+ "time": "2026-12-27T12:38:51+07:00",
+ "student": "SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08",
+ "version_status": [
+  "NOT PROVIDED",
+  "AMBIGUOUS"
+ ],
+ "plan": {
+  "14": {
+   "G": "Nền tảng CSDL, quản lý cơ bản",
+   "H": "Tạo chức năng điều phối, vận hành",
+   "I": "Đối soát tiền, tra cứu khách hàng",
+   "J": null
+  },
+  "18": {
+   "G": "1. Thiết kế UI: trang chủ (danh sách đồ), đăng ký, đăng nhập, đăng và sửa đồ, chi tiết bài.\n2. Database PostgreSQL: 3 bảng users (vai trò user/admin), categories và posts. Có ràng buộc, index, trigger cập nhật updated_at và dữ liệu mẫu.\n3. Kết nối hệ thống: backend FastAPI kết nối database và cung cấp 9 API JSON. Frontend HTML, CSS và JS thuần gọi API thật.\n4. Quản lý tài khoản: đăng ký, đăng nhập (JWT hạn 7 ngày, mật khẩu băm bcrypt) và xem tài khoản. Form kiểm tra dữ liệu và báo lỗi ở từng ô.\n5. Quản lý bài đăng: danh sách có phân trang, xem chi tiết, đăng, sửa và xóa bài. Chỉ chủ bài được sửa hoặc xóa, backend có kiểm tra quyền. Ảnh nhập bằng link URL.",
+   "H": "6. Hồ sơ cá nhân: xem và sửa hồ sơ (họ tên, email, số điện thoại, địa chỉ), xem các bài mình đã đăng kèm trạng thái.\n7. Tìm kiếm, tra cứu: tìm theo tên đồ, lọc theo danh mục, khu vực và trạng thái (dùng kết hợp được), có phân trang và xem chi tiết.\n8. Yêu cầu nhận đồ: gửi yêu cầu kèm lời nhắn và cách nhận (trực tiếp hoặc vận chuyển). Người gửi theo dõi kết quả ở trang \"Yêu cầu đã gửi\" và hủy được khi yêu cầu còn chờ.\n9. Xét duyệt: chủ bài xem danh sách yêu cầu, rồi chấp nhận, từ chối (kèm lý do) hoặc để sau. Khi chấp nhận, bài chuyển sang \"đã giữ\" và hệ thống tự tạo lượt bàn giao. Chủ bài hủy giữ đồ được.\n10. Bàn giao: hai bên xem liên hệ của nhau. Chủ bài ghi và đổi lịch hẹn (thời gian, địa điểm, cách nhận), rồi xác nhận trao thành công để bài chuyển sang \"đã trao\". Hủy bàn giao thì bài mở lại. Có trang lịch sử trao nhận.",
+   "I": "11. Chức năng thông báo\n12. Đánh giá người cho- người nhận\n13. Dashboard\n14. Chức năng của admin",
+   "J": null
+  }
+ },
+ "UR": {
+  "slides": {
+   "Sprint2_DeliveryHub_Report": {
+    "last": "d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1 2026-11-28T18:45:56+07:00",
+    "sha256": "96e4b1ac41109e2c4594dd6df2786c86ff13ada17cd1b26733a2a6a317f7a952",
+    "claims": {
+     "6": "UC15",
+     "7": "UC16",
+     "11": "UC15–UC20"
+    }
+   },
+   "Sprint3_Final_DeliveryHub_Report": {
+    "last": "650d1e88781126b7ee93a91351348f60f71e9deb 2026-11-29T18:57:38+07:00",
+    "sha256": "3932428c6d6067d622c8d0fa49f4da11701701e8c7f39901e1d8adfb838e0c42",
+    "claims": {
+     "8": "UC22",
+     "9": "UC23",
+     "16": "103 / 103",
+     "17": "BƯỚC 3"
+    }
+   }
+  },
+  "CI58": {
+   "head_sha": "124159d3c20c32dbb40adfafe7fddf1a668d56c0",
+   "updated_at": "2026-12-14T16:25:17Z",
+   "created_at": "2026-12-14T16:24:30Z",
+   "conclusion": "success",
+   "html_url": "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125"
+  },
+  "spreadsheet_in_available_git_history": false
+ },
+ "DR": {
+  "revisions": {
+   "84f65a5": "84f65a5d8062b1400d5e9a15416728ef52e10210",
+   "27dae16": "27dae16e62084d8c68ef43b139219534762cb36b",
+   "db7f9e9": "db7f9e9e3039b2fc0e14fc7c1779ef6161e79549",
+   "fefd0e1": "fefd0e1217fcd498dc5265ab02340d53ea9232be",
+   "405671e": "405671e7a388e0d25ae00a53710ac5ae84179ba2",
+   "6d3fb41": "6d3fb41cb3f63eee1e9c5d584b9a32c62d99399d",
+   "edff671": "edff6712e8b6f9d1df89767bd6beb425b2ae650b",
+   "8297117": "82971171839f65f4cdb093c84d24fe4af729dc92",
+   "2f6260b": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0",
+   "4bf6b48": "4bf6b48350af5ce057b59f1a189dbf1a50032d0a",
+   "bb662d0": "bb662d04e9b9673e8765afcc195c103a25efaf49"
+  },
+  "same_paths": 153,
+  "different_since_fefd0e1": "frontend/js/api/notifications.js",
+  "presentation": {
+   "file": "Slide Hệ Thống Chia Sẻ & Trao Tặng Đồ Cũ - SE Nhóm 8.pdf",
+   "sha256": "5f004782b4c2ec21f99ee65e3a812022b5f8e7f0bb3495cc96dabc1408a773f5",
+   "slide_11": "294/295, 150, 47, 1072"
+  },
+  "reports": {
+   "first": {
+    "report": "27dae16e62084d8c68ef43b139219534762cb36b",
+    "system": 150,
+    "backend": 78,
+    "frontend": 20,
+    "ui": 47,
+    "total": 295,
+    "passed": 294,
+    "api_calls": 1072
+   },
+   "second": {
+    "report": "6d3fb41cb3f63eee1e9c5d584b9a32c62d99399d",
+    "system": 155,
+    "backend": 87,
+    "frontend": 20,
+    "ui": 48,
+    "total": 310,
+    "passed": 310,
+    "api_calls": 1103
+   }
+  },
+  "team_ui_ids": [
+   "UI-ADM-01",
+   "UI-APR-01",
+   "UI-APR-02",
+   "UI-CMN-01",
+   "UI-CMN-02",
+   "UI-CMN-03",
+   "UI-CMN-04",
+   "UI-CMN-05",
+   "UI-HO-01",
+   "UI-HO-02",
+   "UI-HO-03",
+   "UI-HO-04",
+   "UI-HO-05",
+   "UI-NOTI-01",
+   "UI-NOTI-02",
+   "UI-NOTI-03",
+   "UI-RVW-01"
+  ],
+  "latest_ui_rows": 48,
+  "earlier_ui_kept": 31,
+  "team_ui_rerun_by_reviewer": false
+ }
+}

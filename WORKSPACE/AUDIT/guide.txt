@@ -1,0 +1,304 @@
+HƯỚNG DẪN REVIEW BÀI TẬP LỚN
+I. Mục tiêu
+Sinh viên thực hiện review sản phẩm của nhóm khác theo một trong hai vai trò:
+User Reviewer (UR): Đại diện khách hàng thực hiện nghiệm thu và đánh giá sản phẩm.
+Developer Reviewer (DR): Lập trình viên tiếp nhận dự án để rà soát, bảo trì và phát triển tiếp.
+Mục tiêu của bài tập là phát triển và đánh giá năng lực thực hiện hoạt động review của sinh viên, không phải năng lực viết báo cáo review.
+Reviewer phải phát hiện được lỗi thực sự của sản phẩm. Đối với Developer Reviewer, sinh viên còn phải chứng minh được khả năng tiếp nhận mã nguồn, chạy sản phẩm và sửa lỗi.
+II. Yêu cầu chung
+Sinh viên tự lựa chọn đối tượng review trong checklist sản phẩm giao nộp của nhóm được phân công.
+Ưu tiên các nghiệp vụ cốt lõi và các artefact có liên quan với nhau. Không review các chức năng phổ dụng, đơn giản như đăng nhập, đăng xuất.
+Reviewer phải thực hiện trực tiếp các hoạt động kiểm tra, phân tích, kiểm thử hoặc sửa lỗi tương ứng với vai trò của mình. Nếu chưa phát hiện được lỗi, reviewer phải chủ động mở rộng phạm vi review CHO ĐẾN KHI PHÁT HIỆN LỖI.
+Mọi kết luận phải có căn cứ CỤ THỂ và có thể demo để giáo viên kiểm chứng.
+Quy định về sử dụng AI
+Sinh viên được sử dụng AI trong quá trình review để:
+Hỗ trợ đọc hiểu tài liệu và mã nguồn.
+Đề xuất các test cases.
+Phân tích nguyên nhân lỗi.
+Đề xuất phương án sửa lỗi.
+Tổng hợp kết quả review.
+Tuy nhiên, khả năng sử dụng AI để tạo tài liệu, test cases, nhận xét hoặc code sửa lỗi không thay thế cho năng lực thực hành của sinh viên.
+Sinh viên phải tự kiểm chứng kết quả do AI cung cấp và chịu trách nhiệm về tính chính xác của kết quả đó.
+Trong suốt quá trình giảng viên kiểm tra bài, sinh viên phải có khả năng tự thực hiện, giải thích, phân tích và vận dụng kiến thức liên quan đến công việc của mình mà KHÔNG CÓ SỰ HỖ TRỢ CỦA AI hoặc các thành viên khác. 
+ 
+
+
+PHẦN A. USER REVIEW ASSIGNMENT
+Vai trò: Người sử dụng hoặc khách hàng nghiệm thu sản phẩm.
+Mục tiêu: Phát hiện các sai sót về yêu cầu, nghiệp vụ, chức năng và khả năng sử dụng của sản phẩm.
+UR01. Rà soát yêu cầu người dùng
+Đối tượng: Product Vision, Product Backlog, User Stories.
+Xác định bài toán, đối tượng sử dụng và giá trị cốt lõi của sản phẩm.
+Chọn ít nhất 3 User Stories thuộc ít nhất 2 nhóm nghiệp vụ khác nhau.
+Kiểm tra sự phù hợp của User Stories với Product Vision.
+Kiểm tra tính rõ ràng, đầy đủ và khả năng kiểm thử của Acceptance Criteria.
+Phát hiện các yêu cầu còn thiếu, mơ hồ hoặc mâu thuẫn.
+Năng lực cần đạt: Đọc hiểu, phân tích và đánh giá yêu cầu phần mềm.
+UR02. Nghiệm thu chức năng
+Đối tượng: User Stories, Acceptance Criteria, Increment cuối, mức độ hoàn thành User Story/PBI.
+Sử dụng các User Stories đã lựa chọn trong UR01.
+Thực hiện trực tiếp các chức năng tương ứng trên sản phẩm.
+Kiểm chứng từng Acceptance Criterion.
+Đối chiếu kết quả thực tế với mức độ hoàn thành do nhóm phát triển khai báo.
+Xác định những chức năng chưa đáp ứng yêu cầu.
+Năng lực cần đạt: Thực hiện nghiệm thu và xác định sự sai lệch giữa yêu cầu với sản phẩm.
+UR03. Rà soát thiết kế dưới góc nhìn người dùng
+Đối tượng: Prototype/Wireframe, Use Case Diagram, Activity Diagram, Increment cuối.
+Chọn ít nhất 3 màn hình liên quan đến các nghiệp vụ được review.
+Đối chiếu giao diện thực tế với Prototype/Wireframe.
+Đối chiếu luồng thao tác với luồng nghiệp vụ được mô tả trong tài liệu.
+Phát hiện những sai sót hoặc bất tiện ảnh hưởng đến người sử dụng.
+Không mặc nhiên coi mọi khác biệt giữa thiết kế và sản phẩm là lỗi.
+Năng lực cần đạt: Đánh giá sự phù hợp của thiết kế và hiện thực hóa nghiệp vụ.
+UR04. Thiết kế và thực hiện kiểm thử độc lập
+Đối tượng: Test Scenarios, Functional Test Cases, UI Test Cases, Increment cuối.
+Rà soát bộ test cases của nhóm phát triển.
+Tự thiết kế ít nhất 5 test cases bổ sung.
+Bao gồm các tình huống bình thường, ngoại lệ và dữ liệu biên nếu phù hợp.
+Sử dụng dữ liệu kiểm thử do reviewer tự tạo.
+Thực thi toàn bộ các test cases đã thiết kế.
+Phát hiện những trường hợp chưa được nhóm phát triển kiểm tra hoặc xử lý đúng.
+Năng lực cần đạt: Thiết kế kiểm thử, thực thi kiểm thử và phát hiện lỗi.
+UR05. Kiểm thử nghiệp vụ hoàn chỉnh
+Đối tượng: Product Vision, Product Backlog, Increment cuối, Slide, Video demo.
+Chọn một kịch bản sử dụng thể hiện giá trị cốt lõi của sản phẩm.
+Thực hiện kịch bản từ đầu đến cuối.
+Đối chiếu khả năng thực tế với nội dung được giới thiệu trong Slide và Video demo.
+Phát hiện các trường hợp nghiệp vụ mà sản phẩm chưa hỗ trợ đúng hoặc đầy đủ.
+Năng lực cần đạt: Đánh giá sản phẩm thông qua các tình huống sử dụng thực tế.
+UR06. Xác minh và báo cáo lỗi
+Đối tượng: Bug Report, Test Execution Report, Regression Checklist và các phát hiện từ UR01–UR05.
+Kiểm tra lại ít nhất 02 lỗi đã được nhóm phát triển ghi nhận, nếu có.
+Phát hiện và xác minh ít nhất 03 lỗi mới.
+Xác định căn cứ kết luận đó là lỗi.
+Phân tích ảnh hưởng đối với người sử dụng.
+Báo cáo lỗi cho nhóm phát triển và tiếp nhận phản hồi.
+Năng lực cần đạt: Phát hiện, chứng minh, phân tích và trao đổi về lỗi phần mềm.
+Điều kiện hoàn thành User Review
+Phát hiện ít nhất 03 lỗi hợp lệ liên quan đến yêu cầu, chức năng hoặc nghiệp vụ.
+Có khả năng tái hiện hoặc chứng minh lỗi một cách trực tiếp.
+Giải thích được căn cứ và ảnh hưởng của lỗi.
+Có khả năng thiết kế, thực hiện hoặc điều chỉnh tình huống kiểm thử liên quan.
+Không phát hiện được lỗi hợp lệ thì User Review không thành công.
+
+
+PHẦN B. DEVELOPER REVIEW ASSIGNMENT
+Vai trò: Lập trình viên tiếp nhận sản phẩm để bảo trì và phát triển tiếp.
+Mục tiêu: Phát hiện các sai sót kỹ thuật, đánh giá tính nhất quán của sản phẩm và chứng minh khả năng sửa đổi mã nguồn.
+DR01. Tiếp nhận và chạy lại sản phẩm
+Đối tượng: Source Code, Deployment Guide, Database, Increment cuối.
+Clone repository tại phiên bản giao nộp.
+Đọc và thực hiện hướng dẫn cài đặt.
+Thiết lập môi trường và cơ sở dữ liệu độc lập.
+Build và chạy phần mềm từ mã nguồn.
+Thực hiện ít nhất một nghiệp vụ trên phiên bản tự triển khai.
+Phát hiện và xử lý các vấn đề phát sinh trong quá trình tiếp nhận.
+Không sử dụng link demo của nhóm phát triển để thay thế nhiệm vụ này.
+Năng lực cần đạt: Tiếp nhận, cấu hình và vận hành một dự án phần mềm chưa từng phát triển.
+DR02. Rà soát Backlog và quá trình thực hiện Sprint
+Đối tượng: Product Backlog, Sprint Backlogs, mức độ hoàn thành User Story/PBI, tổng hợp nhiệm vụ kỹ thuật.
+Chọn một Sprint.
+Đối chiếu Sprint Backlog với Product Backlog.
+Chọn ít nhất 3 nhiệm vụ đã được khai báo hoàn thành.
+Kiểm chứng các sản phẩm thực tế tương ứng với những nhiệm vụ này.
+Phát hiện những sai lệch giữa kế hoạch, trạng thái hoàn thành và kết quả thực tế.
+Năng lực cần đạt: Đánh giá tính nhất quán giữa kế hoạch và kết quả phát triển phần mềm.
+DR03. Truy vết xuyên artefact
+Đối tượng: User Stories, UML Diagrams, Source Code, Database, Test Cases, Traceability Matrix.
+Chọn ít nhất 2 User Stories thuộc nghiệp vụ chính và thực hiện truy vết qua các artefact liên quan.
+User Story / Acceptance Criteria
+UML / Thiết kế
+Source Code
+Database
+Test Cases / Increment
+Xác định các thành phần bị thiếu, mâu thuẫn hoặc được hiện thực hóa không chính xác.
+Năng lực cần đạt: Đọc hiểu hệ thống và truy vết từ yêu cầu đến thiết kế, triển khai và kiểm thử.
+DR04. Rà soát UML và Database ERD
+Đối tượng: UML Diagrams, Database ERD, Source Code, Database.
+Chọn ít nhất 2 sơ đồ UML liên quan đến nghiệp vụ đang review.
+Đối chiếu sơ đồ với cách hiện thực hóa trong mã nguồn.
+Chọn ít nhất 2 bảng có quan hệ nghiệp vụ trong ERD.
+Đối chiếu thuộc tính, khóa, quan hệ và ràng buộc với cơ sở dữ liệu thực tế.
+Phát hiện các sai sót và sự không nhất quán.
+Năng lực cần đạt: Đọc hiểu và kiểm chứng thiết kế phần mềm.
+DR05. So khớp kiến trúc với code do AI sinh ra
+Đối tượng: Tài liệu kiến trúc, sơ đồ thiết kế và mã nguồn.
+Thực hiện theo hướng dẫn riêng của giảng viên về so khớp kiến trúc phần mềm với code do AI sinh ra.
+Năng lực cần đạt: Phân tích, kiểm chứng và nhận diện sai lệch giữa kiến trúc thiết kế và kiến trúc được hiện thực hóa.
+DR06. Kiểm chứng Design Pattern
+Đối tượng: Design Pattern Report, Source Code.
+Chọn ít nhất 2 design patterns đã được nhóm phát triển khai báo, hoặc toàn bộ nếu có ít hơn 2.
+Xác định các thành phần tham gia vào pattern.
+Truy vết một luồng thực thi có sử dụng pattern.
+Giải thích cơ chế hoạt động của pattern trong mã nguồn.
+Phát hiện các trường hợp áp dụng sai hoặc không phù hợp.
+Nếu chưa có, tìm cách chỉnh sửa code để áp dụng thành công tối thiểu 02 design pattern. 
+Năng lực cần đạt: Nhận diện và đánh giá việc áp dụng Design Pattern trong thực tế.
+DR07. Rà soát và kiểm chứng hoạt động kiểm thử
+Đối tượng: Test Plan, Test Data, Functional/UI/Integration Test Cases, Test Execution Report, Bug Report.
+Chọn ít nhất 5 test cases.
+Kiểm tra sự phù hợp giữa test cases với yêu cầu và thiết kế.
+Thực thi lại các test cases.
+Đối chiếu kết quả với báo cáo kiểm thử của nhóm.
+Phát hiện các trường hợp kiểm thử thiếu, sai hoặc chưa đạt yêu cầu.
+Năng lực cần đạt: Đánh giá chất lượng kiểm thử và thực hiện kiểm thử độc lập.
+DR08. Code Review
+Đối tượng: Source Code, Commits & PRs.
+Chọn ít nhất 2 Pull Requests có thay đổi logic nghiệp vụ hoặc thiết kế.
+Xác định mục đích của thay đổi.
+Đọc hiểu và phân tích mã nguồn được thay đổi.
+Đối chiếu thay đổi với yêu cầu hoặc nhiệm vụ tương ứng.
+Phát hiện lỗi logic, vấn đề thiết kế hoặc vấn đề ảnh hưởng đến khả năng bảo trì.
+Năng lực cần đạt: Đọc hiểu, rà soát và đánh giá mã nguồn.
+DR09. Xác định công sức và đóng góp của thành viên
+Đối tượng: Commits & PRs, Thành viên & Đóng góp, GitHub Repository.
+Thực hiện theo hướng dẫn riêng của giảng viên về xác định công sức thành viên thông qua GitHub.
+Đối chiếu kết quả phân tích với nội dung đóng góp được từng thành viên khai báo.
+Năng lực cần đạt: Phân tích các dấu vết phát triển phần mềm và đánh giá đóng góp có căn cứ.
+DR10. Phát hiện và phân tích lỗi
+Phát hiện lỗi kỹ thuật trong quá trình thực hiện DR01–DR09.
+Xác định điều kiện xảy ra lỗi.
+Tái hiện lỗi trên phiên bản mã nguồn được giao nộp.
+Truy vết quá trình thực thi để xác định nguyên nhân gốc rễ.
+Phân tích phạm vi ảnh hưởng của lỗi.
+Năng lực cần đạt: Debugging, phân tích nguyên nhân và đánh giá ảnh hưởng của lỗi.
+DR11. Sửa lỗi và kiểm thử hồi quy
+Lựa chọn lỗi có độ phức tạp phù hợp.
+Phân tích nguyên nhân và phạm vi ảnh hưởng trước khi sửa.
+Tạo nhánh riêng hoặc Fork để thực hiện thay đổi.
+Chỉnh sửa mã nguồn.
+Build và chạy lại sản phẩm.
+Kiểm thử xác nhận lỗi đã được khắc phục.
+Thực hiện kiểm thử hồi quy đối với các chức năng có liên quan.
+Before
+Phiên bản ban đầu
+Test case: Fail
+Xác định nguyên nhân lỗi
+After
+Phiên bản đã sửa
+Cùng test case: Pass
+Regression testing
+
+Reviewer phải chứng minh được quan hệ giữa thay đổi mã nguồn và sự thay đổi của kết quả thực thi.
+Năng lực cần đạt: Bảo trì, sửa đổi và kiểm chứng chất lượng phần mềm sau thay đổi.
+Điều kiện hoàn thành Developer Review
+Build và chạy được sản phẩm từ mã nguồn.
+Phát hiện và tái hiện được lỗi mã nguồn.
+Xác định được nguyên nhân gốc rễ.
+Sửa thành công ít nhất một lỗi L3 trở lên hoặc hai lỗi L2.
+Chạy lại được sản phẩm sau khi sửa.
+Chứng minh được bản sửa lỗi hoạt động và không gây ra lỗi hồi quy trong phạm vi đã kiểm tra.
+
+PHẦN C. QUY ĐỊNH VỀ LỖI
+1. Điều kiện công nhận lỗi
+Một phát hiện được công nhận là lỗi khi:
+Tồn tại trong phiên bản sản phẩm hoặc tài liệu được giao nộp.
+Có căn cứ xác định sự sai lệch so với yêu cầu, nghiệp vụ, thiết kế hoặc nguyên tắc kỹ thuật phù hợp.
+Có ảnh hưởng xác định được.
+Có thể tái hiện hoặc kiểm chứng độc lập.
+Không công nhận những nhận xét chung chung, mang tính sở thích cá nhân hoặc không có căn cứ.
+Không tính lỗi đã được ghi nhận trong Bug Report là lỗi mới, trừ trường hợp lỗi được khai báo đã khắc phục nhưng reviewer chứng minh được lỗi vẫn tồn tại.
+2. Phân loại độ phức tạp khi sửa lỗi
+Mức
+Đặc điểm
+Ví dụ
+L1
+Thay đổi hình thức hoặc giá trị đơn giản
+Chính tả, CSS, nội dung thông báo
+L2
+Sai logic cục bộ
+Sai điều kiện, công thức, xử lý dữ liệu
+L3
+Sai sót liên quan đến sự tương tác giữa các thành phần
+Sai luồng nghiệp vụ, trạng thái, tính nhất quán dữ liệu
+L4
+Sai sót về thiết kế hoặc kiến trúc
+Phụ thuộc không phù hợp, vi phạm phân tầng, phân chia trách nhiệm sai
+
+Lỗi L1 được ghi nhận nhưng không được sử dụng để đáp ứng điều kiện sửa lỗi của Developer Reviewer.
+Độ phức tạp được xác định dựa trên bản chất của lỗi và phạm vi phân tích cần thiết, không dựa trên số dòng code hoặc số lượng file thay đổi.
+
+PHẦN D. KẾT QUẢ REVIEW
+Sinh viên chỉ cần nộp một Review Record để ghi nhận các hoạt động đã thực hiện và cung cấp vị trí của các minh chứng. Ví dụ: 
+Task ID
+Đối tượng đã review
+Phát hiện
+Minh chứng
+Nội dung ghi nhận
+UR01
+US-03, US-12, US-15
+F01
+Link tài liệu
+
+DR04
+ERD, Orders Entity
+F02
+Link ERD và code
+
+
+Đối với mỗi lỗi cần ghi nhận:
+Vị trí lỗi.
+Căn cứ xác định lỗi (nếu là code ghi rõ tham chiếu đến ID của phiên bản commit, nếu là doc ghi rõ version / ngày giờ tạo sửa …, trước khi mô tả căn cứ).  
+Cách tái hiện hoặc kiểm chứng.
+Ảnh hưởng của lỗi.
+Phản hồi của nhóm phát triển.
+Đối với lỗi đã sửa, bổ sung tham chiếu tới mã nguồn trước và sau khi sửa, test case và kết quả kiểm thử.
+Review Record không được giáo viên chấm điểm trực tiếp. Đây là cơ sở lưu vết hoạt động và đối chiếu khi kiểm tra năng lực sinh viên.
+Không yêu cầu viết báo cáo dài hoặc làm Slide trình bày kết quả review.
+Sinh viên nộp review record qua form sau đây: https://forms.gle/f8joJx8zz4R5QKXH9 
+Hạn nộp: 23h59 ngày 27.12.2026
+PHẦN E. ĐÁNH GIÁ NĂNG LỰC CÁ NHÂN
+1. Hình thức đánh giá
+Kiểm tra thực hành kết hợp vấn đáp cá nhân trong khoảng 1–2 phút/sinh viên.
+Sinh viên phải chuẩn bị sẵn sản phẩm, mã nguồn, test cases và môi trường cần thiết trước khi đến lượt kiểm tra.
+Trong thời gian kiểm tra, sinh viên phải tự thực hiện nhiệm vụ, không nhận trợ giúp trực tiếp từ AI hoặc người khác.
+2. Đánh giá User Reviewer
+Năng lực
+Biểu hiện cần quan sát
+Phát hiện và kiểm chứng lỗi
+Chứng minh được sự tồn tại của lỗi mà mình phát hiện
+Hiểu và phân tích nghiệp vụ
+Giải thích được yêu cầu bị vi phạm và ảnh hưởng của lỗi
+Vận dụng
+Xử lý được tình huống kiểm thử biến đổi do giảng viên yêu cầu
+
+Ví dụ câu hỏi hoặc yêu cầu thực hành:
+Hãy tái hiện lỗi em phát hiện.
+Căn cứ vào đâu để khẳng định đây là lỗi?
+Người dùng bị ảnh hưởng như thế nào?
+Nếu thay đổi điều kiện này thì em sẽ kiểm thử ra sao?
+3. Đánh giá Developer Reviewer
+Năng lực
+Biểu hiện cần quan sát
+Tiếp nhận phần mềm
+Chứng minh hệ thống chạy được từ mã nguồn trong môi trường độc lập
+Debugging và phân tích kỹ thuật
+Tìm và giải thích được nguyên nhân gốc rễ của lỗi
+Bảo trì và kiểm thử
+Chứng minh bản sửa lỗi hoạt động và kiểm thử lại được
+Vận dụng
+Xử lý hoặc giải thích được một tình huống thay đổi do giảng viên yêu cầu
+
+Ví dụ câu hỏi hoặc yêu cầu thực hành:
+Hãy chỉ ra đoạn mã gây ra lỗi.
+Tại sao lỗi xảy ra?
+Hãy chứng minh bản sửa lỗi của em có hiệu quả.
+Nếu thay đổi dữ liệu đầu vào hoặc điều kiện nghiệp vụ thì điều gì xảy ra?
+Thành phần nào khác của hệ thống có thể bị ảnh hưởng bởi bản sửa lỗi?
+4. Nguyên tắc xác định mức năng lực
+Biểu hiện của sinh viên
+Mức điểm
+Không review
+0
+Không đáp ứng điều kiện bắt buộc của vai trò reviewer
+<= 4/10
+Thực hiện được nội dung đã chuẩn bị nhưng không giải thích được
+<= 5/10
+Thực hiện và giải thích được nhưng không xử lý được tình huống biến đổi
+<= 8/10
+Thực hiện, phân tích và vận dụng độc lập
+10/10
+Đây là giới hạn điểm, không phải số điểm mặc nhiên được hưởng. Điểm cụ thể được xác định theo tiêu chí năng lực tương ứng với từng vai trò.
+
+https://docs.google.com/spreadsheets/d/1dColpzZAImzJr6DfYBqeHf_qmDTK0fMxehGuweaL5bc/edit?usp=sharing
+https://forms.gle/f8joJx8zz4R5QKXH9

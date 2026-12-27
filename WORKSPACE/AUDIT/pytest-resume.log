@@ -1,0 +1,196 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Scripts\python.exe
+rootdir: C:\Projects\Trần Thái Minh\WORKSPACE\run08\backend
+plugins: anyio-4.16.0
+collecting ... collected 87 items
+
+tests/test_admin.py::test_admin_only PASSED                              [  1%]
+tests/test_admin.py::test_reason_is_required_and_limited[/users/{}/lock] PASSED [  2%]
+tests/test_admin.py::test_reason_is_required_and_limited[/posts/{}/hide] PASSED [  3%]
+tests/test_admin.py::test_reason_is_required_and_limited[/reviews/{}/hide] PASSED [  4%]
+tests/test_admin.py::test_list_users PASSED                              [  5%]
+tests/test_admin.py::test_lock_and_unlock PASSED                         [  6%]
+tests/test_admin.py::test_unlock_keeps_admin_hidden_post_hidden PASSED   [  8%]
+tests/test_admin.py::test_cannot_lock_admins PASSED                      [  9%]
+tests/test_admin.py::test_receiver_can_still_cancel_when_owner_is_locked PASSED [ 10%]
+tests/test_admin.py::test_list_and_view_posts FAILED                     [ 11%]
+tests/test_admin.py::test_hide_and_unhide_post PASSED                    [ 12%]
+tests/test_admin.py::test_hide_conflicts PASSED                          [ 13%]
+tests/test_admin.py::test_long_reason_fits_notification_and_admin_does_not_notify_self PASSED [ 14%]
+tests/test_admin.py::test_hide_while_requester_cancels_or_owner_accepts PASSED [ 16%]
+tests/test_admin.py::test_categories PASSED                              [ 17%]
+tests/test_admin.py::test_same_category_twice_at_once PASSED             [ 18%]
+tests/test_admin.py::test_reviews PASSED                                 [ 19%]
+tests/test_api.py::test_health PASSED                                    [ 20%]
+tests/test_api.py::test_cors_allows_frontend_on_5500 FAILED              [ 21%]
+tests/test_api.py::test_cors_rejects_other_origins PASSED                [ 22%]
+tests/test_api.py::test_unknown_route_uses_error_format PASSED           [ 24%]
+tests/test_api.py::test_unexpected_error_returns_500_json_with_cors FAILED [ 25%]
+tests/test_api.py::test_register_success PASSED                          [ 26%]
+tests/test_api.py::test_register_optional_fields_empty_become_null PASSED [ 27%]
+tests/test_api.py::test_register_duplicate_email_409 PASSED              [ 28%]
+tests/test_api.py::test_register_validation_400 PASSED                   [ 29%]
+tests/test_api.py::test_register_missing_fields_400 PASSED               [ 31%]
+tests/test_api.py::test_invalid_json_400 PASSED                          [ 32%]
+tests/test_api.py::test_login_success_and_me PASSED                      [ 33%]
+tests/test_api.py::test_login_wrong_password_and_unknown_email_same_401 PASSED [ 34%]
+tests/test_api.py::test_login_missing_fields_400 PASSED                  [ 35%]
+tests/test_api.py::test_me_requires_valid_token PASSED                   [ 36%]
+tests/test_api.py::test_categories PASSED                                [ 37%]
+tests/test_api.py::test_create_post_success PASSED                       [ 39%]
+tests/test_api.py::test_create_post_requires_login PASSED                [ 40%]
+tests/test_api.py::test_create_post_validation_400 PASSED                [ 41%]
+tests/test_api.py::test_create_post_unknown_category_400 PASSED          [ 42%]
+tests/test_api.py::test_list_posts_format_filters_and_order PASSED       [ 43%]
+tests/test_api.py::test_list_posts_pagination_rules PASSED               [ 44%]
+tests/test_api.py::test_get_post_detail_and_404 PASSED                   [ 45%]
+tests/test_api.py::test_update_post_owner_only PASSED                    [ 47%]
+tests/test_api.py::test_update_post_status_is_locked_409 PASSED          [ 48%]
+tests/test_api.py::test_update_post_validation PASSED                    [ 49%]
+tests/test_api.py::test_delete_post_without_requests_is_hard_delete PASSED [ 50%]
+tests/test_api.py::test_admin_cannot_change_others_post PASSED           [ 51%]
+tests/test_auth_token.py::test_expired_token_401 PASSED                  [ 52%]
+tests/test_auth_token.py::test_tampered_token_401 PASSED                 [ 54%]
+tests/test_auth_token.py::test_wrong_secret_and_unsigned_token_401 PASSED [ 55%]
+tests/test_auth_token.py::test_token_missing_claims_401 PASSED           [ 56%]
+tests/test_auth_token.py::test_token_of_unknown_user_401 PASSED          [ 57%]
+tests/test_auth_token.py::test_malformed_authorization_header_401 PASSED [ 58%]
+tests/test_auth_token.py::test_role_is_read_from_database_not_token PASSED [ 59%]
+tests/test_docs.py::test_every_documented_message_exists PASSED          [ 60%]
+tests/test_notification_time.py::test_handover_detail_uses_vietnam_time PASSED [ 62%]
+tests/test_notification_time.py::test_handover_updated_notification_uses_vietnam_time PASSED [ 63%]
+tests/test_reviews.py::test_both_sides_review_after_completed_handover PASSED [ 64%]
+tests/test_reviews.py::test_review_after_cancelled_handover_is_allowed PASSED [ 65%]
+tests/test_reviews.py::test_review_rules_and_errors PASSED               [ 66%]
+tests/test_reviews.py::test_review_body_validation PASSED                [ 67%]
+tests/test_reviews.py::test_review_creates_notification_for_reviewee_only PASSED [ 68%]
+tests/test_reviews.py::test_send_review_twice_at_once_creates_only_one PASSED [ 70%]
+tests/test_reviews.py::test_database_enforces_review_rules PASSED        [ 71%]
+tests/test_reviews.py::test_pending_reviews PASSED                       [ 72%]
+tests/test_reviews.py::test_my_reviews_include_hidden_ones PASSED        [ 73%]
+tests/test_reviews.py::test_public_profile_and_received_reviews PASSED   [ 74%]
+tests/test_reviews.py::test_public_profile_errors PASSED                 [ 75%]
+tests/test_seed.py::test_seed_demo_runs_twice_and_data_is_consistent PASSED [ 77%]
+tests/test_sprint2.py::test_list_queries_reject_invalid_values PASSED    [ 78%]
+tests/test_sprint2.py::test_update_me_changes_only_sent_fields PASSED    [ 79%]
+tests/test_sprint2.py::test_update_me_email_then_login_with_new_email PASSED [ 80%]
+tests/test_sprint2.py::test_update_me_validation_and_conflict PASSED     [ 81%]
+tests/test_sprint2.py::test_my_posts_only_mine_with_filter PASSED        [ 82%]
+tests/test_sprint2.py::test_create_request_success_and_validation PASSED [ 83%]
+tests/test_sprint2.py::test_create_request_forbidden_and_conflicts PASSED [ 85%]
+tests/test_sprint2.py::test_send_request_twice_at_once_creates_only_one PASSED [ 86%]
+tests/test_sprint2.py::test_my_requests_and_cancel PASSED                [ 87%]
+tests/test_sprint2.py::test_post_requests_list_owner_only PASSED         [ 88%]
+tests/test_sprint2.py::test_reject_request PASSED                        [ 89%]
+tests/test_sprint2.py::test_accept_request_reserves_post_and_opens_handover PASSED [ 90%]
+tests/test_sprint2.py::test_accept_two_requests_at_once_only_one_wins PASSED [ 91%]
+tests/test_sprint2.py::test_view_handover_and_contact PASSED             [ 93%]
+tests/test_sprint2.py::test_update_handover PASSED                       [ 94%]
+tests/test_sprint2.py::test_complete_handover PASSED                     [ 95%]
+tests/test_sprint2.py::test_history PASSED                               [ 96%]
+tests/test_sprint2.py::test_cancel_handover_reopens_post PASSED          [ 97%]
+tests/test_sprint2.py::test_delete_rules PASSED                          [ 98%]
+tests/test_sprint2.py::test_delete_given_post_409 PASSED                 [100%]
+
+================================== FAILURES ===================================
+__________________________ test_list_and_view_posts ___________________________
+tests\test_admin.py:212: in test_list_and_view_posts
+    assert len(found(q=post_payload["title"].upper())) == 3 and found(q="không có") == {}
+E   AssertionError: assert (0 == 3)
+E    +  where 0 = len({})
+E    +    where {} = <function test_list_and_view_posts.<locals>.found at 0x0000029FC2773EC0>(q='ÁO KHOÁC TEST 3DACAC8A')
+E    +      where 'ÁO KHOÁC TEST 3DACAC8A' = <built-in method upper of str object at 0x0000029FC273F4B0>()
+E    +        where <built-in method upper of str object at 0x0000029FC273F4B0> = 'Áo khoác test 3dacac8a'.upper
+______________________ test_cors_allows_frontend_on_5500 ______________________
+tests\test_api.py:31: in test_cors_allows_frontend_on_5500
+    assert res.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = <Response [400 Bad Request]>.status_code
+______________ test_unexpected_error_returns_500_json_with_cors _______________
+tests\test_api.py:56: in test_unexpected_error_returns_500_json_with_cors
+    assert res.headers["access-control-allow-origin"] == FE_ORIGIN  # để FE đọc được thông báo
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\venv08\Lib\site-packages\httpx\_models.py:302: in __getitem__
+    raise KeyError(key)
+E   KeyError: 'access-control-allow-origin'
+------------------------------ Captured log call ------------------------------
+ERROR    app.errors:errors.py:169 Lỗi không lường trước khi xử lý GET /api/categories
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\run08\backend\app\core\errors.py", line 161, in catch_unexpected_errors
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 1839, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 2894, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 1865, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 1328, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\run08\backend\app\categories\router.py", line 16, in list_categories
+    return {"data": repository.list_all(conn)}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\run08\backend\tests\test_api.py", line 50, in boom
+    raise RuntimeError("lỗi giả lập")
+RuntimeError: lỗi giả lập
+============================== warnings summary ===============================
+..\..\venv08\Lib\site-packages\fastapi\telemetry\_api.py:10
+  C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+..\..\venv08\Lib\site-packages\fastapi\testclient.py:1
+  C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_admin.py::test_list_and_view_posts - AssertionError: assert...
+FAILED tests/test_api.py::test_cors_allows_frontend_on_5500 - assert 400 == 200
+FAILED tests/test_api.py::test_unexpected_error_returns_500_json_with_cors - ...
+============= 3 failed, 84 passed, 2 warnings in 86.54s (0:01:26) =============

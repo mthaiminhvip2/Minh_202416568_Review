@@ -1,0 +1,913 @@
+--- Page 1 ---
+Thực hành Quản lý cấu hình phần mềm 
+với Git & GitHub
+Thực hành CI/CD Flow 
+IT3180 – Nhập môn Công nghệ phần mềm
+Trường Công nghệ Thông tin và Truyền thông – ĐHBK Hà Nội
+
+--- Page 2 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Nội dung
+1 Bối cảnh: từ lý thuyết SCM đến công cụ
+2 Chuẩn bị chung: công cụ, dự án mẫu, quy ước
+3 Lab 01 – Thiết lập môi trường & Refactor flow
+4 Lab 02 – Feature/Topic flow & Pull Request
+5 Lab 03 – Bugfix flow, xung đột & hoàn tác
+6 Lab 04 – Release flow & phiên bản phát hành
+7 Lab 05 – Hotfix flow & bảo trì nhiều phiên bản
+8 Tổng kết & chuẩn bị cho AI trong CI/CD
+2
+--- Page 3 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Mục tiêu chuỗi bài thực hành
+Sau 5 buổi, sinh viên có khả năng:
+Làm chủ vòng lặp
+làm việc hằng ngày với Git/GitHub
+Áp dụng Release Flow
+với đủ 5 loại nhánh: refactor, 
+feature/topic, bugfix, release, hotfix
+Kiểm soát thay đổi
+qua Issue, Pull Request, review, 
+branch protection
+Giải quyết xung đột
+và hoàn tác thay đổi an toàn
+Quản lý phát hành
+SemVer, tag, CHANGELOG, GitHub 
+Release
+Bảo trì đa phiên bản
+song song và kiểm toán cấu hình
+3
+--- Page 4 ---
+Từ lý thuyết SCM đến công cụ
+Git là công cụ; quy trình mới là cốt lõi
+P H Ầ N  1
+4
+--- Page 5 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Các hoạt động SCM 
+ Git/GitHub
+Hoạt động SCM Công cụ Bài
+Định danh cấu hình (Identification) commit SHA, nhánh, tag, .gitignore Lab 01
+Kiểm soát thay đổi (Change Control) Issue, Pull Request, review, branch protection Lab 02, 03
+Ghi nhận trạng thái (Status Accounting) git log A..B, git describe, CHANGELOG Lab 04
+Kiểm toán cấu hình (Configuration Audit) tag + test, git cherry, git tag --contains Lab 04, 05
+Quản lý phát hành (Release Management) release/*, SemVer, GitHub Release Lab 04, 05
+5
+--- Page 6 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Thuật ngữ cần nắm
+Configuration Item
+Tệp được theo dõi: mã nguồn, tài 
+liệu, cấu hình build…
+Version
+Một trạng thái cụ thể của CI → 
+commit
+Baseline
+Phiên bản đã thống nhất, chỉ đổi qua 
+quy trình → tag / nhánh release
+Change Request
+Đề xuất thay đổi → Issue / Pull 
+Request
+CCB
+Hội đồng duyệt thay đổi → reviewer
+Release
+Baseline được giao cho người dùng 
+→ GitHub Release
+6
+--- Page 7 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Release Flow (phiên bản rút gọn của học phần)
+Nhánh Đặt tên Tạo từ Merge vào Mục đích
+feature / topic feature/<tên>, topic/<mô-tả> master master Tính năng / chủ đề
+bugfix bugfix/<mô-tả> master / feature master / feature Sửa lỗi khi phát triển
+refactor refactor/<mô-tả> master / feature master / feature Tái cấu trúc
+release release/labXX master không Nộp bài
+hotfix hotfix/<mô-tả> release release & master Sửa bài đã nộp
+Không commit trực tiếp lên master và release/*. Mọi thay đổi đi qua Pull Request.
+7
+--- Page 8 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Bức tranh tổng thể
+master
+refactor/*
+feature/*
+bugfix/*
+release/lab05
+release/lab04
+hotfix/*
+init Lab 01 Lab 02 Lab 03
+v1.0.0
+v1.0.1
+cherry-pick
+v1.1.0
+Mỗi bài thêm một loại nhánh. Cả 5 bài dùng chung một repo it3180-<MSSV>-aims. Nét đứt màu vàng: cherry-pick bản sửa lỗi.
+8
+--- Page 9 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Quy tắc của Release Flow
+1 Nhánh sống ngắn: giữ nhánh càng gần master càng tốt, tránh "merge hell"
+2 Một nhánh, một mục đích: tên nhánh nói lên mục đích
+3 Merge xong là lịch sử: không làm tiếp trên nhánh đã merge, tạo nhánh mới
+4 release/* không bao giờ merge ngược vào master
+5 Viết lại lịch sử (amend, reset, rebase) chỉ trên commit chưa chia sẻ
+9
+--- Page 10 ---
+Chuẩn bị chung
+Công cụ · Dự án mẫu · Quy ước
+P H Ầ N  2
+10
+--- Page 11 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Công cụ cần có
+Thành phần Yêu cầu Kiểm tra
+Git ≥ 2.40 (Windows: Git Bash) git --version
+Python ≥ 3.10 python --version / py --version
+VS Code Khuyến nghị code --version
+GitHub Tài khoản + SSH key ssh -T git@github.com
+Partner Bạn cặp đôi để review Collaborator trên repo
+Branch protection chỉ dùng được với repo public trên GitHub Free. Có thể dùng repo private nếu đăng ký GitHub 
+Student Developer Pack (được GitHub Pro).
+11
+--- Page 12 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Dự án mẫu: AIMS-mini
+• Ứng dụng dòng lệnh Python, chỉ dùng thư viện chuẩn, kiểm thử bằng unittest
+• Mã nguồn cố ý nhỏ để tập trung vào quy trình
+it3180-<MSSV>-aims/
+├── .github/     pull_request_template.md, workflows/ci.yml
+├── aims/        __init__.py, cart.py, dvd.py, search.py
+├── docs/        use-case.md, answers-labXX.md
+├── tests/       test_cart.py, test_search.py, ...
+├── CHANGELOG.md
+└── main.py
+$ python main.py
+# chạy chương trình
+$ python -m unittest discover -s tests -v
+# chạy test (từ Lab 03)
+Kết quả mẫu khi chạy main.py: Total cost: 63.89 $. Dùng con số này để kiểm tra nhanh sau mỗi thay đổi.
+12
+--- Page 13 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Mô phỏng làm việc nhóm trên một máy
+~/it3180/
+├── aims/         # Dev 1 (clone chính)
+└── aims-dev2/    # Dev 2 (git clone lần 2)
+Hai terminal cạnh nhau
+Mỗi cửa sổ đóng vai một lập trình viên
+Partner thật = reviewer
+Bạn cặp đôi được mời làm collaborator, review và approve 
+Pull Request
+Làm một mình
+Đặt Require approvals = 0. Vẫn bắt buộc đi qua PR
+13
+--- Page 14 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Quy ước commit message: Conventional Commits
+<type>: <mô tả ngắn, thể mệnh lệnh, ≤ 50 ký tự>
+<thân: giải thích VÌ SAO, mỗi dòng ≤ 72 ký tự>
+<chân: Fixes #12>
+type Khi nào Ví dụ
+feat Tính năng feat: add print_cart to Cart
+fix Sửa lỗi fix: reject the 21st DVD in cart
+refactor Tái cấu trúc refactor: move sources into aims package
+docs / test / chore / ci Tài liệu / test / việc vặt / CI chore: bump version to 1.0.1
+14
+--- Page 15 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Hình thức nộp bài & đánh giá
+• Cuối mỗi bài: tạo release/labXX từ master. Phiên 
+bản mới nhất trên nhánh này là bài nộp
+• Nộp link repo lên LMS
+• Câu hỏi thảo luận: trả lời trong docs/answers-
+labXX.md (đưa vào qua PR)
+Tiêu chí Tỷ trọng
+Hoàn thành các bước, đạt checklist 50%
+Tuân thủ branching policy 20%
+Commit message & mô tả PR 15%
+Câu hỏi thảo luận 15%
+15
+--- Page 16 ---
+Thiết lập môi trường & Refactor flow
+refactor/* → master  ·  120 phút · Cá nhân
+L A B  0 1
+16
+--- Page 17 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 01 – Mục tiêu
+1 Cài đặt, cấu hình Git; kết nối GitHub bằng SSH key
+2 Nắm 3 vùng làm việc và vòng lặp status → add → commit → push
+3 Dùng .gitignore để loại các tệp không thuộc cấu hình
+4 Hoàn tác ở từng vùng: restore, restore --staged, commit --amend
+5 Thực hiện refactor flow đầu tiên: nhánh → PR → merge → xóa nhánh
+6 Tạo release/lab01 để nộp bài
+17
+--- Page 18 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Ba vùng làm việc của Git
+Working directory Staging area Local repo Remote (GitHub)
+git add git commit git push
+restore restore
+--staged
+git pull / git fetch
+Lệnh Xem gì
+git status Tệp nào ở vùng nào
+git diff Working dir so với staging
+git diff --staged Staging so với commit gần nhất
+git log --oneline --graph --all Lịch sử commit
+18
+--- Page 19 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Setup ① – Cấu hình Git
+$ git config --global user.name  "Nguyen Van A"
+$ git config --global user.email "a.nv2xxxxx@sis.hust.edu.vn"   # trùng email GitHub
+$ git config --global init.defaultBranch master
+$ git config --global core.autocrlf true        # Windows   (macOS/Linux: input)
+$ git config --global core.editor "code --wait"
+$ git config --global pull.rebase false
+$ git config --list --show-origin
+Câu hỏi nhanh: cấu hình --global được lưu ở đâu? Khác gì so với --local?
+19
+--- Page 20 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Setup ② – SSH key & repo GitHub
+$ ssh-keygen -t ed25519 -C "a.nv2xxxxx@sis.hust.edu.vn"
+$ eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519
+$ cat ~/.ssh/id_ed25519.pub     # chép → GitHub › Settings › SSH and GPG keys
+$ ssh -T git@github.com
+Hi <username>! You've successfully authenticated...
+Tạo repo trên GitHub
+• Tên: it3180-<MSSV>-aims · Public
+• Không tích README / .gitignore / license: repo phải rỗng
+Không bao giờ chia sẻ ~/.ssh/id_ed25519 (khóa bí 
+mật, không có đuôi .pub).
+20
+--- Page 21 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần A, B – Commit đầu tiên & push
+Phần A – khởi tạo kho
+$ mkdir -p ~/it3180/aims && cd ~/it3180/aims && git init
+# tạo README.md, .gitignore (__pycache__/, .venv/, .vscode/...), .gitattributes
+(master) $ git add README.md .gitignore .gitattributes
+(master) $ git commit -m "chore: initial commit"
+(master) $ git remote add origin git@github.com:<user>/it3180-<MSSV>-aims.git
+(master) $ git push -u origin master
+Phần B – mã nguồn ban đầu
+# Phần B: thêm dvd.py, cart.py, main.py ở thư mục gốc (cố ý chưa gọn gàng)
+(master) $ python main.py            # Total cost: 63.89 $
+(master) $ git status                # KHÔNG thấy __pycache__/ → .gitignore hoạt động
+(master) $ git add . && git commit -m "feat: add initial DVD, Cart and demo program"
+(master) $ git push
+21
+--- Page 22 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần C – Hoàn tác ở từng vùng
+Tình huống Lệnh
+Sửa nhầm tệp, chưa add git restore cart.py
+Lỡ add, muốn bỏ khỏi staging git restore --staged main.py
+Commit sai message, chưa push git commit --amend -m "..."
+(master) $ git commit -am "docs: add requirment"                  # cố ý sai chính tả
+(master) $ git commit --amend -m "docs: add Python requirement to README"
+Quy tắc : --amend, reset, rebase chỉ dùng cho commit chưa push. Commit đã chia sẻ → git revert (Lab 03).
+22
+--- Page 23 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần D – Refactor flow
+master
+refactor/apply-release-flow
+initial commit initial DVD, Cart README
+move into aims/ fix imports
+Merge PR #1
+(master) $ git pull
+(master) $ git switch -c refactor/apply-release-flow     # ≈ git checkout -b
+$ mkdir aims && git mv dvd.py aims/dvd.py && git mv cart.py aims/cart.py
+# tạo aims/__init__.py
+$ git add aims/__init__.py && git commit -m "refactor: move sources into aims package"
+# sửa import trong main.py: from aims.dvd import ..., from aims.cart import ...
+$ python main.py                                          # PHẢI vẫn là 63.89 $
+$ git commit -am "refactor: update imports in main.py"
+$ git log --oneline --follow -- aims/cart.py              # lịch sử vẫn còn qua đổi tên
+23
+--- Page 24 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần D – Pull Request & merge
+(refactor/apply-release-flow) $ git push -u origin refactor/apply-release-flow
+1 Compare & pull request → base master ← compare refactor/apply-release-flow
+2 Mô tả: Mục đích · Thay đổi · Cách kiểm thử
+3 Tab Files changed: thấy renamed chứ không phải xóa + thêm
+4 Merge pull request → Delete branch
+Đồng bộ về máy và dọn dẹp
+$ git switch master && git pull
+$ git branch -d refactor/apply-release-flow
+$ git fetch --prune
+24
+--- Page 25 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần E – Nộp bài: release/lab01
+Cách 1 – Trên GitHub
+Ô chọn nhánh → gõ release/lab01 → Create 
+branch from master
+Cách 2 – Dòng lệnh
+(master) $ git switch -c release/lab01
+(release/lab01) $ git push -u origin release/lab01
+(release/lab01) $ git switch master
+Checklist
+Repo có aims/, main.py, không có __pycache__/
+PR #1 Merged, nhánh refactor đã xóa
+git rev-parse origin/master origin/release/lab01 → hai mã băm giống nhau
+25
+--- Page 26 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 01 – Lỗi thường gặp
+Lỗi Xử lý
+Permission denied (publickey) Chưa thêm .pub lên GitHub / chưa ssh-add
+src refspec master does not match any Chưa có commit, hoặc nhánh tên main → git branch -m main master
+rejected ... (fetch first) Remote có commit lạ → git pull rồi push lại
+ModuleNotFoundError: No module named 'dvd' Chưa sửa import sau khi git mv
+__pycache__/ đã lỡ commit git rm -r --cached __pycache__ rồi commit
+Thảo luận: Vì sao dùng git mv? release/lab01 có phải baseline? Vì sao không commit thẳng master dù làm một 
+mình?
+26
+--- Page 27 ---
+Feature/Topic flow & Pull Request
+feature/*, topic/* → master  ·  120 phút · Cá nhân + cặp đôi
+L A B  0 2
+27
+--- Page 28 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 02 – Mục tiêu & luồng kiểm soát thay đổi
+• Branch protection: bắt buộc PR + 1 approval
+• Phát triển song song nhiều nhánh tính năng
+• Vòng đời PR: tạo → review → request changes → sửa → approve → merge
+• Đồng bộ nhánh với master trước khi gửi PR
+• So sánh 3 kiểu merge: Merge commit · Squash · Rebase
+Yêu cầu
+(Issue)
+Nhánh riêng
+feature/*
+Pull Request
+(đề xuất)
+Review
+(CCB thu nhỏ) Approve Merge vàomaster
+28
+--- Page 29 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Setup – Collaborator, kiểu merge, branch protection
+• Settings → Collaborators → mời partner (quyền Write) → partner Accept
+• Settings → General → Pull Requests: 
+ Merge commits 
+ Squash 
+ Rebase 
+ Automatically delete head branches
+Settings → Branches → rule cho master Giá trị
+Require a pull request before merging
+↳ Require approvals 1 (làm một mình: 0)
+↳ Dismiss stale approvals when new commits are pushed
+Do not allow bypassing the above settings
+(master) $ git push        # thử push thẳng
+remote: error: GH006: Protected branch update failed ... Changes must be made through a pull request.
+29
+--- Page 30 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Setup – Bản clone thứ hai & Phần A
+Bản clone thứ hai (Dev 2)
+$ cd ~/it3180
+$ git clone git@github.com:<user>/it3180-<MSSV>-aims.git aims-dev2
+Phần A – topic/pr-template
+(master) $ git switch -c topic/pr-template
+# tạo .github/pull_request_template.md: Mục đích · Thay đổi · Kiểm thử · Checklist
+$ git add .github && git commit -m "docs: add pull request template"
+$ git push -u origin topic/pr-template
+Bảo vệ master có hiệu lực nên cả tệp cấu hình cũng phải qua PR. PR → partner Approve → merge. Từ PR sau, mô tả 
+PR tự điền theo template.
+30
+--- Page 31 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phát triển song song
+master
+topic/*
+feature/cart-print
+feature/search-by-title
+PR template
+PR #2
+sửa theo review
+search.py
+PR #3 merge
+sync master
+PR #4 squash
+use case
+PR #5 rebase
+Dev Thư mục Nhánh Thay đổi
+Dev 1 aims feature/cart-print Cart.print_cart() + dùng trong main.py
+Dev 2 aims-dev2 feature/search-by-title aims/search.py → search_by_title()
+Dev 1 aims topic/use-case-diagram docs/use-case.md
+31
+--- Page 32 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần B & D – Review có yêu cầu sửa
+1 Dev 1 push feature/cart-print (2 commit) → PR → gán reviewer
+2 Partner → Files changed → comment trên dòng def print_cart: "Nếu giỏ hàng trống thì nên in 'The cart is empty'" → Request changes
+3 Dev 1 sửa trên cùng nhánh rồi push; PR tự cập nhật
+4 Resolve conversation → Re-request review → Approve → Create a merge commit
+(feature/cart-print) $ git commit -am "feat: handle empty cart in print_cart"
+(feature/cart-print) $ git push        # PR tự cập nhật
+Tùy chọn Dismiss stale approvals: mã đổi thì phải review lại, đúng nguyên tắc SCM "thứ được duyệt = thứ được tích 
+hợp".
+32
+--- Page 33 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần E – Đồng bộ trước khi gửi PR
+Nhánh của Dev 2 được tạo từ master cũ, khi master chưa có print_cart:
+$ cd ~/it3180/aims-dev2
+(feature/search-by-title) $ git fetch origin
+(feature/search-by-title) $ git log --oneline --graph --all    # origin/master đã đi trước
+(feature/search-by-title) $ git merge origin/master
+(feature/search-by-title) $ python main.py                      # kiểm tra tích hợp
+(feature/search-by-title) $ git push -u origin feature/search-by-title
+→ PR → Approve → Squash and merge
+$ git switch master && git pull
+$ git branch -D feature/search-by-title   # -D: sau squash Git không nhận ra nhánh "đã merge"
+33
+--- Page 34 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần F , G – So sánh 3 kiểu merge
+git log --oneline --graph
+* 7f1e2d3 docs: add use case diagram                ← Rebase and merge
+* 6e5d4c3 feat: add search_by_title (#4)            ← Squash and merge
+*   5d4c3b2 Merge pull request #3 from .../feature/cart-print   ← Merge commit
+|\
+| * 4c3b2a1 feat: handle empty cart in print_cart
+| * 3b2a190 feat: show cart details in demo program
+| * 2a19087 feat: add print_cart to Cart
+|/
+Merge commit Squash Rebase
+Giữ commit chi tiết
+ ✘ (gộp 1)
+ (SHA mới)
+Lịch sử tuyến tính ✘
+Revert cả tính năng 1 lệnh (-m 1) 1 lệnh nhiều commit
+34
+--- Page 35 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 02 – Checklist & lỗi thường gặp
+Push thẳng master bị chặn
+≥ 5 PR merged
+PR cart-print có Changes requested → Approved
+Lịch sử thể hiện đủ 3 kiểu merge · có 
+release/lab02
+Lỗi Xử lý
+Không thấy nút Approve Tác giả không tự approve được; partner chưa nhận lời mời
+Review required, nút Merge xám Chưa đủ approval
+Approval biến mất sau push Hành vi đúng (dismiss stale)
+branch -d báo not fully merged sau 
+squash/rebase Xác nhận PR đã merged rồi dùng -D
+Thảo luận: Vì sao phải đồng bộ master trước khi PR? Khi nào không được rebase? feature/* khác topic/* ra sao?
+35
+--- Page 36 ---
+Bugfix flow, xung đột & hoàn tác
+bugfix/* → master / feature/*  ·  120 phút
+L A B  0 3
+36
+--- Page 37 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 03 – Mục tiêu & truy vết thay đổi
+• Ghi nhận lỗi bằng Issue; liên kết Issue ⇄ nhánh ⇄ commit ⇄ PR
+• Bugfix từ master: test tái hiện → sửa → Fixes #N → Issue tự đóng
+• Bugfix từ feature/*: PR có base là nhánh tính năng
+• Merge conflict: hiểu nguyên nhân, giải quyết bằng merge và rebase
+• Hoàn tác: reset · reflog · revert
+Issue #6
+(bug)
+bugfix/cart-limit-
+off-by-one
+test: reproduce
+(FAIL)
+fix
+(PASS) PR "Fixes #6" merge Issue #6Closed
+37
+--- Page 38 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần A – Bugfix từ master
+Issue: "Cart accepts the 21st DVD although the limit is 20" (nhãn bug)
+(master) $ git switch -c bugfix/cart-limit-off-by-one
+# tạo tests/test_cart.py: thêm 20 đĩa → OK, đĩa thứ 21 → phải trả về False
+$ python -m unittest discover -s tests -v
+FAIL: test_add_dvd_until_full ... AssertionError: True is not false
+$ git add tests && git commit -m "test: reproduce cart limit bug (#6)"
+# sửa aims/cart.py:   if len(self.items) >= MAX_NUMBERS_ORDERED:   (trước đây: >)
+$ python -m unittest discover -s tests -v              # OK
+$ git commit -am "fix: reject DVDs beyond MAX_NUMBERS_ORDERED" -m "Fixes #6"
+$ git push -u origin bugfix/cart-limit-off-by-one      # → PR "Fixes #6" → merge → Issue đóng
+Test phải fail trước khi sửa thì mới chứng minh được nó bắt đúng lỗi. Test đó trở thành regression test.
+38
+--- Page 39 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần B – Bugfix từ feature/*
+master
+feature/discount
+bugfix/discount-calculation
+total * percent / 100 ✘
+fix + test
+PR → feature
+PR → master
+# Dev 2 tạo nhánh TỪ nhánh tính năng
+(master) $ git fetch origin
+(master) $ git switch -c bugfix/discount-calculation origin/feature/discount
+# thêm test (100 → giảm 20% = 80; percent 150 → ValueError), sửa công thức
+$ git commit -am "fix: return discounted total and validate percent"
+$ git push -u origin bugfix/discount-calculation
+Khi tạo PR, chọn base: feature/discount, không phải master.
+39
+--- Page 40 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần C – Xung đột: khi hai người sửa cùng một dòng
+Dev 1: feature/vietnamese-messages Dev 2: feature/show-added-title
+print("Đã thêm đĩa vào giỏ hàng") print(f"The disc '{dvd.title}' has been added")
+PR merge trước PR báo "This branch has conflicts"
+(feature/show-added-title) $ git fetch origin
+(feature/show-added-title) $ git merge origin/master
+CONFLICT (content): Merge conflict in aims/cart.py
+aims/cart.py
+<<<<<<< HEAD
+print(f"The disc '{dvd.title}' has been added")     # nhánh của tôi
+=======
+print("Đã thêm đĩa vào giỏ hàng")                    # đã có trên master
+>>>>>>> origin/master
+40
+--- Page 41 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần C – Giải quyết xung đột
+Kết hợp ý đồ của cả hai, xóa hết các dấu <<<<<<< ======= >>>>>>>:
+print(f"Đã thêm đĩa '{dvd.title}' vào giỏ hàng")
+Cách 1 – merge
+$ python -m unittest discover -s tests   # LUÔN chạy test
+$ git add aims/cart.py
+$ git commit                             # hoàn tất merge
+$ git push
+Cách 2 – rebase (nhánh riêng)
+$ git rebase origin/master
+# sửa → git add → git rebase --continue
+$ git push --force-with-lease
+Bỏ dở: git merge --abort / git rebase --abort
+41
+--- Page 42 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần D – Hoàn tác: reset vs revert
+# Nhánh nháp topic/undo-practice (KHÔNG push)
+$ git reset --soft  HEAD~1    # bỏ commit, thay đổi về STAGING
+$ git reset --mixed HEAD~1    # về WORKING DIR (mặc định)
+$ git reset --hard  HEAD~1    # bỏ commit, XÓA thay đổi
+$ git reflog                  # tìm lại commit "đã mất"
+# Lịch sử chung: revert qua nhánh + PR
+(master) $ git switch -c bugfix/revert-show-added-title
+$ git revert -m 1 <sha-merge-commit>
+reset revert
+Cơ chế Dời con trỏ nhánh Tạo commit đảo ngược
+Viết lại lịch sử Có Không
+Dùng cho Commit chưa push master, release/*
+42
+--- Page 43 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 03 – Checklist & lỗi thường gặp
+Issue Closed liên kết PR
+Commit test: đứng trước fix:
+PR bugfix có base feature/discount
+master: 4 tests OK
+Không còn dấu xung đột · có PR revert · có 
+release/lab03
+Lỗi Xử lý
+No module named 'aims' khi chạy test Chạy lệnh ở thư mục gốc repo
+Issue không tự đóng PR không merge vào master, hoặc sai từ khóa (Fixes #6)
+PR bugfix hiện nhiều commit lạ Sai base → Edit PR, đổi base
+commit ... is a merge but no -m option git revert -m 1 <sha>
+Lỡ push --force đè mất commit git reflog trên máy còn commit; dùng --force-with-lease
+Thảo luận: Merge base là gì? Vì sao master/release/* phải dùng revert?
+43
+--- Page 44 ---
+Release flow & phiên bản phát hành
+master → release/labXX + tag  ·  120 phút
+L A B  0 4
+44
+--- Page 45 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 04 – Mục tiêu
+1 Đánh số Semantic Versioning, viết CHANGELOG
+2 Tạo và bảo vệ release/* để đóng băng baseline
+3 Đánh dấu baseline bằng annotated tag, gắn tag cho các bản cũ
+4 Xuất bản GitHub Release
+5 Phát triển tiếp trên master không ảnh hưởng bản đã phát hành
+6 Status accounting & tái tạo chính xác một phiên bản cũ
+45
+--- Page 46 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Semantic Versioning & Tag vs Nhánh release
+MAJOR.MINOR.PATCH Tăng khi Trong học phần
+MAJOR Phá vỡ tương thích 1.x → 2.0.0
+MINOR Thêm tính năng, tương thích 1.0.0 → 1.1.0 (Lab 05)
+PATCH Chỉ sửa lỗi 1.0.0 → 1.0.1 (hotfix)
+0.y.z Giai đoạn đầu, chưa ổn định v0.1.0…v0.3.0 = Lab 01–03
+Tag v1.0.0 Nhánh release/lab04
+Di chuyển? Không bao giờ Có (khi hotfix)
+Vai trò Định danh chính xác phiên bản Dòng bảo trì của bản phát hành
+46
+--- Page 47 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần A – Chuẩn bị phát hành trên master
+(master) $ git switch -c topic/prepare-release-1.0.0
+# aims/__init__.py: __version__ = "1.0.0"; main.py in "AIMS-mini v1.0.0"
+$ git log --oneline --no-merges origin/release/lab01..master   # nguyên liệu CHANGELOG
+$ git commit -am "chore: prepare release 1.0.0"   →  PR  →  merge
+CHANGELOG.md (Keep a Changelog)
+## [Unreleased]
+## [1.0.0] - 2026-11-xx
+### Added
+- Cart.print_cart(), search_by_title(), total_cost_with_discount() ...
+### Fixed
+- Giỏ hàng nhận đĩa thứ 21 (#6)
+Vì sao chuẩn bị trên master 
+trước, không sửa trên nhánh 
+release?
+47
+--- Page 48 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần B, C – Nhánh release, bảo vệ, tag
+(master) $ git pull && git switch -c release/lab04 && git push -u origin release/lab04
+Settings → Branches → rule release/*: Require PR (1 approval) · no bypass · ✘ force push · ✘ deletion
+(release/lab04) $ git tag -a v1.0.0 -m "AIMS-mini 1.0.0 - Lab 04 release"
+(release/lab04) $ git push origin v1.0.0       # tag KHÔNG tự đi theo git push
+# Gắn tag cho bản phát hành cũ
+$ git tag -a v0.1.0 origin/release/lab01 -m "Lab 01 release"
+$ git tag -a v0.2.0 origin/release/lab02 -m "Lab 02 release"
+$ git tag -a v0.3.0 origin/release/lab03 -m "Lab 03 release"
+$ git push origin v0.1.0 v0.2.0 v0.3.0
+$ git tag -n
+Tag đã chia sẻ thì không xóa, không di chuyển.
+48
+--- Page 49 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần D, E – GitHub Release & phát triển tiếp
+Releases → Draft a new release: tag v1.0.0 · target release/lab04 · Generate release notes · dán mục [1.0.0] của CHANGELOG · Publish
+master
+release/lab04
+feature/sort-cart
+v1.0.0
+đóng băng
+sort_by_title, sort_by_cost
+PR merge → release/lab05
+(master) $ git switch -c feature/sort-cart
+# thêm sort_by_title(), sort_by_cost() + test; ghi vào mục [Unreleased] của CHANGELOG
+$ git commit -am "feat: add sort_by_title and sort_by_cost to Cart"  →  PR  →  merge
+49
+--- Page 50 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần F – Ghi nhận trạng thái (Status Accounting)
+$ git log --oneline release/lab04..master     # master đi trước release những commit nào?
+$ git log --oneline master..release/lab04     # release có gì master không có? (kỳ vọng: rỗng)
+$ git diff --stat v0.3.0 v1.0.0               # tệp thay đổi giữa hai baseline
+$ git diff --stat v1.0.0 master
+$ git describe --tags                         # v1.0.0-2-g9c8b7a6 = 2 commit sau v1.0.0
+$ git log --oneline --no-merges v0.3.0..v1.0.0
+A..B = các commit có trong B nhưng không có trong A
+50
+--- Page 51 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần G – Tái tạo phiên bản cũ (Configuration Audit)
+# Cách 1 – detached HEAD
+$ git switch --detach v0.2.0 && python main.py && git switch master
+# Cách 2 – worktree: mở song song một phiên bản ở thư mục khác
+$ git worktree add ../aims-v1.0.0 v1.0.0
+$ cd ../aims-v1.0.0 && python -m unittest discover -s tests -v
+$ cd ../aims && git worktree remove ../aims-v1.0.0
+# Đóng gói
+$ git archive --format=zip --prefix=aims-1.0.0/ -o ../aims-1.0.0.zip v1.0.0
+Checklist kiểm toán v1.0.0
+CHANGELOG ⇔ mã nguồn · test pass · git show v1.0.0:aims/__init__.py → 1.0.0 · git ls-tree -r --name-only v1.0.0 không có tệp rác
+51
+--- Page 52 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 04 – Checklist & lỗi thường gặp
+git tag -n: v0.1.0…v1.0.0 (annotated)
+Tag v1.0.0 trùng đầu release/lab04
+Push thẳng release bị chặn · có GitHub Release
+sort_by_cost có trên master, không có trên 
+release/lab04
+Lỗi Xử lý
+Tag không thấy trên GitHub git push origin <tag>
+tag 'v1.0.0' already exists Chưa push: git tag -d v1.0.0 rồi tạo lại
+GitHub Release tạo tag mới trên 
+master Phải chọn tag có sẵn
+Lỡ commit khi detached HEAD git switch -c rescue/<tên> / git reflog
+Thảo luận: Vì sao release/* không merge vào master? So sánh với GitFlow. Vì sao lên 1.0.0 mà không phải 0.4.0?
+52
+--- Page 53 ---
+Hotfix flow & bảo trì nhiều phiên bản
+hotfix/* → release/* & master  ·  120 phút + 30 phút CI
+L A B  0 5
+53
+--- Page 54 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 05 – Mục tiêu & chính sách hotfix
+• Tạo hotfix/* từ đúng bản đã phát hành
+• Phát hành bản vá PATCHv1.0.1
+• Lan truyền bản sửa sang master và release/lab05 bằng cherry-pick -x
+• Kiểm toán: bản sửa đã có ở mọi dòng phiên bản bị ảnh hưởng chưa?
+• (Mở rộng) GitHub Actions chạy test tự động cho mọi PR
+Lab00 [1]: sửa bài đã nộp → tạo hotfix/*, merge vào master và nhánh release đã nộp. Nếu đã tạo release của tuần 
+hiện tại → merge vào đó, hoặc xóa và tạo lại.
+54
+--- Page 55 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Toàn cảnh Lab 05
+master
+release/lab05
+release/lab04
+hotfix/search-…
+v1.0.0
+sort search-by-category prepare 1.1.0
+fix (FIX_SHA) bump 1.0.1
+v1.0.1
+cherry-pick fix
+cherry-pick fix
+v1.1.0
+Phần A: feature/search-by-category → topic/prepare-release-1.1.0 → tạo release/lab05 (chưa gắn tag)
+Đặt search_by_category phía trên search_by_title. Nếu thêm vào cuối tệp, ngay sau dòng sẽ bị sửa, cherry-pick sẽ xung đột.
+55
+--- Page 56 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần B – Tiếp nhận & tái hiện lỗi
+Báo lỗi: trên v1.0.0, tìm "lion" không ra The Lion King. Đặc tả yêu cầu không phân biệt hoa thường.
+(master) $ git worktree add ../aims-v1.0.0 v1.0.0 && cd ../aims-v1.0.0
+$ python -c "from aims.dvd import DigitalVideoDisc as D; \
+from aims.search import search_by_title; \
+print([d.title for d in search_by_title([D('The Lion King')], 'lion')])"
+[]                                    # ✘ lỗi được xác nhận
+$ cd ../aims && git worktree remove ../aims-v1.0.0
+Issue #20
+search_by_title is case-sensitive (affects v1.0.0)
+Đánh giá tác động
+Lỗi có từ Lab 02 → sửa ở 3 nơi: release/lab04 · release/lab05 · 
+master
+56
+--- Page 57 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần C – Hotfix (1/2): tạo nhánh và sửa lỗi
+(master) $ git fetch origin
+(master) $ git switch -c hotfix/search-case-insensitive origin/release/lab04
+$ python main.py | head -1        # AIMS-mini v1.0.0 (không có tính năng mới của master)
+Commit 1 – chỉ test + sửa lỗi (sẽ được lan truyền)
+return [dvd for dvd in items if keyword.lower() in dvd.title.lower()]
+$ git add -A && git commit -m "fix: make search_by_title case-insensitive" -m "Refs #20"
+$ git log -1 --format=%H          # ghi lại <FIX_SHA>
+Commit sửa lỗi chỉ chứa mã sửa lỗi. Số phiên bản tách sang commit riêng để chỉ lan truyền đúng phần cần thiết.
+57
+--- Page 58 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần C – Hotfix (2/2): nâng phiên bản, PR, tag
+Commit 2 – nâng phiên bản (chỉ cho dòng 1.0.x): __version__ = "1.0.1" + mục [1.0.1] trong CHANGELOG
+$ git commit -am "chore: bump version to 1.0.1"
+$ git push -u origin hotfix/search-case-insensitive   # → PR base: release/lab04 → merge
+$ git switch release/lab04 && git pull
+$ git tag -a v1.0.1 -m "AIMS-mini 1.0.1 - hotfix search_by_title"
+$ git push origin v1.0.1
+Kiểm tra Files changed
+Chỉ 4 tệp: search.py, test_search.py, __init__.py, 
+CHANGELOG.md
+Issue #20 chưa đóng
+Từ khóa đóng Issue chỉ có hiệu lực khi merge vào master
+58
+--- Page 59 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần D – Lan truyền về master
+Vì sao không merge cả nhánh hotfix vào master? compare/master...hotfix/... báo Can't automatically merge: commit 2 đặt 
+1.0.1, xung đột với 1.1.0 trên master.
+(master) $ git switch -c hotfix/search-case-insensitive-master
+$ git cherry-pick -x <FIX_SHA>
+$ git log -1
+fix: make search_by_title case-insensitive
+Refs #20
+(cherry picked from commit <FIX_SHA>)       # ← truy vết nguồn gốc
+$ python -m unittest discover -s tests -v       # 8 tests OK
+# bổ sung mục [1.0.1] vào CHANGELOG của master
+$ git commit -am "docs: add 1.0.1 to changelog" && git push -u origin HEAD
+→ PR vào master với Fixes #20 → Issue #20 tự đóng
+59
+--- Page 60 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần E – Release của tuần hiện tại đã tồn tại
+Lựa chọn Cách làm Khi nào
+1. Đưa bản sửa vào (làm trong bài) cherry-pick → PR base release/lab05 Luôn dùng được, có review & truy vết
+2. Xóa & tạo lại Nới rule → xóa → tạo lại từ master → bật lại rule Release chưa ai dùng, chưa có tag
+(master) $ git switch -c hotfix/search-case-insensitive-lab05 origin/release/lab05
+$ git cherry-pick -x <FIX_SHA>
+$ git push -u origin hotfix/search-case-insensitive-lab05     # → PR → merge
+$ git switch release/lab05 && git pull
+$ git tag -a v1.1.0 -m "AIMS-mini 1.1.0 - Lab 05 release" && git push origin v1.1.0
+Vì sao ở Phần A chưa gắn tag v1.1.0? Nếu đã gắn rồi thì bây giờ phải phát hành v1.1.1.
+60
+--- Page 61 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Phần F – Kiểm toán đa phiên bản
+$ git log --all --oneline --grep "cherry picked from commit <FIX_SHA>"   # 2 bản cherry-pick
+$ git tag --contains <FIX_SHA>                                           # v1.0.1
+$ git cherry -v origin/master origin/release/lab04
+- 1a2b3c4 fix: make search_by_title case-insensitive    ← "-": master đã có bản tương đương
++ 5d6e7f8 chore: bump version to 1.0.1                  ← "+": chưa có (đúng chủ đích)
+Kiểm tra hành vi trên cả 3 dòng phiên bản
+$ for ref in v1.0.1 v1.1.0 master; do
+git switch --detach -q $ref; printf "%-8s " $ref
+python -c "from aims.dvd import DigitalVideoDisc as D; from aims.search import search_by_title; \
+print(len(search_by_title([D('The Lion King')], 'lion')))"
+done; git switch -q master
+v1.0.1   1
+v1.1.0   1
+master   1
+61
+--- Page 62 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Mở rộng – CI cơ bản với GitHub Actions
+.github/workflows/ci.yml (topic/ci-unit-tests)
+name: CI
+on:
+pull_request:
+branches: [master, "release/**"]
+push:
+branches: [master]
+jobs:
+test:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-python@v5
+with: { python-version: "3.12" }
+- run: python -m unittest discover -s tests -v
+Bắt buộc CI pass
+Rule master → 
+ Require status checks to pass → chọn 
+test
+Thử CI chặn lỗi
+bugfix/ci-demo cố ý làm hỏng total_cost → CI 
+ → nút 
+Merge bị khóa
+62
+--- Page 63 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Lab 05 – Checklist & lỗi thường gặp
+v1.0.1 trên release/lab04, v1.1.0 trên 
+release/lab05
+diff --stat v1.0.0 v1.0.1 chỉ 4 tệp
+2 commit có (cherry picked from ...)
+Issue #20 Closed
+Vòng lặp kiểm tra in 1 cho cả 3 phiên bản
+Lỗi Xử lý
+PR hotfix → release hiện hàng chục 
+commit
+Tạo nhánh hotfix từ master thay vì 
+origin/release/lab04
+upstream branch ... does not match git push -u origin <tên-nhánh-hotfix>
+bad revision <FIX_SHA> git fetch; tìm lại bằng git log origin/release/lab04
+Cherry-pick xung đột Sửa → git add → git cherry-pick --continue
+Workflow không chạy Sai đường dẫn .github/workflows/ hoặc thụt lề YAML
+63
+--- Page 64 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+So sánh cách xử lý hotfix giữa các mô hình
+Mô hình Hotfix tạo từ Đưa về Phù hợp
+Release Flow (học phần) release/* release/* + master Nộp bài theo tuần, nhiều bản song song
+Release Flow (Microsoft) master (upstream first) cherry-pick → release/* Sản phẩm lớn, phát hành theo sprint
+GitFlow main main + develop Phát hành định kỳ, nhiều môi trường
+GitHub Flow main main (deploy ngay) Web app, chỉ một phiên bản đang chạy
+Thảo luận: Ưu, nhược điểm của upstream first so với release first? Nếu quên lan truyền bản sửa sang release/lab05, 
+lệnh nào ở Phần F sẽ phát hiện?
+64
+--- Page 65 ---
+Tổng kết
+Công cụ giúp thực thi quy trình; quy trình giúp kiểm soát sự thay đổi
+T Ổ N G  K Ế T
+65
+--- Page 66 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Tổng kết
+Bài Flow Kỹ năng Lệnh/công cụ đặc trưng
+01 refactor/* Thiết lập, baseline đầu tiên git mv, .gitignore, PR
+02 feature/*, topic/* Kiểm soát thay đổi, review branch protection, 3 kiểu merge
+03 bugfix/* Truy vết, xung đột, hoàn tác Fixes #N, conflict, revert
+04 release/* Baseline, phát hành, status accounting tag -a, SemVer, A..B
+05 hotfix/* Bảo trì đa phiên bản, kiểm toán cherry-pick -x, git cherry
+Công cụ giúp thực thi quy trình; quy trình giúp kiểm soát sự thay đổi.
+66
+--- Page 67 ---
+IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub
+Từ CI cơ bản đến AI trong CI/CD
+Ở Lab 05, mỗi PR đã có CI tự động chạy test. Tiếp theo tìm hiểu / đọc tài liệu về tích hợp AI vào luồng này:
+Bước trong luồng Hiện tại Với AI (Chương 6)
+Viết mã Thủ công Copilot, Codeium… sinh mã, gợi ý
+Review PR Partner AI code review (Snyk Code, CodeGuru…)
+Test Viết tay AI sinh test case, phát hiện edge case
+Dependency Thủ công Dependabot, Renovate, Snyk tạo PR cập nhật
+Build Chạy toàn bộ Dự đoán build lỗi, tối ưu pipeline
+Bảo mật – Quét lỗ hổng, secret scanning
+Gợi ý đọc cuốn sách "AI Infusion in Software Build and Development".
+67
+--- Page 68 ---
+Hỏi & Đáp
+Tài liệu chi tiết:
+Pro Git – git-scm.com/book · GitHub Docs · semver.org · keepachangelog.com

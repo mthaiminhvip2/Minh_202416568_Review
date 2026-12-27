@@ -1,0 +1,9 @@
+2026-12-27T03:13:51.745Z d6f3af68643c34ee9f697c58c4248b593ebc7238 159.0.8154.113 { db: 'ur202416568', ro: 'on' }
+Initial OUT_FOR_DELIVERY 10000.00 []
+U51 PASS {"own":true,"foreign":false}
+U52 PASS {"status":"DELIVERED","logs":["AT_HUB","OUT_FOR_DELIVERY","DELIVERED"],"gps":true,"pod":true}
+U53 PASS {"found":true,"rows":[{"code":"COD-20261227-42ZS","status":"PENDING","amount":"10000.00","n":1,"reviewed":false}]}
+U54 PASS [{"code":"COD-20261227-42ZS","status":"REJECTED","amount":"10000.00","n":1,"reviewed":true}]
+U55 PASS {"found":true,"rows":[{"code":"COD-20261227-42ZS","status":"REJECTED","amount":"10000.00","n":1,"reviewed":true},{"code":"COD-20261227-6N3J","status":"PENDING","amount":"10000.00","n":1,"reviewed":false}]}
+U56 PASS [{"code":"COD-20261227-42ZS","status":"REJECTED","amount":"10000.00","n":1,"reviewed":true},{"code":"COD-20261227-6N3J","status":"CONFIRMED","amount":"10000.00","n":1,"reviewed":true}]
+FINISHED 6 { PASS: 6, FAIL: 0, BLOCKED: 0 }

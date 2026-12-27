@@ -1,0 +1,11 @@
+D 49309606041 09b7d639 [('Build image và test', 'success'), ('Test frontend', 'success'), ('Deploy lên Render', 'success')]
+D 49305298754 2f6260ba [('backend', 'success'), ('frontend', 'success')]
+D 49309606395 09b7d639 [('frontend', 'success'), ('backend', 'success')]
+D 51956941947 bb662d04 [('frontend', 'success'), ('backend', 'success')]
+U 49334315125 124159d3 [('Architectural Guardrails & Automated Testing', 'success')]
+U 49344320816 d6f3af68 [('Architectural Guardrails & Automated Testing', 'success')]
+PR 18 base 12d92332f merged False CI [35] same description True
+PR 29 base 12d92332f merged False CI [46] same description True
+PR 17 base 12d92332f merged False CI [34] same description True
+PR 33 base 12d92332f merged False CI [50] same description True
+6 runs 4 PR. Local audit only.

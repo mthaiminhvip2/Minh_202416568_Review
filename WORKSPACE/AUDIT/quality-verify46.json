@@ -1,0 +1,357 @@
+{
+ "time": "2026-12-27T12:41:14+07:00",
+ "student": "SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08",
+ "input": {
+  "20261-Nhập môn CNPM - IT3080 - Đăng kí nhóm Project.xlsx": "5304d4929fefdbee66e63a8c4ad2b130d75d283d8494d9d23a7f98494829cdad",
+  "Context_SE02_Nam_Minh_Chan_v4.docx": "e05d532b5dbc7e2e6fc0e448ba5787f57353436c3db60edf468a91ab444f702b",
+  "IT3180 172880 - RR - MSSV .xlsx": "10c43eca7476d4ca8e1d8cc506a17b3775c588f0d6177563496b281279c72985",
+  "REVIEW_TTM_v4.md": "e28c244dd3c7d7f299e998afab6fea69523e881be7509bd912dc246ce7dd887b"
+ },
+ "output": {
+  "IT3180 172880 – RR - 202416568.xlsx": {
+   "bytes": 207788,
+   "sha256": "36a5d827112b31d7173d1bd66c696564c3e71aeda18f19d96a546cb1163505b4"
+  },
+  "SE_08_Developer_Review_Report.md": {
+   "bytes": 104349,
+   "sha256": "bb40b04d842d01e68fcd572c37c1bf3ad2b501e8ee35196552f462e58ff1de69"
+  },
+  "SE_15_User_Review_Report.md": {
+   "bytes": 85958,
+   "sha256": "a602f186b35aaba143525db02ef510d0c997459fa1a6cb51cdcbd9a40380d0ac"
+  }
+ },
+ "evidence": {
+  "files": 76,
+  "folders": 11,
+  "listed": 75,
+  "restricted": 8,
+  "images": 61,
+  "owner_scope": "https://drive.google.com/drive/folders/1bzj5HR3ClX7OVLj4x3r8T1DaZcLrkc7S",
+  "index": "https://drive.google.com/file/d/1LC3wIHdPyVHfqYS567facYitB3tv3CMI/view",
+  "start": "2026-12-27T12:18:50+07:00",
+  "end": "2026-12-27T12:19:32+07:00",
+  "role_counts": {
+   "UR_SE_15": 51,
+   "DR_SE_08": 24,
+   "Evidence_Index": 1
+  }
+ },
+ "raw": {
+  "U": {
+   "PASS": 41,
+   "FAIL": 16
+  },
+  "B": {
+   "PASS": 11,
+   "FAIL": 3
+  },
+  "F": {
+   "PASS": 14
+  },
+  "X": {
+   "PASS": 4
+  }
+ },
+ "ur_accepted_excluding_U38": {
+  "PASS": 41,
+  "FAIL": 15
+ },
+ "suites": {
+  "seeded15": {
+   "pass_count": 144,
+   "raw_sha256": "72cd1280e9bf9c1d63eef284c33a8dbb35b14b4b71183f2ee14b1727bb02c410"
+  },
+  "e2e15": {
+   "pass_count": 15,
+   "raw_sha256": "a0b61d6f0711e64a74e9195e1c4197e5a1e52d90978379c6f79c7596cff2dae6"
+  },
+  "frontend-icu": {
+   "pass_count": 20,
+   "raw_sha256": "1f55a81b6fd36373831f92dfdde295e2b0919abf985bc315cd4220174968977a"
+  },
+  "pytest-icu": {
+   "pass_count": 87,
+   "raw_sha256": "1cb34c6b6eaaf01ea62bcda323ffa0355b8d071a82c547196d0fb28cfe15cf8d"
+  },
+  "system-icu": {
+   "pass_count": 155,
+   "raw_sha256": "af4320cf458eb1f6aebfa1662943e7699d1cfdfcc711f4fa56bad5cdfc8fc836"
+  },
+  "frontend-fixicu": {
+   "pass_count": 20,
+   "raw_sha256": "1f55a81b6fd36373831f92dfdde295e2b0919abf985bc315cd4220174968977a"
+  },
+  "pytest-fixicu": {
+   "pass_count": 87,
+   "raw_sha256": "cad1f92e229c82667411ea86c2698196f5ca17eed47e49595b85889848d4a32b"
+  },
+  "system-fixicu": {
+   "pass_count": 155,
+   "raw_sha256": "c54fce31ab8930138eff082142c8e9331234e5d47060531e766bddec69b58f52"
+  }
+ },
+ "roles": {
+  "UR": {
+   "findings": 8,
+   "failed": 15,
+   "sourceRows": 50,
+   "RRrows": 49,
+   "members": 8,
+   "extra": 11,
+   "samples": {
+    "rows": 49,
+    "quantity_rows": 33,
+    "sample_rows": 26,
+    "all_pass_rows": 25,
+    "fail_rows": 1
+   }
+  },
+  "DR": {
+   "findings": 2,
+   "failed": 3,
+   "sourceRows": 56,
+   "RRrows": 49,
+   "members": 8,
+   "extra": 10,
+   "samples": {
+    "rows": 49,
+    "quantity_rows": 43,
+    "sample_rows": 39,
+    "all_pass_rows": 35,
+    "fail_rows": 4
+   }
+  }
+ },
+ "findings": [
+  {
+   "id": "202416568-UR04-B03-01",
+   "cases": [
+    "U05",
+    "U47"
+   ],
+   "record": "G23",
+   "timestamp": "27/12/2026 04:52:56",
+   "image": "U05-result.png",
+   "evidence": "https://drive.google.com/file/d/1Nl_OZ_EF49gFxdbKDPrD4l01CtmUC8yT/view"
+  },
+  {
+   "id": "202416568-UR04-B02-02",
+   "cases": [
+    "U08",
+    "U44"
+   ],
+   "record": "G22",
+   "timestamp": "27/12/2026 04:52:42",
+   "image": "U08-result.png",
+   "evidence": "https://drive.google.com/file/d/1wNywl8HXTQUSSzx2UDhBWE_EBGqOGryh/view"
+  },
+  {
+   "id": "202416568-UR04-B02-03",
+   "cases": [
+    "U09",
+    "U45"
+   ],
+   "record": "G22",
+   "timestamp": "27/12/2026 04:52:47",
+   "image": "U09-result.png",
+   "evidence": "https://drive.google.com/file/d/1pp2V6H27nxw2Pm098xpPbCbB1SefULnk/view"
+  },
+  {
+   "id": "202416568-UR02-B01-04",
+   "cases": [
+    "U15",
+    "U46"
+   ],
+   "record": "G12",
+   "timestamp": "27/12/2026 04:52:52",
+   "image": "U15-result.png",
+   "evidence": "https://drive.google.com/file/d/10zdFr6Lq2dzm6dXlHGZo4tPPUoh7VQzd/view"
+  },
+  {
+   "id": "202416568-UR05-B01-05",
+   "cases": [
+    "U17",
+    "U43"
+   ],
+   "record": "G25",
+   "timestamp": "27/12/2026 04:52:35",
+   "image": "U17-dispatch.png",
+   "evidence": "https://drive.google.com/file/d/1izQlxZJasF5ApXNf17hy6__JjhsP8xLx/view"
+  },
+  {
+   "id": "202416568-UR03-B03-06",
+   "cases": [
+    "U30",
+    "U31"
+   ],
+   "record": "G18",
+   "timestamp": "27/12/2026 04:46:33",
+   "image": "U30-latest.png",
+   "evidence": "https://drive.google.com/file/d/1dKZm0zgLyZyK7mET_wOZjdrwT8ZRKdC8/view"
+  },
+  {
+   "id": "202416568-UR05-B02-07",
+   "cases": [
+    "U41",
+    "U49"
+   ],
+   "record": "G26",
+   "timestamp": "27/12/2026 04:57:11",
+   "image": "U49-rescan.png",
+   "evidence": "https://drive.google.com/file/d/1Yl2FGXgN9xjgjoYl2SwzDXgmqJLqAoq0/view"
+  },
+  {
+   "id": "202416568-UR05-B02-08",
+   "cases": [
+    "U57"
+   ],
+   "record": "G26",
+   "timestamp": "27/12/2026 10:15:18",
+   "image": "U57-eligible.png",
+   "evidence": "https://drive.google.com/file/d/1nIIi4G_DQmfAUIpGQ2koutOdkIAhWMVl/view"
+  },
+  {
+   "id": "202416568-DR07-01-01",
+   "cases": [
+    "D10",
+    "D11"
+   ],
+   "record": "G19",
+   "timestamp": "27/12/2026 04:27:12",
+   "image": "B-D10-bell.png",
+   "evidence": "https://drive.google.com/file/d/1gPxfMlOPPM2lNXp8VzJXrpmeKe3Vu-rt/view"
+  },
+  {
+   "id": "202416568-DR03-01-02",
+   "cases": [
+    "D12"
+   ],
+   "record": "G11",
+   "timestamp": "27/12/2026 04:27:12",
+   "image": "B-D12-write-failed.png",
+   "evidence": "https://drive.google.com/file/d/16bArjDflcNCghrSN-YE5kehhC1BXwDAs/view"
+  }
+ ],
+ "acceptance": {
+  "US_checked": [
+   "03.01",
+   "03.02",
+   "04.01",
+   "04.02",
+   "04.03",
+   "05.02",
+   "06.01"
+  ],
+  "US_ok": [
+   "03.02",
+   "04.03",
+   "05.02"
+  ],
+  "AC": {
+   "03.01.01": "FAIL",
+   "03.01.02": "FAIL",
+   "03.01.03": "PASS",
+   "03.02.01": "PASS",
+   "03.02.02": "PASS",
+   "04.01.01": "FAIL",
+   "04.01.02": "PASS",
+   "04.02.01": "FAIL",
+   "04.03.01": "PASS",
+   "04.03.02": "PASS",
+   "05.02.01": "PASS",
+   "05.02.02": "PASS",
+   "05.02.03": "PASS",
+   "06.01.01": "FAIL",
+   "06.01.02": "PASS"
+  }
+ },
+ "link_check": {
+  "ledger": "url-audit-M32.jsonl",
+  "drive": "drive-Proof31.json",
+  "first": "2026-12-27T12:22:00+07:00",
+  "last": "2026-12-27T12:27:48+07:00",
+  "github_checks": {
+   "REPOSITORY": 1,
+   "GIT_PATH_OK": 102,
+   "GIT_COMMIT_OK": 26,
+   "PR_OK": 6,
+   "CI": 1
+  }
+ },
+ "links": {
+  "source_total": 158,
+  "source_ok": 156,
+  "blocked": {
+   "claude.ai": "HTTP_403",
+   "husteduvn.sharepoint.com": "AUTH_OR_CHECK"
+  },
+  "direct_source_used": 158,
+  "drive_targets": 87,
+  "drive_targets_used": 86,
+  "xlsx": 257,
+  "markdown": [
+   {
+    "p": "../FINAL_OUTPUT/SE_15_User_Review_Report.md",
+    "headings": 28,
+    "tables": 13,
+    "refs": 183,
+    "unique": 107,
+    "unparsed": 0
+   },
+   {
+    "p": "SHARE_202416568/UR_SE_15/SE_15_User_Review_Report.md",
+    "headings": 19,
+    "tables": 9,
+    "refs": 102,
+    "unique": 67,
+    "unparsed": 0
+   },
+   {
+    "p": "../FINAL_OUTPUT/SE_08_Developer_Review_Report.md",
+    "headings": 32,
+    "tables": 26,
+    "refs": 174,
+    "unique": 110,
+    "unparsed": 0
+   },
+   {
+    "p": "SHARE_202416568/DR_SE_08/SE_08_Developer_Review_Report.md",
+    "headings": 21,
+    "tables": 18,
+    "refs": 87,
+    "unique": 62,
+    "unparsed": 0
+   },
+   {
+    "p": "SHARE_202416568/Evidence_Index/EVIDENCE_MANIFEST.md",
+    "headings": 11,
+    "tables": 7,
+    "refs": 122,
+    "unique": 84,
+    "unparsed": 0
+   }
+  ]
+ },
+ "commits": {
+  "U": "d6f3af68643c34ee9f697c58c4248b593ebc7238",
+  "B": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0",
+  "F": "3b9fe637d95f2ae58bb1ad945792b3fffb5094f8",
+  "X": "3b9fe637d95f2ae58bb1ad945792b3fffb5094f8"
+ },
+ "limitations": {
+  "V1": "NOT PROVIDED",
+  "V2": "AMBIGUOUS",
+  "dedicated_guides": [
+   "HD-DR05",
+   "HD-DR09"
+  ],
+  "RR_Sheets": "BLOCKED",
+  "teacher_viewer": "NOT GRANTED",
+  "report_to_group": "NOT SENT",
+  "form": "NOT SENT",
+  "Excel": [
+   "__xludf.DUMMYFUNCTION in imported template. Calculated IDs blank, E dashes and A1 has generic title. IDs are recorded independently in columns G and reports."
+  ]
+ }
+}

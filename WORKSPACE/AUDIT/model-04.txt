@@ -1,0 +1,132 @@
+## 4A. Sequence - Trao nhận đồ
+v_3 | SEQUENCE DIAGRAM 1 — XIN NHẬN ĐỒ, XÉT DUYỆT & HOÀN THÀNH BÀN GIAO (F8 - F10)
+v_4 | Người xin nhận (Receiver)
+v_6 | Chủ bài (Giver)
+v_8 | Frontend Web (ES Modules)
+v_10 | FastAPI Router & get_current_user
+v_12 | receive_requests / handovers service
+v_14 | notifications service (notify)
+v_16 | PostgreSQL (Supabase)
+v_18 | seq
+v_19 | [1. Người nhận gửi yêu cầu nhận đồ — Feature 8]
+e_20 | 1. Chọn cách nhận (direct/shipping), nhập lời nhắn, bấm Gửi
+e_21 | 2. POST /api/posts/{id}/requests (Bearer JWT)
+e_22 | 3. get_current_user(): đọc user, kiểm tra status = 'active'
+e_23 | 4. create_request(conn, user, post_id, body)
+e_24 | 5. BEGIN; SELECT post FOR SHARE; kiểm tra chưa có yêu cầu còn hiệu lực
+e_25 | 6. INSERT INTO receive_requests (status = 'pending')
+e_26 | 7. notify(owner_id, 'request_received')
+e_27 | 8. INSERT INTO notifications; COMMIT
+e_28 | 9. 201 Created { request }
+v_29 | critical
+v_30 | [2. Chủ bài chấp nhận — khóa dòng chống bấm cùng lúc — Feature 9]
+e_31 | 10. Mở danh sách yêu cầu của bài, bấm Chấp nhận
+e_32 | 11. PATCH /api/requests/{id}/accept (Bearer JWT)
+e_33 | 12. accept_request(conn, giver, request_id)
+e_34 | 13. BEGIN; SELECT post FOR UPDATE; SELECT request FOR UPDATE
+e_35 | 14. UPDATE receive_requests SET status = 'accepted'
+e_36 | 15. UPDATE posts SET status = 'reserved'
+e_37 | 16. INSERT INTO handovers (status = 'pending', receive_method)
+e_38 | 17. notify(requester_id, 'request_accepted')
+e_39 | 18. INSERT INTO notifications; COMMIT
+e_40 | 19. 200 OK { request, post, handover }
+v_41 | seq
+v_42 | [3. Lịch hẹn, liên hệ & xác nhận đã bàn giao — Feature 10]
+e_43 | 20. Ghi giờ hẹn, địa điểm
+e_44 | 21. PATCH /api/handovers/{id} (Bearer JWT)
+e_45 | 22. update_handover(conn, giver, handover_id, data)
+e_46 | 23. BEGIN; SELECT handover FOR UPDATE OF h; UPDATE handovers
+e_47 | 24. [nếu có trường đổi] notify(receiver_id, 'handover_updated')
+e_48 | 25. INSERT INTO notifications; COMMIT
+e_49 | 26. 200 OK { handover }
+e_50 | 27. Mở trang bàn giao để xem liên hệ
+e_51 | 28. GET /api/handovers/{id}/contact (Bearer JWT)
+e_52 | 29. get_contact(): chỉ khi bàn giao còn 'pending'
+e_53 | 30. 200 OK { contact: fullName, email, phone, address }
+e_54 | 31. Trao đồ xong, bấm Đã bàn giao thành công
+e_55 | 32. PATCH /api/handovers/{id}/complete
+e_56 | 33. complete_handover(conn, giver, handover_id)
+e_57 | 34. BEGIN; khóa bài & bàn giao; handover='completed', post='given', reject_all_pending
+e_58 | 35. notify('handover_completed') + notify('request_rejected')
+e_59 | 36. INSERT INTO notifications; COMMIT
+e_60 | 37. 200 OK { handover, post } → mở quyền đánh giá 2 chiều
+## 4B. Sequence - Đánh giá & Thông báo
+v_3 | SEQUENCE DIAGRAM 2 — ĐÁNH GIÁ 2 CHIỀU, HỒ SƠ CÔNG KHAI & THÔNG BÁO (F11 - F12)
+v_4 | Người dùng (Giver / Receiver)
+v_6 | Frontend Web (handover / history / user.html / header.js)
+v_8 | FastAPI Router (get_current_user)
+v_10 | reviews service (app/reviews)
+v_12 | notifications service
+v_14 | PostgreSQL (trg_reviews_rules)
+v_16 | critical
+v_17 | [1. Gửi đánh giá sau bàn giao completed / cancelled — Feature 12 (US12.1, US12.2, US11.9)]
+e_18 | 1. Chọn số sao (1–5), nhập nhận xét (tùy chọn), bấm Gửi đánh giá
+e_19 | 2. POST /api/handovers/{id}/reviews { rating, comment } (Bearer JWT)
+e_20 | 3. create_review(conn, user, handover_id, data)
+e_21 | 4. BEGIN; SELECT handover FOR UPDATE OF h (kiểm tra party & status IN completed, cancelled)
+e_22 | 5. Tự suy ra reviewee_id; INSERT INTO reviews (trigger trg_reviews_rules + UNIQUE)
+e_23 | 6. notify(reviewee_id, 'review_received', actor_id=user.id, review_id)
+e_24 | 7. INSERT INTO notifications; COMMIT
+e_25 | 8. 201 Created { review }
+e_26 | 9. Ẩn khỏi mục Chờ đánh giá & cập nhật giao diện
+v_27 | seq
+v_28 | [2. Xem hồ sơ công khai & đánh giá nhận được — user.js tải tuần tự 2 API (US12.3)]
+e_29 | 10. Bấm tên người dùng → mở pages/user.html?id={userId} (requireAuth)
+e_30 | 11. GET /api/users/{id} (Bearer JWT)
+e_31 | 12. get_public_profile(conn, user_id)
+e_32 | 13. Tính động RatingSummary (hidden_at IS NULL), givenCount, receivedCount
+e_33 | 14. 200 OK { user: PublicUser (không có email/SĐT/địa chỉ) }
+e_34 | 15. GET /api/users/{id}/reviews?role=&rating=&page=1&limit=12
+e_35 | 16. list_user_reviews() → SELECT reviews WHERE hidden_at IS NULL
+e_36 | 17. 200 OK { data: [Review], pagination }
+e_37 | 18. Hiển thị điểm sao, biểu đồ phân bố 1–5 sao & danh sách nhận xét
+v_38 | seq
+v_39 | [3. Tải trang (đếm lượt chờ đánh giá) & Chuông thông báo polling mỗi 30 giây (F11, US12.5)]
+e_40 | 19. [khi tải trang] GET /api/users/me/reviews/pending?page=1&limit=1 (header.js)
+e_41 | 20. 200 OK { pagination.total } → gắn số lượt chờ đánh giá cạnh 'Lịch sử trao nhận'
+e_42 | 21. [loop mỗi 30s] GET /api/users/me/notifications/unread-count (notifications.js)
+e_43 | 22. get_unread_count(conn, user) → SELECT count(*) WHERE is_read = FALSE
+e_44 | 23. 200 OK { unreadCount } → cập nhật số đỏ trên chuông
+e_45 | 24. Bấm chuông → GET /api/users/me/notifications?page=1&limit=12
+e_46 | 25. Bấm vào thông báo (vd. review_received)
+e_47 | 26. PATCH /api/notifications/{id}/read
+e_48 | 27. read_notification() → UPDATE is_read=TRUE, read_at=NOW()
+e_49 | 28. 200 OK { notification } → getTargetUrl() chuyển tới user.html / handover / history#cho-danh-gia
+## 4C. Sequence - Quản trị Admin
+v_3 | SEQUENCE DIAGRAM 3 — KIỂM DUYỆT & QUẢN TRỊ HỆ THỐNG (FEATURE 14)
+v_4 | Người dùng (User)
+v_6 | Quản trị viên (Admin)
+v_8 | Frontend Web (admin UI / client.js)
+v_10 | FastAPI Router (get_current_user / require_admin)
+v_12 | admin service (app/admin)
+v_14 | notifications service
+v_16 | PostgreSQL (Supabase)
+v_18 | seq
+v_19 | [1. Admin ẩn bài vi phạm & gửi thông báo ẩn danh — US14.4]
+e_20 | 1. Nhập lý do, xác nhận Ẩn bài
+e_21 | 2. PATCH /api/admin/posts/{id}/hide { reason }
+e_22 | 3. require_admin(): đọc role = 'admin' từ DB (403 nếu không phải admin)
+e_23 | 4. hide_post(conn, admin, post_id, reason)
+e_24 | 5. BEGIN; SELECT post FOR UPDATE (409 nếu đã xóa / đã ẩn / 'reserved')
+e_25 | 6. UPDATE posts SET hidden_at, hidden_reason, hidden_by
+e_26 | 7. reject_all_pending(post_id, 'Bài đăng đã bị quản trị viên ẩn')
+e_27 | 8. _notify_anonymously(actor_id = NULL): request_rejected & post_hidden; COMMIT
+e_28 | 9. 200 OK { post: AdminPost }
+v_29 | seq
+v_30 | [2. Admin ẩn đánh giá vi phạm (loại khỏi điểm công khai, người viết vẫn thấy) — US14.7]
+e_31 | 10. Lọc đánh giá, chọn Ẩn kèm lý do
+e_32 | 11. PATCH /api/admin/reviews/{id}/hide { reason }
+e_33 | 12. hide_review(conn, admin, review_id, reason)
+e_34 | 13. UPDATE reviews SET hidden_at ... WHERE id = ? AND hidden_at IS NULL (trigger cho phép)
+e_35 | 14. 200 OK { review } (409 nếu đã bị ẩn)
+v_36 | seq
+v_37 | [3. Admin khóa tài khoản → token cũ mất hiệu lực ngay lập tức — US14.2]
+e_38 | 15. Chọn Khóa tài khoản kèm lý do
+e_39 | 16. PATCH /api/admin/users/{id}/lock { reason }
+e_40 | 17. lock_user(): chặn khóa chính mình / admin khác (403)
+e_41 | 18. SELECT user FOR UPDATE; UPDATE users SET status = 'locked', locked_at = NOW()
+e_42 | 19. 200 OK { user: AdminUser }
+e_43 | 20. Người bị khóa tiếp tục thao tác
+e_44 | 21. Gọi API kèm JWT cũ còn hạn
+e_45 | 22. get_current_user(): thấy status = 'locked'
+e_46 | 23. 403 'Tài khoản đã bị khóa' → client.js xóa phiên & chuyển về login.html?locked=1

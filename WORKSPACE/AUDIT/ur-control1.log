@@ -1,0 +1,36 @@
+2026-12-26T21:57:03.512Z d6f3af68643c34ee9f697c58c4248b593ebc7238 159.0.8154.113 { db: 'ur202416568', ro: 'on' }
+U48 PASS {"homeLink":true,"path":"/hub/dashboard"}
+U49 FAIL {"msg":"04:57:11 TRK-20261227-NHR001 LỖI NHẬP KHO Quét mã nhập trạm thất bại: Không thể chuyển trạng thái đơn hàng từ 'AT_HUB' sang 'AT_HUB'. Chuyển đổi không hợp lệ theo quy trình vận chuyển.","before":1,"after":1}
+fields [
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  'Tìm theo Mã vận đơn (TRK) hoặc Số điện thoại người nhận...'
+]
+locator.fill: Error: Input of type "radio" cannot be filled
+Call log:
+  - waiting for locator('input').visible().first()
+    - locator resolved to <input checked value="" type="radio" name="order_status" class="w-3.5 h-3.5 text-[#0066CC] focus:ring-blue-500"/>
+    - fill("Người Nhận Mẫu")
+  - attempting fill action
+    - waiting for element to be visible, enabled and editable
+
+    at C:\Projects\Trần Thái Minh\WORKSPACE\tools\urcontrol.cjs:23:15
+    at async main (C:\Projects\Trần Thái Minh\WORKSPACE\tools\urkit.cjs:40:280) {
+  log: [
+    "  - waiting for locator('input').visible().first()",
+    '    - locator resolved to <input checked value="" type="radio" name="order_status" class="w-3.5 h-3.5 text-[#0066CC] focus:ring-blue-500"/>',
+    '    - fill("Người Nhận Mẫu")',
+    '  - attempting fill action',
+    '    - waiting for element to be visible, enabled and editable'
+  ]
+}

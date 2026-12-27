@@ -1,0 +1,10 @@
+Identity, 4 inputs and 3 final files match.
+Drive 76/76. Matched hashes, parent folders and titles. Index 75, PNG 61, restricted 8.
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\handover_check_202416568.py", line 142, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\handover_check_202416568.py", line 106, in main
+    assert row['result'] in section.splitlines()[0] and local[-8:] in section,(cid,k)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('U48', 'U')

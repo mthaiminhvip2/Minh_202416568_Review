@@ -1,0 +1,68 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+{"kind":"sheet","id":"ws/qjmh0c","name":"Định danh","index":0,"range":"A1:A158","address":"A1:A158"}
+{"kind":"sheet","id":"ws/a42yzw","name":"UR - Review Record","index":1,"range":"A1:G30","address":"A1:G30"}
+{"kind":"sheet","id":"ws/pzv4nx","name":"UR - Findings","index":2,"range":"A1:L9","address":"A1:L9"}
+{"kind":"sheet","id":"ws/ufjp8v","name":"UR - Checklist","index":3,"range":"A1:Q55","address":"A1:Q55"}
+{"kind":"notice","message":"Truncated: omitted 3 lines. Increase maxChars, narrow range, or use tableMaxRows/tableMaxCols/tableMaxCellChars."}
+Input SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08
+3 A7:B9 [
+  [
+    '=IFERROR(__xludf.DUMMYFUNCTION("ARRAYFORMULA(IF(C7:C999="""","""",IF($B$2="""","""",IFERROR(REGEXEXTRACT(TO_TEXT($B$2),""^\\s*(?:SE_[A-Za-z0-9]+\\s+)?([0-9]{6,12})\\s+"")&""-""&C7:C999&""-""&TEXT(ROW(C7:C999)-ROW(C7)+1,""00""),""KIỂM TRA MSSV""))))"),"")',
+    '=IF(C7:C999="","",LEFT(C7:C999,4))'
+  ],
+  [ '=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"")', '' ],
+  [ '=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"")', '' ]
+]
+7 O7:P9 [ [ '', '' ], [ '', '' ], [ '', '' ] ]
+calculation {}
+import data shape [
+  'id',                     'sheetId',
+  'index',                  'name',
+  'innerXml',               'outerXml',
+  'defaultRowHeight',       'customDefaultRowHeight',
+  'defaultColWidth',        'baseColWidth',
+  'showGridLines',          'rows',
+  'columns',                'mergedCells',
+  'conditionalFormattings', 'dataValidations',
+  'sharedFormulas',         'tables',
+  'pivotTables',            'slicers',
+  'timelines',              'autoFilter',
+  'sortState',              'drawings',
+  'sparklineGroups',        'pane',
+  'tabColor',               'visibility'
+]
+sample {"index":7,"cells":[{"address":"A7","value":"","formula":"IFERROR(__xludf.DUMMYFUNCTION(\"ARRAYFORMULA(IF(C7:C999=\"\"\"\",\"\"\"\",IF($B$2=\"\"\"\",\"\"\"\",IFERROR(REGEXEXTRACT(TO_TEXT($B$2),\"\"^\\s*(?:SE_[A-Za-z0-9]+\\s+)?([0-9]{6,12})\\s+\"\")&\"\"-\"\"&C7:C999&\"\"-\"\"&TEXT(ROW(C7:C999)-ROW(C7)+1,\"\"00\"\"),\"\"KIỂM TRA MSSV\"\"))))\"),\"\")","dataType":3,"styleIndex":6,"paragraphs":[],"formulaType":1},{"address":"B7","value":"UR04","formula":"IF(C7:C999=\"\",\"\",LEFT(C7:C999,4))","dataType":3,"styleIndex":6,"paragraphs":[],"formulaType":2,"formulaRef":"B7:B999"},{"address":"C7","value":"UR04-B02","dataType":1,"styleIndex":18,"paragraphs":[]},{"address":"D7","value":"Màn hình đặt lịch / xác nhận","dataType":1,"styleIndex":12,"paragraphs":[]},{"address":"E7","value":"Deploy v1-demo lúc 22/12/2026 09:00","dataType":1,"styleIndex":20,"paragraphs":[]},{"address":"F7","value":"46378.4375","dataType":0,"styleIndex":21,"paragraphs":[]
+array {"index":8,"cells":[{"address":"A8","value":"","formula":"IFERROR(__xludf.DUMMYFUNCTION(\"\"\"COMPUTED_VALUE\"\"\"),\"\")","dataType":3,"styleIndex":6,"paragraphs":[],"formulaType":1},{"address":"B8","value":"UR01","dataType":1,"styleIndex":6,"paragraphs":[]},{"address":"C8","value":"UR01-A03","dataType":1,"styleIndex":18,"paragraphs":[]},{"address":"D8","value":"US-03 / AC thông báo (Product Back
+design [{"sheetName":"DR - Checklist","sheetId":"","startAddress":"A1","endAddress":"U1"},{"sheetName":"DR - Checklist","sheetId":"","startAddress":"A3","endAddress":"U3"},{"sheetName":"DR - Checklist","sheetId":"","startAddress":"A4","endAddress":"U4"},{"sheetName":"DR - Checklist","sheetId":"","startAddress":"A5","endAddress":"U5"}] {"index":7,"cells":[{"address":"A7","value":"1.0","dataType":0,"styleIndex":19,"paragraphs":[]},{"address":"B7","value":"Product Vision","dataType":1,"styleIndex":19,"paragraphs":[]},{"address":"C7","dataType":0,"styleIndex":18,"paragraphs":[]},{"address":"D7","dataType":0,"styleIndex":18,"paragraphs":[]},{"address":"E7","value":"","formula":"IF(OR(C7=\"\",D7=\"\"),\"\",IFERROR(D7/C7,\"\"))","dataType":3,"styleIndex":22,"paragraphs":[],"sharedFormulaSi":1,"formulaType":4,"formulaRef":"E7:E55"},{"address":"F7","data
+header [
+  [
+    'Quảng Văn A',
+    'Bùi Văn B',
+    'Nguyễn Minh C',
+    'Vũ Minh D',
+    null,
+    null,
+    null,
+    null,
+    'Ghi chú',
+    'Link sản phẩm',
+    'Số xác minh',
+    'Mẫu đã kiểm tra',
+    'Mẫu PASS',
+    'Mẫu FAIL (tự động tính)',
+    'Tỷ lệ PASS (tự động tính)',
+    'Minh chứng kiểm chứng (link/version)'
+  ]
+] formulas [
+  [
+    '=IF(OR(Q7="",R7=""),"",IF(OR(R7<0,Q7<0,R7>Q7),"SAI",Q7-R7))',
+    '=IF(OR(Q7="",R7="",Q7<=0,R7<0,R7>Q7),"",R7/Q7)'
+  ],
+  [
+    '=IF(OR(Q8="",R8=""),"",IF(OR(R8<0,Q8<0,R8>Q8),"SAI",Q8-R8))',
+    '=IF(OR(Q8="",R8="",Q8<=0,R8<0,R8>Q8),"",R8/Q8)'
+  ]
+]
+after [ [ 4, 0.42857142857142855 ], [ 0, 1 ] ] [ [ '', 'UR04' ], [ '', 'UR04' ], [ '', 'UR04' ] ] [ [ '—' ] ] [ [ 'SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08' ] ]
+Inspect result written to file: rr_202416568/sample.xlsx.inspect.ndjson
+sample done

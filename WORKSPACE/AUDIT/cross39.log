@@ -1,0 +1,13 @@
+stored {'at': '2026-12-27T12:32:01+07:00', 'U': {'orders': 15, 'confirmed': 250000}, 'B': {'matched_post': 2, 'excluded_same_title': 1, 'D06': 3, 'D07': 4, 'D14': [13, 13, 0], 'D18': None}, 'F': {'matched_post': 1, 'excluded_same_title': 0, 'D06': 2, 'D07': 3, 'D14': [13, 13, 0], 'D18': [[25, 25, 0, 17, 41]]}}
+projected [('UR', 8, ['E12', 'E18', 'E22', 'E23', 'E25', 'E26']), ('DR', 2, ['E11', 'E19'])]
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\crossproof_202416568.py", line 119, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\crossproof_202416568.py", line 116, in main
+    out['archives']=archives()
+                    ^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\crossproof_202416568.py", line 68, in archives
+    assert hashlib.sha1(b'blob '+str(len(content)).encode()+b'\0'+content).hexdigest()==blobs[name],name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: src/domain/exceptions/index.ts

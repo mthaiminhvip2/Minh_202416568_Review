@@ -1,0 +1,21 @@
+SE_15_User_Review_Report.md local 174 rendered vs 174 original 21 headings 11 tables []
+SE_15_User_Review_Report.md filtered 102 rendered vs 102 original 19 headings 9 tables []
+SE_08_Developer_Review_Report.md local 167 rendered vs 167 original 23 headings 21 tables []
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+23 !== 25
+
+    at file:///C:/Projects/Tr%E1%BA%A7n%20Th%C3%A1i%20Minh/WORKSPACE/rr_202416568/mdcheck.mjs:28:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 23,
+  expected: 25,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

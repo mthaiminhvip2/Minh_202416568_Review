@@ -1,0 +1,13 @@
+ backend/app/handovers/service.py        |  80 +++++++++++++---
+ backend/app/main.py                     |   6 +-
+ backend/app/notifications/__init__.py   |   0
+ backend/app/notifications/repository.py | 104 ++++++++++++++++++++
+ backend/app/notifications/router.py     |  53 +++++++++++
+ backend/app/notifications/schemas.py    |  62 ++++++++++++
+ backend/app/notifications/service.py    |  70 ++++++++++++++
+ backend/app/posts/repository.py         |  25 +----
+ backend/app/receive_requests/service.py |  74 +++++++++++----
+ database/migrations/sprint3.sql         |  21 ++++
+ frontend/js/api/notifications.js        |  47 +++++++++
+ frontend/js/components/header.js        | 163 +++++++++++++++++++++++++++++++-
+ 12 files changed, 648 insertions(+), 57 deletions(-)

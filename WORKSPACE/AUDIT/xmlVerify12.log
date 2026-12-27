@@ -1,0 +1,2 @@
+rr_202416568\rr-checked.xlsx 36a5d827112b31d7173d1bd66c696564c3e71aeda18f19d96a546cb1163505b4 Counter({'formulas': 2335, 'inputs': 949, 'links': 255, 'notes': 89, 'merges': 24, 'vn_time': 10, 'validations': 6})
+{'U': {'rows': 49, 'quantity_rows': 33, 'sample_rows': 26, 'all_pass_rows': 25, 'fail_rows': 1}, 'D': {'rows': 49, 'quantity_rows': 43, 'sample_rows': 39, 'all_pass_rows': 35, 'fail_rows': 4}}

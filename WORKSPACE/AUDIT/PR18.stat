@@ -1,0 +1,47 @@
+ backend/app/handovers/service.py                   |   9 +-
+ backend/tests/test_auth_token.py                   | 101 ++++
+ backend/tests/test_notification_time.py            |  50 ++
+ frontend/js/api/notifications.js                   |   5 +-
+ frontend/js/components/header.js                   |  27 +-
+ frontend/js/components/review-dialog.js            |   2 +
+ frontend/js/pages/handover.js                      |   4 +-
+ tests/README.md                                    |  14 +-
+ tests/cases/01-ui-test-cases.md                    |   5 +-
+ tests/cases/02-system-test-cases.md                |  13 +-
+ tests/cases/03-integration-test-cases.md           |  27 +-
+ tests/report/01-bug-report.md                      | 179 ++++++-
+ tests/report/02-system-test-results.md             | 311 ++++++------
+ tests/report/03-ui-test-results.md                 |  62 ++-
+ tests/report/04-automated-suites.md                |  45 +-
+ tests/report/05-regression-checklist.md            |  54 +-
+ tests/report/README.md                             |  98 ++--
+ .../BUG-02-pytest-truoc-va-sau-khi-sua.log         |  86 ++++
+ tests/report/evidence/frontend-test-run.log        |  27 +
+ tests/report/evidence/pytest-run.log               |  14 +
+ tests/report/evidence/system-test-run.log          | 556 +++++++++++----------
+ tests/report/evidence/ui-regression-run.log        |  56 +++
+ tests/report/evidence/ui-scripts/README.md         |  37 ++
+ tests/report/evidence/ui-scripts/make_admin.py     |  13 +
+ tests/report/evidence/ui-scripts/make_token.py     |  10 +
+ tests/report/evidence/ui-scripts/serve_isolated.py |  29 ++
+ tests/report/evidence/ui-scripts/ui_bug03.mjs      |  95 ++++
+ tests/report/evidence/ui-scripts/ui_more.mjs       | 279 +++++++++++
+ tests/report/evidence/ui-scripts/ui_run.mjs        | 165 ++++++
+ .../ui/UI-APR-01-chap-nhan-sau-khi-sua.jpg         | Bin 0 -> 56827 bytes
+ .../evidence/ui/UI-APR-02-tu-choi-kem-ly-do.jpg    | Bin 0 -> 47216 bytes
+ .../evidence/ui/UI-CMN-03-sau-khi-sua-BUG-03.jpg   | Bin 0 -> 30732 bytes
+ .../evidence/ui/UI-CMN-03-truoc-khi-sua-BUG-03.jpg | Bin 0 -> 57829 bytes
+ .../ui/UI-CMN-05-dien-thoai-sau-khi-sua.jpg        | Bin 0 -> 29018 bytes
+ .../ui/UI-HO-01-luu-thong-tin-ban-giao.jpg         | Bin 0 -> 57283 bytes
+ .../ui/UI-HO-02-huy-ban-giao-so-tang-ngay.jpg      | Bin 0 -> 53926 bytes
+ .../evidence/ui/UI-HO-04-sau-khi-sua-BUG-01.jpg    | Bin 0 -> 47654 bytes
+ .../evidence/ui/UI-HO-05-lich-su-sau-khi-sua.jpg   | Bin 0 -> 51313 bytes
+ .../evidence/ui/UI-NOTI-01-chuong-sau-khi-sua.jpg  | Bin 0 -> 19599 bytes
+ .../UI-NOTI-02-du-loai-thong-bao-sau-khi-sua.jpg   | Bin 0 -> 42575 bytes
+ .../evidence/ui/UI-NOTI-03-sau-khi-sua-BUG-02.jpg  | Bin 0 -> 29424 bytes
+ .../ui/UI-NOTI-03-trang-ban-giao-gio-dung.jpg      | Bin 0 -> 59734 bytes
+ .../ui/UI-NOTI-03-truoc-khi-sua-BUG-02.jpg         | Bin 0 -> 29416 bytes
+ .../ui/UI-RVW-01-gui-danh-gia-so-giam-ngay.jpg     | Bin 0 -> 48179 bytes
+ tests/system/cases_sprint1.py                      |  65 +++
+ tests/system/cases_sprint3.py                      |  44 ++
+ 46 files changed, 1944 insertions(+), 538 deletions(-)

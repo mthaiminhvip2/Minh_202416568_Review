@@ -1,0 +1,6 @@
+Exception: 
+Line |
+   5 |  … m -LiteralPath $dest).LinkType){throw 'Unexpected staging directory'}
+     |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Unexpected staging directory
+

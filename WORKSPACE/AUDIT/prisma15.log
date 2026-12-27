@@ -1,0 +1,25 @@
+
+> delivery-hub-management-system@1.0.0 db:generate
+> prisma generate --schema=src/infrastructure/database/prisma/schema.prisma
+
+Prisma schema loaded from src\infrastructure\database\prisma\schema.prisma
+
+✔ Generated Prisma Client (v5.22.0) to .\node_modules\@prisma\client in 177ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Curious about the SQL queries Prisma ORM generates? Optimize helps you enhance your visibility: https://pris.ly/tip-2-optimize
+
+
+> delivery-hub-management-system@1.0.0 db:push
+> prisma db push --schema=src/infrastructure/database/prisma/schema.prisma
+
+Prisma schema loaded from src\infrastructure\database\prisma\schema.prisma
+Datasource "db": PostgreSQL database "ur202416568", schema "public" at "127.0.0.1:56568"
+
+Your database is now in sync with your Prisma schema. Done in 483ms
+
+Running generate... (Use --skip-generate to skip the generators)
+[2K[1A[2K[GRunning generate... - Prisma Client
+[2K[1A[2K[G✔ Generated Prisma Client (v5.22.0) to .\node_modules\@prisma\client in 135ms
+

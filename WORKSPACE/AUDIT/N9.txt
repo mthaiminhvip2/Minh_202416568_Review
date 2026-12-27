@@ -1,0 +1,228 @@
+DeliveryHub - Domain Class Diagram
+Domain Entities
+Value Objects
+Domain Constants (types)
+User
+-id: string | number | null
+-hubId: string | number | null
+-username: string
+-passwordHash: string
+-fullName: string
+-email: string
+-phone: PhoneNumber
+-role: UserRole
+-status: UserStatus
+-lastLoginAt: Date | null
++isActive(): boolean
++isShipper(): boolean
++changeHub(newHubId): void
++updateProfile(fullName, phone): void
++deactivate(): void
++activate(): void
++lock(): void
+Hub
+-id: string | number | null
+-code: string
+-name: string
+-address: string
+-province: string
+-district: string
+-ward: string | null
+-phone: PhoneNumber | null
+-status: HubStatus
++isActive(): boolean
++activate(): void
++deactivate(): void
++updateInfo(info): void
+DeliveryZone
+-id: string | number | null
+-hubId: string | number
+-code: string
+-name: string
+-district: string
+-ward: string | null
+-description: string | null
++matchesAddress(district, ward): boolean
+Order
+-id: string | number | null
+-trackingCode: TrackingCode
+-currentHubId: string | number | null
+-assignedShipperId: string | number | null
+-senderName: string
+-senderPhone: PhoneNumber
+-senderAddress: string
+-receiverName: string
+-receiverPhone: PhoneNumber
+-receiverAddress: Address
+-dimensions: PackageDimensions
+-codAmount: Money
+-shippingFee: Money
+-paymentBy: PaymentBy
+-paymentStatus: PaymentStatus
+-currentStatus: OrderStatus
+-deliveryAttempts: number
+-maxAttempts: number
+-notes: string | null
++canTransitionTo(targetStatus): boolean
++isFinalState(): boolean
++requiresCOD(): boolean
++markArrivedAtHub(hubId): void
++assignToShipper(shipperId): void
++markDelivered(codCollected): void
++recordFailedAttempt(failureReason): void
++markReturnPending(): void
++markReturned(): void
++cancel(reason): void
++updateReceiverInfo(props): void
+OrderStatusLog
+-id: string | number | null
+-orderId: string | number
+-hubId: string | number | null
+-actorId: string | number
+-previousStatus: OrderStatus | null
+-newStatus: OrderStatus
+-failureReason: string | null
+-proofImageUrl: string | null
+-location: Coordinates | null
+-note: string | null
+-createdAt: Date
+CODSettlement
+-id: string | number | null
+-settlementCode: string
+-hubId: string | number
+-shipperId: string | number
+-managerId: string | number | null
+-totalCodAmount: Money
+-totalOrdersCount: number
+-status: CODSettlementStatus
+-notes: string | null
+-settledAt: Date | null
++isPending(): boolean
++isConfirmed(): boolean
++confirm(managerId): void
++reject(managerId, reason): void
+CODSettlementDetail
+-id: string | number | null
+-orderId: string | number
+-codCollected: Money
+TrackingCode
+-value: string
++isValid(code): boolean
++generate(): TrackingCode
++equals(other): boolean
+PhoneNumber
+-value: string
++isValid(phone): boolean
++toMaskedString(): string
++equals(other): boolean
+Address
+-street: string
+-ward: string | null
+-district: string
+-province: string
++getFullAddress(): string
++equals(other): boolean
+PackageDimensions
+-weightGram: number
+-lengthCm: number
+-widthCm: number
+-heightCm: number
++calculateVolumetricWeightGram(): number
++getBillableWeightGram(): number
+Money
+-amount: number
+-currency: string
++add(other): Money
++subtract(other): Money
++isZero(): boolean
++equals(other): boolean
++formatVND(): string
+Coordinates
+-latitude: number
+-longitude: number
++distanceTo(other): number
++equals(other): boolean
+UserRole
+ADMIN
+HUB_MANAGER
+HUB_STAFF
+SHIPPER
+UserStatus
+ACTIVE
+INACTIVE
+LOCKED
+HubStatus
+ACTIVE
+INACTIVE
+OrderStatus
+CREATED
+AT_HUB
+OUT_FOR_DELIVERY
+DELIVERED
+FAILED_ATTEMPT
+RETURN_PENDING
+RETURNED
+CANCELLED
+PaymentBy
+SENDER
+RECEIVER
+PaymentStatus
+UNPAID
+PAID
+REFUNDED
+CODSettlementStatus
+PENDING
+CONFIRMED
+REJECTED
+Entity relationships are represented by ID fields
+in the domain model and resolved by repositories.
+hubId
+0..*
+0..1
+hubId
+1
+0..*
+currentHubId
+0..1
+0..*
+assignedShipperId
+0..1
+0..*
+orderId
+1
+0..*
+hubId
+0..1
+0..*
+actorId
+1
+0..*
+hubId
+1
+0..*
+shipperId
+1
+0..*
+managerId
+0..1
+0..*
+details
+1
+0..*
+orderId
+1
+0..*
+phone
+phone
+0..1
+trackingCode
+senderPhone
+receiverPhone
+receiverAddress
+dimensions
+COD / shipping fee
+2
+location
+0..1
+totalCodAmount
+codCollected

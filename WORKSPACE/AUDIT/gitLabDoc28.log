@@ -1,0 +1,69 @@
+1 170 Thực hành Quản lý cấu hình phần mềm  với Git & GitHub Thực hành CI/CD Flow 
+2 430 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Nội dung 1 Bối 
+3 499 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Mục tiêu chuỗi 
+4 82 Từ lý thuyết SCM đến công cụ Git là công cụ; quy trình mới là cốt lõi P H Ầ
+5 554 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Các hoạt động S
+6 435 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Thuật ngữ cần n
+7 564 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Release Flow (p
+8 334 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Bức tranh tổng 
+9 409 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Quy tắc của Rel
+10 58 Chuẩn bị chung Công cụ · Dự án mẫu · Quy ước P H Ầ N  2 10
+11 486 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Công cụ cần có 
+12 677 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Dự án mẫu: AIMS
+13 412 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Mô phỏng làm vi
+14 477 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Quy ước commit 
+15 420 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Hình thức nộp b
+16 93 Thiết lập môi trường & Refactor flow refactor/* → master  ·  120 phút · Cá 
+17 415 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 01 – Mục ti
+18 393 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Ba vùng làm việ
+19 542 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Setup ① – Cấu h
+20 549 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Setup ② – SSH k
+21 826 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần A, B – Com
+22 532 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần C – Hoàn t
+23 783 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần D – Refact
+24 512 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần D – Pull R
+25 486 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần E – Nộp bà
+26 596 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 01 – Lỗi th
+27 108 Feature/Topic flow & Pull Request feature/*, topic/* → master  ·  120 phút 
+28 473 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 02 – Mục ti
+29 661 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Setup – Collabo
+30 603 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Setup – Bản clo
+31 466 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phát triển song
+32 677 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần B & D – Re
+33 693 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần E – Đồng b
+34 636 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần F , G – So
+35 625 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 02 – Checkl
+36 89 Bugfix flow, xung đột & hoàn tác bugfix/* → master / feature/*  ·  120 phút
+37 502 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 03 – Mục ti
+38 887 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần A – Bugfix
+39 598 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần B – Bugfix
+40 659 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần C – Xung đ
+41 544 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần C – Giải q
+42 637 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần D – Hoàn t
+43 693 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 03 – Checkl
+44 90 Release flow & phiên bản phát hành master → release/labXX + tag  ·  120 phú
+45 383 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 04 – Mục ti
+46 483 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Semantic Versio
+47 643 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần A – Chuẩn 
+48 756 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần B, C – Nhá
+49 563 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần D, E – Git
+50 594 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần F – Ghi nh
+51 668 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần G – Tái tạ
+52 644 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 04 – Checkl
+53 107 Hotfix flow & bảo trì nhiều phiên bản hotfix/* → release/* & master  ·  120
+54 523 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 05 – Mục ti
+55 469 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Toàn cảnh Lab 0
+56 704 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần B – Tiếp n
+57 675 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần C – Hotfix
+58 640 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần C – Hotfix
+59 710 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần D – Lan tr
+60 744 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần E – Releas
+61 845 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Phần F – Kiểm t
+62 575 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Mở rộng – CI cơ
+63 678 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Lab 05 – Checkl
+64 628 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub So sánh cách xử
+65 96 Tổng kết Công cụ giúp thực thi quy trình; quy trình giúp kiểm soát sự thay 
+66 541 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Tổng kết Bài Fl
+67 632 IT3180 · Quản lý cấu hình phần mềm · Thực hành Git & GitHub Từ CI cơ bản đế
+68 104 Hỏi & Đáp Tài liệu chi tiết: Pro Git – git-scm.com/book · GitHub Docs · sem
+{'file': 'AUDIT\\course-GitLab28.pdf', 'id': '1RELVHF6fDGjb0pGkpbfFW7nHEe5FXbst', 'pages': 68, 'read_at': '2026-12-27T11:57:05.835424+07:00', 'sha256': '187af9433cbc73d7b8a8259a1e7224f11eefe7d2b6c97e3a85744fec8f7eca28'}

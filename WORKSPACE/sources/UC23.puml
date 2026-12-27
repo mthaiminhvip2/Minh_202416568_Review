@@ -1,0 +1,35 @@
+@startuml UC23_TraCuuVanDonCongKhai
+title UC23: Tra cứu hành trình vận đơn công khai (F06)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Khách hàng / Guest|
+start
+:Truy cập trang /tracking & nhập mã vận đơn (không cần đăng nhập);
+
+|Hệ thống (Application & Domain)|
+:Chuẩn hóa mã vận đơn (trim().toUpperCase()) & validate định dạng;
+if (Định dạng mã hợp lệ?) then (Rỗng / Quá dài)
+  :Trả về lỗi định dạng mã vận đơn;
+  |Khách hàng / Guest|
+  stop
+endif
+
+|Cơ sở dữ liệu|
+:Truy vấn đơn hàng & lịch sử order_status_logs kèm tên trạm/tỉnh;
+
+|Hệ thống (Application & Domain)|
+if (Đơn hàng tồn tại?) then (Không)
+  :Thông báo "Mã vận đơn không tồn tại trên hệ thống. Quý khách vui lòng kiểm tra lại";
+  |Khách hàng / Guest|
+  stop
+else (Có)
+  :Che bảo mật PII người nhận (Anti-PII Scraping):
+- SĐT: 0912***456 (toMaskedString)
+- Họ tên: N***** V** A* (maskReceiverName);
+  :Định dạng Timeline hành trình theo thứ tự thời gian & nhãn tiếng Việt;
+  |Khách hàng / Guest|
+  :Hiển thị trạng thái hiện tại, thông tin đã che PII & Timeline vận chuyển;
+  stop
+endif
+@enduml

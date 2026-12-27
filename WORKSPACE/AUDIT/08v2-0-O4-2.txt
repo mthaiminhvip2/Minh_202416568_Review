@@ -1,0 +1,87 @@
+1 Mã story | Feature | Story / Task | Mã task | Loại | Story points | Ước lượng (giờ) | Còn lại (giờ) | Trạng thái
+2 US11.1 | Feature 11 | Nhận thông báo khi có yêu cầu mới | 2.0 | 5 | 0 | Done
+3 Bảng notifications và chỉ mục theo người nhận (migration sprint 3) | T11.1-1 | Database | 2.0 | 0 | Done
+4 Hàm tạo thông báo dùng chung trong cùng transaction | T11.1-2 | Backend | 2.0 | 0 | Done
+5 Tạo thông báo khi có yêu cầu mới | T11.1-3 | Backend | 1.0 | 0 | Done
+6 US11.2 | Feature 11 | Nhận thông báo kết quả xét duyệt | 2.0 | 2 | 0 | Done
+7 Thông báo chấp nhận/từ chối, kể cả hệ thống tự từ chối | T11.2-1 | Backend | 2.0 | 0 | Done
+8 US11.3 | Feature 11 | Nhận thông báo thay đổi bàn giao | 2.0 | 1 | 0 | Done
+9 Thông báo khi thông tin bàn giao thực sự thay đổi | T11.3-1 | Backend | 1.0 | 0 | Done
+10 US11.4 | Feature 11 | Xem danh sách thông báo | 3.0 | 5 | 0 | Done
+11 API danh sách thông báo: phân trang, lọc đã đọc, số chưa đọc | T11.4-1 | Backend | 2.0 | 0 | Done
+12 Chuông thông báo trên header và danh sách thả xuống | T11.4-2 | Frontend | 3.0 | 0 | Done
+13 US11.5 | Feature 11 | Đánh dấu thông báo đã đọc | 2.0 | 2 | 0 | Done
+14 API đánh dấu một/tất cả đã đọc | T11.5-1 | Backend | 1.0 | 0 | Done
+15 Nút "Đọc tất cả" và cập nhật số chưa đọc | T11.5-2 | Frontend | 1.0 | 0 | Done
+16 US11.6 | Feature 11 | Mở nội dung từ thông báo | 2.0 | 2 | 0 | Done
+17 Điều hướng theo loại thông báo, đánh dấu đọc trước khi chuyển trang | T11.6-1 | Frontend | 2.0 | 0 | Done
+18 US11.7 | Feature 11 | Nhận thông báo khi bàn giao kết thúc | 2.0 | 1 | 0 | Done
+19 Thông báo khi bàn giao hoàn thành hoặc bị hủy | T11.7-1 | Backend | 1.0 | 0 | Done
+20 US11.8 | Feature 11 | Nhận thông báo khi yêu cầu bị hủy | 1.0 | 1 | 0 | Done
+21 Thông báo cho chủ bài khi yêu cầu bị hủy | T11.8-1 | Backend | 1.0 | 0 | Done
+22 US11.9 | Feature 11 | Nhận thông báo khi có đánh giá mới | 1.0 | 3 | 0 | Done
+23 Thông báo khi có đánh giá mới | T11.9-1 | Backend | 1.0 | 0 | Done
+24 Test tạo thông báo cho từng sự kiện | T11.9-2 | Kiểm thử | 2.0 | 0 | Done
+25 US12.1 | Feature 12 | Người nhận đánh giá người cho | 3.0 | 7 | 0 | Done
+26 Bảng reviews và trigger giữ luật đánh giá | T12.1-1 | Database | 2.0 | 0 | Done
+27 API gửi đánh giá: 1–5 sao, mỗi lượt một lần | T12.1-2 | Backend | 3.0 | 0 | Done
+28 Hộp thoại chấm sao và nhận xét | T12.1-3 | Frontend | 2.0 | 0 | Done
+29 US12.2 | Feature 12 | Người cho đánh giá người nhận | 2.0 | 2 | 0 | Done
+30 Kiểm tra quyền đánh giá của người cho | T12.2-1 | Backend | 1.0 | 0 | Done
+31 Đánh giá ngay ở trang bàn giao | T12.2-2 | Frontend | 1.0 | 0 | Done
+32 US12.3 | Feature 12 | Xem hồ sơ công khai và đánh giá đã nhận | 5.0 | 9 | 0 | Done
+33 API hồ sơ công khai: điểm trung bình, phân bố sao, số lượt cho/nhận | T12.3-1 | Backend | 3.0 | 0 | Done
+34 API đánh giá nhận được, lọc theo vai trò và số sao | T12.3-2 | Backend | 2.0 | 0 | Done
+35 Trang hồ sơ công khai và danh sách đánh giá | T12.3-3 | Frontend | 3.0 | 0 | Done
+36 Bấm tên người để mở hồ sơ công khai | T12.3-4 | Frontend | 1.0 | 0 | Done
+37 US12.4 | Feature 12 | Xem lại đánh giá đã gửi | 2.0 | 2 | 0 | Done
+38 API đánh giá đã gửi, hiện cả đánh giá bị ẩn | T12.4-1 | Backend | 1.0 | 0 | Done
+39 Mục "Đánh giá đã gửi" chỉ đọc | T12.4-2 | Frontend | 1.0 | 0 | Done
+40 US12.5 | Feature 12 | Xem lượt trao nhận chờ đánh giá | 3.0 | 7 | 0 | Done
+41 API lượt chờ đánh giá | T12.5-1 | Backend | 2.0 | 0 | Done
+42 Mục chờ đánh giá và số lượt chờ trên menu | T12.5-2 | Frontend | 2.0 | 0 | Done
+43 Test API đánh giá | T12.5-3 | Kiểm thử | 2.0 | 0 | Done
+44 Tài liệu API đánh giá | T12.5-4 | Tài liệu | 1.0 | 0 | Done
+45 US13.1 | Feature 13 | Xem số liệu tổng quan | 3.0 | 5 | 5 | To Do
+46 API số liệu tổng quan: người dùng, bài đăng, yêu cầu, lượt trao | T13.1-1 | Backend | 2.0 | 2 | To Do
+47 Trang dashboard admin với các thẻ số liệu | T13.1-2 | Frontend | 3.0 | 3 | To Do
+48 US13.2 | Feature 13 | Xem biểu đồ hoạt động theo thời gian | 3.0 | 5 | 5 | To Do
+49 API số bài đăng và lượt trao theo ngày/tuần/tháng | T13.2-1 | Backend | 2.0 | 2 | To Do
+50 Biểu đồ theo thời gian và chọn khoảng thời gian | T13.2-2 | Frontend | 3.0 | 3 | To Do
+51 US13.3 | Feature 13 | Thống kê theo danh mục và khu vực | 2.0 | 5 | 5 | To Do
+52 API thống kê theo danh mục và khu vực | T13.3-1 | Backend | 2.0 | 2 | To Do
+53 Bảng xếp hạng danh mục, khu vực | T13.3-2 | Frontend | 2.0 | 2 | To Do
+54 Test số liệu dashboard khớp dữ liệu | T13.3-3 | Kiểm thử | 1.0 | 1 | To Do
+55 US14.1 | Feature 14 | Xem danh sách người dùng | 3.0 | 6 | 0 | Done
+56 Thêm vai trò, trạng thái khóa cho users | T14.1-1 | Database | 1.0 | 0 | Done
+57 API danh sách người dùng: tìm, lọc vai trò và trạng thái | T14.1-2 | Backend | 2.0 | 0 | Done
+58 Trang quản lý người dùng | T14.1-3 | Frontend | 3.0 | 0 | Done
+59 US14.2 | Feature 14 | Khóa hoặc mở khóa tài khoản | 5.0 | 7 | 0 | Done
+60 API khóa/mở khóa tài khoản kèm lý do | T14.2-1 | Backend | 2.0 | 0 | Done
+61 Chặn tài khoản bị khóa ở đăng nhập và mọi API | T14.2-2 | Backend | 2.0 | 0 | Done
+62 Nút khóa/mở khóa và xử lý phiên bị khóa | T14.2-3 | Frontend | 2.0 | 0 | Done
+63 Test khóa tài khoản, không khóa được admin | T14.2-4 | Kiểm thử | 1.0 | 0 | Done
+64 US14.3 | Feature 14 | Xem danh sách và chi tiết bài đăng | 3.0 | 4 | 0 | Done
+65 API danh sách, chi tiết bài cho admin | T14.3-1 | Backend | 2.0 | 0 | Done
+66 Trang quản lý bài đăng | T14.3-2 | Frontend | 2.0 | 0 | Done
+67 US14.4 | Feature 14 | Ẩn hoặc hiển thị lại bài đăng | 5.0 | 7 | 0 | Done
+68 Thêm cột ẩn bài, lý do ẩn | T14.4-1 | Database | 1.0 | 0 | Done
+69 API ẩn/hiện bài, tự từ chối yêu cầu đang chờ | T14.4-2 | Backend | 3.0 | 0 | Done
+70 Nút ẩn/hiện bài và xử lý bài bị ẩn ở trang công khai | T14.4-3 | Frontend | 2.0 | 0 | Done
+71 Test ẩn bài và thông báo liên quan | T14.4-4 | Kiểm thử | 1.0 | 0 | Done
+72 US14.5 | Feature 14 | Thêm hoặc đổi tên danh mục | 2.0 | 3 | 0 | Done
+73 API thêm, đổi tên danh mục, chặn trùng tên | T14.5-1 | Backend | 1.0 | 0 | Done
+74 Trang quản lý danh mục | T14.5-2 | Frontend | 2.0 | 0 | Done
+75 US14.6 | Feature 14 | Xem danh sách đánh giá để kiểm duyệt | 2.0 | 3 | 0 | Done
+76 API danh sách đánh giá cho admin | T14.6-1 | Backend | 1.0 | 0 | Done
+77 Trang kiểm duyệt đánh giá | T14.6-2 | Frontend | 2.0 | 0 | Done
+78 US14.7 | Feature 14 | Ẩn hoặc hiển thị lại đánh giá | 3.0 | 5 | 0 | Done
+79 API ẩn/hiện đánh giá, tính lại điểm tổng hợp | T14.7-1 | Backend | 2.0 | 0 | Done
+80 Nút ẩn/hiện đánh giá kèm lý do | T14.7-2 | Frontend | 1.0 | 0 | Done
+81 Test API admin | T14.7-3 | Kiểm thử | 2.0 | 0 | Done
+82 – | Việc chung của sprint | 14 | 4 | In Progress
+83 Viết migration sprint3.sql và sprint3_reviews.sql | C3-1 | Database | 2.0 | 0 | Done
+84 Đặc tả API Sprint 3 (thông báo, đánh giá, admin) | C3-2 | Tài liệu | 2.0 | 0 | Done
+85 Cập nhật dữ liệu demo (seed_demo.py) | C3-3 | Backend | 2.0 | 0 | Done
+86 Kiểm thử hồi quy toàn hệ thống trước khi bàn giao | C3-4 | Kiểm thử | 4.0 | 0 | Done
+87 Sprint planning, review và retrospective | C3-5 | Tài liệu | 4.0 | 4 | To Do

@@ -1,0 +1,206 @@
+[
+ {
+  "1": {
+   "A1": "PR #",
+   "B1": "Ngày",
+   "C1": "Merge SHA",
+   "D1": "Tiêu đề PR / Nhánh",
+   "E1": "Thành viên tham gia",
+   "F1": "Số commit con",
+   "G1": "Các commit SHA chính",
+   "H1": "Hạng mục / Task liên quan"
+  },
+  "2": {
+   "A2": "Commit trực tiếp",
+   "B2": "46325.0",
+   "C2": "7f791f7",
+   "D2": "main: Initial commit (tạo repo)",
+   "E2": "Nguyễn Việt Dũng",
+   "F2": "1.0",
+   "G2": "7f791f7",
+   "H2": "Khởi tạo repo"
+  },
+  "3": {
+   "A3": "PR #1",
+   "B3": "46338.0",
+   "C3": "0199d90",
+   "D3": "feat(frontend): Quản lý tài khoản – đăng ký, đăng nhập, tài khoản của tôi (Sprint 1) / feat/fe-auth",
+   "E3": "Nguyễn Việt Dũng",
+   "F3": "4.0",
+   "G3": "202222f, 9dd26ea, 570f207, 0aa040e",
+   "H3": "Sprint 1: frontend US01–US03 (đăng ký, đăng nhập, xem tài khoản), README frontend"
+  },
+  "4": {
+   "A4": "PR #5",
+   "B4": "46342.0",
+   "C4": "c8542c0",
+   "D4": "docs(frontend): update README to match the FastAPI backend setup / docs/frontend-readme",
+   "E4": "Nguyễn Việt Dũng",
+   "F4": "1.0",
+   "G4": "a882cb4",
+   "H4": "README frontend"
+  },
+  "5": {
+   "A5": "PR #12",
+   "B5": "46365.0",
+   "C5": "3b47dea",
+   "D5": "feat: Feature 14 – quản trị (khóa tài khoản, ẩn bài, danh mục, đánh giá) / feat/admin",
+   "E5": "Nguyễn Việt Dũng",
+   "F5": "6.0",
+   "G5": "54cc9ab, eea325a, 54a6082, 13869a1, 01d7fb1, 12e518e",
+   "H5": "Sprint 3: Feature 14 (US14.1–14.7), database Sprint 3, sửa lỗi thông báo, TEST"
+  },
+  "6": {
+   "A6": "PR #14",
+   "B6": "46367.0",
+   "C6": "2326ba2",
+   "D6": "Docs/increment / docs/increment",
+   "E6": "Nguyễn Việt Dũng",
+   "F6": "4.0",
+   "G6": "ab9aee7, a6427d3, e530da9, 31c457b",
+   "H6": "Increment cuối, CI, README"
+  },
+  "7": {
+   "A7": "PR #13",
+   "B7": "46367.0",
+   "C7": "1a967d3",
+   "D7": "Feature 12: Đánh giá người dùng / feat/reviews",
+   "E7": "Lê Khánh Ngọc",
+   "F7": "14.0",
+   "G7": "22e2746, 457ce17, 7f61eb8, f1fc6da",
+   "H7": "Sprint 3: US12.1–12.5 (API, giao diện, trigger database, test)"
+  },
+  "8": {
+   "A8": "PR #16",
+   "B8": "46369.0",
+   "C8": "5bbda01",
+   "D8": "Test plan và báo cáo kiểm thử toàn hệ thống / test/system-test-plan",
+   "E8": "Lê Khánh Ngọc",
+   "F8": "16.0",
+   "G8": "604a9cb, 137c3fb, 3b768d4, 27dae16",
+   "H8": "Mục 8 Test, mục 9 Báo cáo kiểm thử"
+  },
+  "9": {
+   "A9": "PR #17",
+   "B9": "46369.0",
+   "C9": "db7f9e9",
+   "D9": "Sửa checklist hồi quy / test/system-test-plan",
+   "E9": "Lê Khánh Ngọc",
+   "F9": "1.0",
+   "G9": "19fe293",
+   "H9": "Mục 9 Regression checklist"
+  },
+  "10": {
+   "A10": "PR #2",
+   "B10": "46339.0",
+   "C10": "1859a45",
+   "D10": "Database / feat/database",
+   "E10": "Phạm Quang Duy",
+   "F10": "1.0",
+   "G10": "ea33588",
+   "H10": "Sprint 1: database (bảng users, categories, posts; chỉ mục, trigger; dữ liệu mẫu seed.sql)"
+  },
+  "11": {
+   "A11": "Commit trực tiếp",
+   "B11": "46368.0",
+   "C11": "84f65a5",
+   "D11": "main: Add files via upload",
+   "E11": "Phạm Quang Duy",
+   "F11": "1.0",
+   "G11": "84f65a5",
+   "H11": "Mục 6 UML (6 sơ đồ), mục 7 Database ERD, tài liệu thiết kế dữ liệu"
+  },
+  "12": {
+   "A12": "PR #4",
+   "B12": "46341.0",
+   "C12": "51a3a15",
+   "D12": "Feat/list post / feat/list_post",
+   "E12": "Trần Khánh Huyền",
+   "F12": "3.0",
+   "G12": "bda0983, 3b5e0a8, 71ab91f",
+   "H12": "Sprint 1: frontend quản lý bài đăng, bỏ dữ liệu giả và dùng API backend"
+  },
+  "13": {
+   "A13": "PR #7",
+   "B13": "46355.0",
+   "C13": "8d6493a",
+   "D13": "Feat/sprint2 frontend / feat/sprint2-frontend",
+   "E13": "Trần Khánh Huyền",
+   "F13": "3.0",
+   "G13": "2bd16c6, b4313f4, 06b2750",
+   "H13": "Sprint 2: frontend Feature 7–10 (lọc bài, xin nhận đồ, xét duyệt, bàn giao, lịch sử), start.sh chạy với virtualenv"
+  },
+  "14": {
+   "A14": "PR #8",
+   "B14": "46355.0",
+   "C14": "22e9f51",
+   "D14": "feat(frontend): hiện bài đã đăng ở trang cá nhân / feat/profile-posts",
+   "E14": "Trần Khánh Huyền",
+   "F14": "2.0",
+   "G14": "d5f56e0, 8d41cd6",
+   "H14": "Sprint 2: trang cá nhân US6.3 (bài đã đăng), US6.2 (sửa hồ sơ)"
+  },
+  "15": {
+   "A15": "PR #10",
+   "B15": "46364.0",
+   "C15": "ac8ea0f",
+   "D15": "thêm API spec Sprint 3 (thông báo, đánh giá, admin) / feat/backend",
+   "E15": "Trần Khánh Huyền",
+   "F15": "1.0",
+   "G15": "b65df0e",
+   "H15": "Sprint 3: API spec (thông báo, đánh giá, admin), chia mục apispec theo sprint"
+  },
+  "16": {
+   "A16": "PR #3",
+   "B16": "46341.0",
+   "C16": "4dcee80",
+   "D16": "Backend Sprint 1 (FastAPI) + start.sh / feat/backend",
+   "E16": "Nguyễn Vi Thái Sơn",
+   "F16": "3.0",
+   "G16": "8fb159b, 17c3697, 3634573",
+   "H16": "Sprint 1: backend API (đăng ký, đăng nhập, danh mục, bài đăng) bằng FastAPI, 27 test, sửa database và dữ liệu mẫu, start.sh"
+  },
+  "17": {
+   "A17": "PR #6",
+   "B17": "46355.0",
+   "C17": "ee610a5",
+   "D17": "Thêm start.bat và hướng dẫn chạy dự án trên Windows / chore/windows-start",
+   "E17": "Nguyễn Vi Thái Sơn",
+   "F17": "1.0",
+   "G17": "c3de1aa",
+   "H17": "start.bat cho Windows, README hướng dẫn chạy trên Windows và macOS/Linux"
+  },
+  "18": {
+   "A18": "PR #9",
+   "B18": "46357.0",
+   "C18": "03ad3e7",
+   "D18": "Backend Sprint 2: hồ sơ, yêu cầu nhận đồ, xét duyệt, bàn giao / feat/backend",
+   "E18": "Nguyễn Vi Thái Sơn",
+   "F18": "2.0",
+   "G18": "e818fdf, 89a2ca1",
+   "H18": "Sprint 2: backend 14 API (hồ sơ, yêu cầu nhận đồ, xét duyệt, bàn giao, lịch sử), database receive_requests và handovers, 50 test"
+  },
+  "19": {
+   "A19": "Commit trực tiếp",
+   "B19": "46340.0",
+   "C19": "0368feb",
+   "D19": "main: thay API và Use_Mock",
+   "E19": "Ngô Quang Bình",
+   "F19": "1.0",
+   "G19": "0368feb",
+   "H19": "Cấu hình frontend: đổi API_BASE và USE_MOCK trong config.js"
+  },
+  "20": {
+   "A20": "PR #11",
+   "B20": "46365.0",
+   "C20": "12653ce",
+   "D20": "feat(notifications): thêm chức năng thông báo (Sprint 3) / feat/notifications",
+   "E20": "Ngô Quang Bình",
+   "F20": "1.0",
+   "G20": "c31de31",
+   "H20": "Sprint 3: chức năng thông báo (API backend, migration sprint3.sql, hiển thị thông báo trên header)"
+  }
+ },
+ {},
+ {}
+]

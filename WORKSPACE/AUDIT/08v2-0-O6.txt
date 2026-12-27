@@ -1,0 +1,22 @@
+5. Prototype / Wireframe giao diện hệ thống Tặng Đồ
+Bản phác thảo giao diện (Wireframe) dưới đây mô tả trực quan 10 màn hình chức năng cốt lõi của nền tảng chia sẻ đồ dùng cộng đồng Tặng Đồ, bao quát trọn vẹn luồng nghiệp vụ từ xác thực tài khoản, tìm kiếm – đăng bài, gửi và xét duyệt yêu cầu, hẹn lịch bàn giao, thông báo – đánh giá hai chiều cho tới quản lý hồ sơ cá nhân và quản trị hệ thống (US01 – US14).
+
+Hình 5.1. Màn hình Đăng nhập / Đăng ký (US01 – US02)
+
+Hình 5.2. Trang chủ – Tìm kiếm & Lọc bài đăng (US04, US7)
+
+Hình 5.3. Chi tiết bài đăng & Gửi yêu cầu nhận đồ (US05, US8.1 – US8.2)
+
+Hình 5.4. Danh sách yêu cầu đã gửi của người nhận (US08)
+
+Hình 5.5. Trang Đăng bài mới & Chỉnh sửa bài đăng (US06 – US09)
+
+Hình 5.6. Xét duyệt yêu cầu & Quản lý bàn giao đồ (US9.2 – US10.4)
+
+Hình 5.7. Thông báo tự động & Đánh giá hai chiều (US11 – US12)
+
+Hình 5.8. Bảng điều khiển Quản trị Admin (US13 – US14)
+
+Hình 5.9. Hồ sơ & Trang cá nhân của tôi (US03)
+
+Hình 5.10. Xem trang cá nhân & uy tín người dùng khác (US12)

@@ -1,0 +1,41 @@
+## 5. Component Diagram
+v_3 | COMPONENT DIAGRAM — FRONTEND · BACKEND (9 ROUTER) · DATABASE
+v_4 | <<subsystem>> Frontend (frontend/ — HTML, CSS, ES Modules)
+v_5 | <<component>> Danh sách & chi tiết bài, xin nhận (index.html, posts.js, filters.js, request-panel.js)
+v_6 | <<component>> Tài khoản & Hồ sơ công khai (login, register, profile, profile-editor, user.html, sent-reviews)
+v_7 | <<component>> Trao nhận & Đánh giá 2 chiều (my-posts, post-requests, my-requests, handover, history, handover-review, pending-reviews, review-dialog)
+v_8 | <<component>> Trang quản trị (admin-users, admin-posts, admin-categories, admin-reviews)
+v_9 | <<component>> Header, Chuông (30s) & AuthGuard (header.js, admin-page, review-card, auth-guard, local-paged-list)
+v_10 | <<component>> Lưu phiên đăng nhập (utils/storage.js → localStorage: auth_token, auth_user)
+v_11 | <<component>> REST API Layer (client.js + 8 API modules) (client.js ← auth, me, requests, handovers, reviews, admin, posts; riêng notifications.js tự gọi fetch & xử lý 401/403)
+v_12 | <<interface>> REST JSON API /api/* (cổng 3000) CORS + Bearer JWT
+v_13 | <<subsystem>> Backend (backend/app/ — Python + FastAPI v0.3.0)
+v_14 | <<component>> FastAPI app & middleware (main.py: CORS, catch_unexpected_errors, 9 router, /api/health, /docs)
+v_15 | <<component>> auth + users (đăng ký, đăng nhập, /users/me)
+v_16 | <<component>> categories + posts (danh mục, CRUD bài đăng)
+v_17 | <<component>> receive_requests (gửi, hủy, chấp nhận, từ chối)
+v_18 | <<component>> handovers (liên hệ, lịch hẹn, hoàn thành, hủy, lịch sử)
+v_19 | <<component>> reviews (app/reviews) (gửi đánh giá, lượt chờ, hồ sơ công khai)
+v_20 | <<component>> admin (app/admin) (người dùng, bài, danh mục, đánh giá)
+v_21 | <<component>> notifications (app/notifications) (notify() trong transaction + 4 API đọc / đếm chưa đọc)
+v_22 | Core (app/core/ + auth/dependencies.py)
+v_23 | <<component>> JWT + bcrypt, phân quyền (security.py, get_current_user, require_admin)
+v_24 | <<component>> Pydantic schema & xử lý lỗi (schemas.py: CamelModel, ListQuery · errors.py: định dạng lỗi spec 8.3)
+v_25 | <<component>> Cấu hình (config.py ← backend/.env)
+v_26 | <<component>> Connection pool psycopg 3 (db.py: min 1, max 5, autocommit, dict_row, prepare_threshold=None)
+v_27 | <<subsystem>> PostgreSQL (Supabase)
+v_28 | users, categories, posts
+v_29 | receive_requests, handovers
+v_30 | notifications, reviews
+v_31 | <<component>> Ràng buộc & Triggers • Partial UNIQUE index & FK • update_updated_at_column() • trg_reviews_rules (check_review_rules)
+e_40 | token / user
+e_41 | notif / pending
+e_42 | Bearer JWT
+e_43 | fetch()
+e_44 | HTTP
+e_53 | notify()
+e_54 | notify()
+e_55 | require_admin
+e_57 | TLS :5432
+e_58 | FOR UPDATE
+e_60 | ràng buộc

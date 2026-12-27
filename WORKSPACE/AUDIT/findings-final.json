@@ -1,0 +1,224 @@
+{
+ "U": [
+  {
+   "id": "202416568-UR04-B03-01",
+   "r": 7,
+   "sub": "UR04-B03",
+   "cases": [
+    "U05",
+    "U47"
+   ],
+   "when": "27/12/2026 04:52:56",
+   "name": "Cước hụt tại ngưỡng 1.000 g",
+   "where": "POS, cước tự tính. package-dimensions.vo.ts dòng 90",
+   "why": "BR-03.01.04 và AC-03.01.01. Khối lượng quy đổi 1.000,4 g phải thu 25.000 đ. Cả phiếu và dữ liệu lưu chỉ ghi 20.000 đ.",
+   "how": "Tạo phiếu 500 g, 41 × 61 × 2 cm, để trống cước. Phát hành rồi so U06. Lặp ở 600 g, đảo dài rộng.",
+   "impact": "Thiếu 5.000 đ mỗi lần rơi vào khoảng vượt ngưỡng này.",
+   "choose": "Có",
+   "image": "U05-result.png",
+   "reason": "POS dòng 58 và đối tượng kích thước làm tròn 5.002 / 5 thành 1.000 trước khi chia bậc. U06 có thể tích đúng 5.000 cm³ nên 20.000 đ là đúng. U02 vượt 1 g đã lên bậc. Nên giữ độ chính xác đến khi làm tròn số bậc 500 g.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  },
+  {
+   "id": "202416568-UR04-B02-02",
+   "r": 8,
+   "sub": "UR04-B02",
+   "cases": [
+    "U08",
+    "U44"
+   ],
+   "when": "27/12/2026 04:52:42",
+   "name": "Cân vượt giới hạn bị đổi thành số nhỏ hơn",
+   "where": "POS, ô khối lượng. kiot-numeric-input.tsx dòng 99–101",
+   "why": "AC-03.01.02 yêu cầu báo sai khi vượt 50.000 g. Dán 50001 giữ lại 500 g. Gõ lần lượt lại lưu 5.000 g. Cả hai phát hành thành công.",
+   "how": "Dùng phiếu mới có 500 g. Chèn 50001 một lần rồi phát hành. Với phiếu khác, gõ từng chữ số 50001, rời ô và phát hành.",
+   "impact": "Nhân viên có thể chấp nhận kiện quá nặng và in phiếu sai cước.",
+   "choose": "Không",
+   "image": "U08-result.png",
+   "reason": "Điều khiển dừng xử lý ngay khi vượt max nên giá trị cũ tiếp tục được dùng. Phần kiểm tra phía sau nhận con số đã đổi. Thử lại với U04 đúng 50.000 g. Nên giữ nguyên chuỗi người dùng nhập, chỉ rõ giới hạn và khóa phát hành khi chưa sửa.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  },
+  {
+   "id": "202416568-UR04-B02-03",
+   "r": 9,
+   "sub": "UR04-B02",
+   "cases": [
+    "U09",
+    "U45"
+   ],
+   "when": "27/12/2026 04:52:47",
+   "name": "Dấu âm của COD bị mất",
+   "where": "POS, ô COD. kiot-numeric-input.tsx dòng 81–85",
+   "why": "AC-03.01.02 và BR-03.01.03 yêu cầu từ chối COD âm. −125.000 và −80.000 trở thành khoản thu dương tương ứng.",
+   "how": "Chèn nguyên chuỗi -125000 vào COD và phát hành. Lặp với -80000. So số trên phiếu và trong dữ liệu thử.",
+   "impact": "Người giao được yêu cầu thu tiền dù phiếu nhập không hợp lệ.",
+   "choose": "Có",
+   "image": "U09-result.png",
+   "reason": "Bộ lọc tiền tệ xóa mọi ký tự ngoài chữ số, kể cả dấu âm. Không kết luận rằng API lưu số âm. U10 vẫn chặn 50.000.001 đ. Nên phân biệt dấu phân nhóm với dấu âm, báo lỗi trước khi chuẩn hóa.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  },
+  {
+   "id": "202416568-UR02-B01-04",
+   "r": 10,
+   "sub": "UR02-B01",
+   "cases": [
+    "U15",
+    "U46"
+   ],
+   "when": "27/12/2026 04:52:52",
+   "name": "Cước tự tính vượt trần 10 triệu đồng",
+   "where": "POS, tạo đơn. create-order.use-case.ts dòng 123–144",
+   "why": "BR-03.01.03 đặt trần 10.000.000 đ cho shippingFee. Đơn tự tính được lưu với 16.010.000 đ, không cảnh báo.",
+   "how": "Đặt mỗi chiều 200 cm và khối lượng 500 g. Bỏ trống cước, phát hành. Lặp với 600 g. Đọc giá trị đã lưu.",
+   "impact": "Có thể phát hành phiếu vượt hạn mức tài chính của trạm.",
+   "choose": "Có",
+   "image": "U15-result.png",
+   "reason": "Khối lượng quy đổi là 1.600.000 g. Giá theo công thức là 20.000 + 3.198 × 5.000 = 16.010.000 đ. Kiểm tra DTO giới hạn phí nhập, sau đó chiến lược mới tính phí khi giá trị trống. Cần kiểm lần cuối trước khi lưu hoặc xác nhận ngoại lệ bằng văn bản.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  },
+  {
+   "id": "202416568-UR05-B01-05",
+   "r": 11,
+   "sub": "UR05-B01",
+   "cases": [
+    "U17",
+    "U43"
+   ],
+   "when": "27/12/2026 04:52:35",
+   "name": "Nhân viên không thể gán người giao",
+   "where": "Điều phối, dispatch/page.tsx dòng 52 và staff.actions.ts dòng 35–49",
+   "why": "UC16 và AC-04.02.01 cho phép nhân viên trạm gán đơn. Có hai người giao hợp lệ, nhưng danh sách chọn trống. Quản lý cùng trạm thấy cả hai.",
+   "how": "Nhân viên chọn ba đơn AT_HUB. Kiểm danh sách rồi chuyển sang quản lý để gán. Tải lại vai nhân viên và thử một đơn khác.",
+   "impact": "Phải nhờ quản lý hoàn thành bước bắt buộc. Luồng giao hàng bị gián đoạn.",
+   "choose": "Có",
+   "image": "U17-dispatch.png",
+   "reason": "Trang dùng hàm lấy danh sách nhân sự dành cho ADMIN và HUB_MANAGER. Use case tương ứng cũng giới hạn hai vai. Không nên mở rộng quyền quản lý nhân sự. Cần truy vấn riêng danh sách người giao đang hoạt động tại trạm, rồi kiểm quyền lại khi gán. U18 là đối chứng.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  },
+  {
+   "id": "202416568-UR03-B03-06",
+   "r": 12,
+   "sub": "UR03-B03",
+   "cases": [
+    "U30",
+    "U31"
+   ],
+   "when": "27/12/2026 04:46:33",
+   "name": "Nhãn mới nhất nằm ở sự kiện cũ nhất",
+   "where": "Tra cứu công khai. tracking/page.tsx dòng 266 và order-timeline.tsx dòng 95–130",
+   "why": "AC-06.01.01 và BR-06.01.03 yêu cầu lịch sử đúng trạng thái. Với đơn đang giao và đã giao, nhãn MỚI NHẤT đều chỉ Đã nhập kho.",
+   "how": "Tra mã U01 sau khi giao và mã U02 sau điều phối. So nhãn với dòng cuối theo thời gian. Dùng U03 một mốc làm đối chứng.",
+   "impact": "Khách có thể hiểu hàng vẫn ở kho dù đã giao. Lịch sử nhiều mốc mất độ tin cậy.",
+   "choose": "Có",
+   "image": "U30-latest.png",
+   "reason": "Kho dữ liệu sắp xếp createdAt giảm dần. Use case giữ thứ tự, trang bật reverse và timeline gắn nhãn vào phần tử 0 sau khi đảo. U32 có một mốc nên không lộ sai lệch. Nên chốt một quy ước sắp xếp và kiểm bằng hai hoặc ba sự kiện.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  },
+  {
+   "id": "202416568-UR05-B02-07",
+   "r": 13,
+   "sub": "UR05-B02",
+   "cases": [
+    "U41",
+    "U49"
+   ],
+   "when": "27/12/2026 04:57:11",
+   "name": "Quét lại đơn vừa tạo mâu thuẫn kịch bản demo",
+   "where": "Nhập kho. Slide Sprint 3 trang 17 bước 3 và order-status.constant.ts dòng 44–48",
+   "why": "Slide và AC-04.01.01 mô tả quét thành công khi đơn chưa kết thúc. Đơn quầy đã AT_HUB nên quét bị từ chối, vẫn một log.",
+   "how": "Nhân viên tạo phiếu có trạm. Sang Nhập kho, gõ mã U13 và Enter. Đợi hiện kết quả. Đối chứng với đơn CREATED tại U40.",
+   "impact": "Hướng dẫn khiến nhân viên tưởng nhận hàng thất bại và lặp bước không hợp lệ.",
+   "choose": "Không",
+   "image": "U49-rescan.png",
+   "reason": "BR-03.01.05 đặt đơn tại trạm ngay khi tạo. Máy trạng thái không có AT_HUB sang AT_HUB. U41 đọc thông báo hơi sớm, U49 đợi xong mới là căn cứ chính. Đây là sai lệch giữa quy trình hướng dẫn và sản phẩm. Nên dùng đơn CREATED để minh họa quét, hoặc bỏ bước đó với đơn đã ở trạm. Không đề nghị tạo log trùng.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  },
+  {
+   "id": "202416568-UR05-B02-08",
+   "r": 14,
+   "sub": "UR05-B02",
+   "cases": [
+    "U57"
+   ],
+   "when": "27/12/2026 10:15:18",
+   "name": "Đơn đã đối soát vẫn được tính vào số tiền cần nộp",
+   "where": "Nộp COD. Slide Sprint 3 trang 8 bước 1 và src/app/shipper/cod-settlement/page.tsx dòng 35–48",
+   "why": "Slide mô tả danh sách chỉ gồm đơn còn phải nộp. U01 và U06 đều đã CONFIRMED nhưng vẫn chọn được. Hai khoản 240.000 đ và 10.000 đ cùng nằm trong tổng 500.000 đ.",
+   "how": "Sau khi duyệt U01 và nộp lại rồi duyệt U06, đăng nhập mới bằng vai giao hàng 01. Mở Nộp tiền COD, đối chiếu hai dòng với chi tiết phiên đã thu. Dừng trước khi gửi.",
+   "impact": "Người giao thấy số phải bàn giao cao hơn ít nhất 250.000 đ và phải lọc lại danh sách bằng tay. Không có bằng chứng thu tiền hai lần.",
+   "choose": "Có",
+   "image": "U57-eligible.png",
+   "reason": "Trang lấy 50 đơn DELIVERED đầu tiên, lọc COD dương và chọn tất cả. Trang không loại đơn đã có phiên chờ hoặc đã xác nhận. U34 và U36 cho thấy máy chủ vẫn chặn phiên trùng. Nên lọc theo điều kiện lập phiên trước phân trang, giữ đơn bị từ chối để có thể nộp lại theo U55.",
+   "remedy": null,
+   "change": null,
+   "reg": null,
+   "afterpic": null
+  }
+ ],
+ "D": [
+  {
+   "id": "202416568-DR07-01-01",
+   "r": 7,
+   "sub": "DR07-01",
+   "cases": [
+    "D10",
+    "D11"
+   ],
+   "when": "27/12/2026 04:27:12",
+   "name": "Không xem được trang sau và không lọc được trạng thái đọc",
+   "where": "frontend/js/components/header.js dòng 118–134",
+   "why": "PB56, US11.4. Phải có phân trang, lọc trạng thái và tổng chưa đọc độc lập. Chỉ thấy 12 mục đầu, thiếu nút và bộ lọc dù API có đủ dữ liệu.",
+   "how": "D nhận 13 thông báo từ 13 bài. Đánh dấu riêng số 11. Xem chuông, sang trang 2 tìm số 01, lọc đã đọc rồi chưa đọc và so số trên chuông.",
+   "impact": "Thông báo cũ bị khuất từ mục thứ 13. Người dùng không thể rà toàn bộ yêu cầu chưa xử lý.",
+   "choose": "Có",
+   "image": "B-D10-bell.png",
+   "reason": "header.js luôn lấy trang 1 với limit 12, không giữ page hoặc isRead, không dùng totalPages. D09 chứng minh API tách đúng 12 + 1.",
+   "remedy": "Giữ trang, bộ lọc và số thứ tự truy vấn. Khi đổi lọc đặt lại trang đầu, dùng tổng trang máy chủ, bỏ kết quả cũ và lấy số chưa đọc riêng. Xem dòng 96–126 và 150–174 bản sửa.",
+   "change": "D10, D11. Trước thiếu trang và lọc. Sau mở được số 01, lọc 1 đã đọc và 12 chưa đọc. Chuông vẫn 12.",
+   "reg": "D09, D13, D14 và D01–D08 đạt. Đánh dấu tất cả đưa số chưa đọc về 0.",
+   "afterpic": "F-D10-page2.png"
+  },
+  {
+   "id": "202416568-DR03-01-02",
+   "r": 8,
+   "sub": "DR03-01",
+   "cases": [
+    "D12"
+   ],
+   "when": "27/12/2026 04:27:12",
+   "name": "Chuyển trang dù thao tác đánh dấu thất bại",
+   "where": "frontend/js/components/header.js dòng 135–144",
+   "why": "PB58, US11.6. Phải đánh dấu đã đọc trước khi chuyển. Khi PATCH nhận 503 giả lập, trình duyệt vẫn mở trang yêu cầu, mục vẫn chưa đọc.",
+   "how": "D bấm mục 13 chưa đọc. Mô phỏng một lần PATCH 503 trong trình duyệt. So URL, thông báo lỗi, trạng thái từ API. Thử lại khi dịch vụ sẵn sàng.",
+   "impact": "Người dùng tưởng thao tác xong nhưng chuông vẫn báo. Mất cơ hội thử lại ngay tại danh sách.",
+   "choose": "Có",
+   "image": "B-D12-write-failed.png",
+   "reason": "Nhánh catch rỗng biến lỗi ghi thành kết thúc bình thường. Mã tiếp tục tính URL và chuyển trang dù chưa có xác nhận ghi.",
+   "remedy": "Chỉ mở đích từ nhánh thành công. Khi lỗi hiển thị lời nhắc, giữ trang và cho thử lại. Chặn gửi lặp trong lúc chờ. Xem dòng 130–143 và 184–192 bản sửa.",
+   "change": "D12. Trước mở post-requests khi chưa ghi. Sau ở lại my-posts, báo chưa thể đánh dấu. D13 dùng API thật thành công.",
+   "reg": "D08, D09, D13, D14 đạt. Điều hướng đúng bài sau thử lại và chuông xóa số khi đọc hết.",
+   "afterpic": "F-D12-write-failed.png"
+  }
+ ]
+}

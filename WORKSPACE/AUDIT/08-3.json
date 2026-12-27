@@ -1,0 +1,97 @@
+[
+ {
+  "1": {
+   "A1": "Thành viên",
+   "B1": "Git / GitHub",
+   "C1": "Email",
+   "D1": "Vai trò (WBS / Dự án)",
+   "E1": "Commit trên main (non-merge)",
+   "F1": "API Endpoint (tạo mới)",
+   "G1": "Màn hình UI .tsx (tạo mới)",
+   "H1": "Bảng DB (tạo mới trên main)",
+   "I1": "File Test tự động (Unit / IT / Vitest)",
+   "J1": "Báo cáo kiểm thử (tests/report/)",
+   "K1": "Đóng góp trọng tâm"
+  },
+  "2": {
+   "A2": "Nguyễn Việt Dũng",
+   "B2": "DevVoid-echoi (tên commit: Nguyễn Việt Dũng, DevVoid-echo)",
+   "C2": "nguyenvietdung.316@gmail.com",
+   "D2": "Chủ repo, merge PR / Frontend tài khoản (Sprint 1) / Feature 14 Quản trị (Sprint 3) / Increment cuối",
+   "E2": "16.0",
+   "F2": "12.0",
+   "G2": "7 (trang HTML)",
+   "H2": "1.0",
+   "I2": "1 (test_admin.py, 17 ca)",
+   "J2": "1.0",
+   "K2": "Khởi tạo repo (7f791f7); frontend đăng ký, đăng nhập, tài khoản của tôi Sprint 1 (202222f, 9dd26ea, 570f207, 0aa040e – PR #1); README frontend (0aa040e, a882cb4); Feature 14 Quản trị: database Sprint 3 với khóa tài khoản, ẩn bài, bảng reviews (54cc9ab), 12 API /api/admin (54a6082, 13869a1), 4 trang quản trị (01d7fb1, 12e518e), 17 ca test (PR #12); sửa danh sách thông báo trả camelCase (eea325a); hồ sơ Increment cuối 6 tài liệu + CI (ab9aee7, a6427d3, e530da9, 31c457b – PR #14)."
+  },
+  "3": {
+   "A3": "Lê Khánh Ngọc",
+   "B3": "kngoc2012 (tên commit: Le Khanh Ngoc)",
+   "C3": "khanhngochust@gmail.com",
+   "D3": "Feature 12 Đánh giá người dùng (Sprint 3) / Kiểm thử toàn hệ thống",
+   "E3": "31.0",
+   "F3": "5.0",
+   "G3": "1 (trang HTML)",
+   "H3": "0.0",
+   "I3": "2 (test_reviews.py 11 ca; tests/system 150 ca)",
+   "J3": "1.0",
+   "K3": "Feature 12 (US12.1–12.5, PR #13): 5 API đánh giá, hồ sơ công khai (user.html), form chấm sao, đánh giá đã gửi và chờ đánh giá, trigger database. Test plan, 150 ca hệ thống, 47 ca giao diện, báo cáo kiểm thử và báo cáo lỗi (PR #16)."
+  },
+  "4": {
+   "A4": "Phạm Quang Duy",
+   "B4": "Johnluyf",
+   "C4": "phamquangduy1306@gmail.com",
+   "D4": "Database Sprint 1 / Sơ đồ UML và ERD / Quay video demo",
+   "E4": "2.0",
+   "F4": "0.0",
+   "G4": "0.0",
+   "H4": "3.0",
+   "I4": "0.0",
+   "J4": "0.0",
+   "K4": "Database Sprint 1 (ea33588 – PR #2): schema.sql, seed.sql, init.sql, database/README.md; tạo 3 bảng users, categories, posts cùng 4 chỉ mục và trigger cập nhật updated_at; dữ liệu mẫu danh mục, tài khoản, bài đăng. Sơ đồ thiết kế (84f65a5, tải thẳng lên main 12/12): 6 sơ đồ UML (use case, activity, class, sequence, component, deployment) dạng .drawio kèm ảnh PNG trong docs/UML_diagrams/; ERD Crow's Foot (docs/database_ERD/07-database-erd.drawio, .png) và tài liệu thiết kế dữ liệu data-design.md. Quay video demo sản phẩm."
+  },
+  "5": {
+   "A5": "Trần Khánh Huyền",
+   "B5": "Littlecloud7 (tên commit: Littlecloud7)",
+   "C5": "tranhuyen09092006@gmail.com",
+   "D5": "Frontend bài đăng (Sprint 1) / Frontend Feature 7–10 và trang cá nhân (Sprint 2) / Viết API spec (apispec.md)/PM ",
+   "E5": "7.0",
+   "F5": "0.0",
+   "G5": "5 (trang HTML)",
+   "H5": "0.0",
+   "I5": "1 (api-contract.test.mjs, 20 ca)",
+   "J5": "0.0",
+   "K5": "Frontend quản lý bài đăng Sprint 1 (bda0983, 3b5e0a8 – PR #4): danh sách, chi tiết, đăng, sửa, xóa bài; bỏ dữ liệu giả để gọi API backend; test hợp đồng API 20 ca. Frontend Sprint 2 Feature 7–10 (2bd16c6 – PR #7): bộ lọc bài, gửi yêu cầu nhận đồ, xét duyệt, bàn giao, lịch sử với 5 trang mới (handover, history, my-posts, my-requests, post-requests); viết apispec.md; start.sh chạy với virtualenv (b4313f4). Trang cá nhân (PR #8): bài đã đăng US6.3 (d5f56e0), sửa hồ sơ US6.2 (8d41cd6). API spec Sprint 3 cho thông báo, đánh giá, quản trị (b65df0e – PR #10)."
+  },
+  "6": {
+   "A6": "Nguyễn Vi Thái Sơn",
+   "B6": "tson295 (tên commit: Thái Sơn, Nguyễn Vi Thái Sơn)",
+   "C6": "nguyenvithaison2006@gmail.com",
+   "D6": "Backend API Sprint 1 và Sprint 2 (FastAPI) / Database Sprint 2 / Script chạy dự án (start.sh, start.bat)",
+   "E6": "5.0",
+   "F6": "23.0",
+   "G6": "0.0",
+   "H6": "2.0",
+   "I6": "4 (test_api.py, test_sprint2.py, test_docs.py, test_seed.py; 50 ca)",
+   "J6": "0.0",
+   "K6": "Backend Sprint 1 bằng FastAPI (17c3697 – PR #3): 9 API đăng ký, đăng nhập, tài khoản, danh mục, bài đăng; script seed_demo.py; 27 ca test. Sửa database Sprint 1: bỏ trigger chặn xóa bài given, seed.sql chỉ còn danh mục (8fb159b). start.sh và hướng dẫn chạy (3634573); start.bat cho Windows, .gitattributes, README cho Windows và macOS/Linux (c3de1aa – PR #6). Backend Sprint 2 (e818fdf – PR #9): 14 API hồ sơ, yêu cầu nhận đồ, xét duyệt, bàn giao, lịch sử; bảng receive_requests, handovers, cột posts.deleted_at và migrations/sprint2.sql; docs/api-sprint2.md; tổng 50 ca test."
+  },
+  "7": {
+   "A7": "Ngô Quang Bình",
+   "B7": "DuongTu17 (tên commit: Bình Ngô, Binh Ngo)",
+   "C7": "binhaz2006@gmail.com",
+   "D7": "Feature thông báo (Sprint 3) / Cấu hình frontend",
+   "E7": "2.0",
+   "F7": "4.0",
+   "G7": "0.0",
+   "H7": "1.0",
+   "I7": "0.0",
+   "J7": "0.0",
+   "K7": "Đổi API_BASE và USE_MOCK trong frontend/js/config.js (0368feb, sửa thẳng trên main 14/11). Feature thông báo Sprint 3 (c31de31 – PR #11): bảng notifications và 2 chỉ mục (migrations/sprint3.sql); 4 API thông báo (danh sách, số chưa đọc, đánh dấu một hoặc tất cả đã đọc); tạo thông báo trong luồng yêu cầu nhận đồ và bàn giao; hiển thị thông báo trên header."
+  }
+ },
+ {},
+ {}
+]

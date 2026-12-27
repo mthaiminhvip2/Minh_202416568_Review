@@ -1,0 +1,178 @@
+{
+ "time": "2026-12-27T12:50:10+07:00",
+ "student": "SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08",
+ "links": {
+  "PR18": {
+   "url": "https://github.com/love2206nm/IT3180_Project/pull/18",
+   "refs": [
+    "SE_15 history"
+   ],
+   "at": "2026-12-27T12:50:14+07:00",
+   "history": [
+    200
+   ],
+   "local": "UR_PR_API_OK",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "[DeliveryHub 03/23] Cho nhân viên kho chọn shipper cùng trạm khi bàn giao by TienDatDao · Pull Request #18 · love2206nm/IT3180_Project · GitHub",
+   "status": "HTTP_OK"
+  },
+  "PR29": {
+   "url": "https://github.com/love2206nm/IT3180_Project/pull/29",
+   "refs": [
+    "SE_15 history"
+   ],
+   "at": "2026-12-27T12:50:17+07:00",
+   "history": [
+    200
+   ],
+   "local": "UR_PR_API_OK",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "[DeliveryHub 14/23] Chỉ liệt kê đơn COD đủ điều kiện nộp và hỗ trợ chuyển trang by TienDatDao · Pull Request #29 · love2206nm/IT3180_Project · GitHu",
+   "status": "HTTP_OK"
+  },
+  "PR17": {
+   "url": "https://github.com/love2206nm/IT3180_Project/pull/17",
+   "refs": [
+    "SE_15 history"
+   ],
+   "at": "2026-12-27T12:50:20+07:00",
+   "history": [
+    200
+   ],
+   "local": "UR_PR_API_OK",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "[DeliveryHub 02/23] Chặn nộp trùng tiền COD cho cùng một đơn by TienDatDao · Pull Request #17 · love2206nm/IT3180_Project · GitHub",
+   "status": "HTTP_OK"
+  },
+  "PR33": {
+   "url": "https://github.com/love2206nm/IT3180_Project/pull/33",
+   "refs": [
+    "SE_15 history"
+   ],
+   "at": "2026-12-27T12:50:23+07:00",
+   "history": [
+    200
+   ],
+   "local": "UR_PR_API_OK",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "[DeliveryHub 18/23] Lọc và tính tổng COD trên toàn bộ đơn khớp điều kiện by TienDatDao · Pull Request #33 · love2206nm/IT3180_Project · GitHub",
+   "status": "HTTP_OK"
+  },
+  "DCD1": {
+   "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/actions/runs/49309606041",
+   "refs": [
+    "SE_08 CI/CD"
+   ],
+   "at": "2026-12-27T12:50:26+07:00",
+   "history": [
+    200
+   ],
+   "local": "CI",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "build(deploy): Dockerfile 1 container cho cả frontend và backend, CD … · DevVoid-echoi/group_8_software_engineering@09b7d63 · GitHub",
+   "status": "HTTP_OK"
+  },
+  "DCI24": {
+   "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/actions/runs/49305298754",
+   "refs": [
+    "SE_08 CI/CD"
+   ],
+   "at": "2026-12-27T12:50:28+07:00",
+   "history": [
+    200
+   ],
+   "local": "CI",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "Merge pull request #19 from tuanpham8c12-droid/main · DevVoid-echoi/group_8_software_engineering@2f6260b · GitHub",
+   "status": "HTTP_OK"
+  },
+  "DCI25": {
+   "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/actions/runs/49309606395",
+   "refs": [
+    "SE_08 CI/CD"
+   ],
+   "at": "2026-12-27T12:50:30+07:00",
+   "history": [
+    200
+   ],
+   "local": "CI",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "build(deploy): Dockerfile 1 container cho cả frontend và backend, CD … · DevVoid-echoi/group_8_software_engineering@09b7d63 · GitHub",
+   "status": "HTTP_OK"
+  },
+  "DCI27": {
+   "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/actions/runs/51956941947",
+   "refs": [
+    "SE_08 CI/CD"
+   ],
+   "at": "2026-12-27T12:50:32+07:00",
+   "history": [
+    200
+   ],
+   "local": "CI",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "Revert \"Sửa bug hiện 12 thông báo\" · DevVoid-echoi/group_8_software_engineering@bb662d0 · GitHub",
+   "status": "HTTP_OK"
+  },
+  "UCI59": {
+   "url": "https://github.com/love2206nm/IT3180_Project/actions/runs/49344320816",
+   "refs": [
+    "SE_15 history"
+   ],
+   "at": "2026-12-27T12:50:35+07:00",
+   "history": [
+    200
+   ],
+   "local": "CI",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "docs: add DeliveryHub product vision · love2206nm/IT3180_Project@d6f3af6 · GitHub",
+   "status": "HTTP_OK"
+  },
+  "Dfile": {
+   "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/09b7d639eb6e7666070341105ef5beea987dea2c/.github/workflows/deploy.yml#L118-L132",
+   "refs": [
+    "SE_08 CI/CD"
+   ],
+   "at": "2026-12-27T12:50:38+07:00",
+   "history": [
+    200
+   ],
+   "local": "GIT_PATH_OK",
+   "host": "github.com",
+   "code": 200,
+   "mime": "text/html",
+   "title": "group_8_software_engineering/.github/workflows/deploy.yml at 09b7d639eb6e7666070341105ef5beea987dea2c · DevVoid-echoi/group_8_software_engineering ·",
+   "status": "HTTP_OK"
+  }
+ },
+ "objects": {
+  "src/presentation/actions/staff.actions.ts": {
+   "12d92332f5b4ca3a81aa4ec738b539dc47972949": "f8d3758bde854f90a4f313428d47985413b42533",
+   "124159d3c20c32dbb40adfafe7fddf1a668d56c0": "f8d3758bde854f90a4f313428d47985413b42533",
+   "d6f3af68643c34ee9f697c58c4248b593ebc7238": "f8d3758bde854f90a4f313428d47985413b42533"
+  },
+  "src/app/shipper/cod-settlement/page.tsx": {
+   "12d92332f5b4ca3a81aa4ec738b539dc47972949": "6babcbbec9ba721d7adc800981ac564ba715f3d4",
+   "124159d3c20c32dbb40adfafe7fddf1a668d56c0": "6babcbbec9ba721d7adc800981ac564ba715f3d4",
+   "d6f3af68643c34ee9f697c58c4248b593ebc7238": "6babcbbec9ba721d7adc800981ac564ba715f3d4"
+  }
+ }
+}

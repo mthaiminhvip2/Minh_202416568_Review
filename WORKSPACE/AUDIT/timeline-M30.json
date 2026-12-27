@@ -1,0 +1,1084 @@
+{
+ "student": "SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08",
+ "at": "2026-12-27T12:11:37+07:00",
+ "deadline": "2026-12-14 23:59 +07:00",
+ "rule": "First parent on retrieved main by committer time. Not a release identifier or proof of push time.",
+ "teams": [
+  "1796093901396",
+  "1797843535839",
+  "1797300370014",
+  "1797295291263",
+  "1797308327275",
+  "1798015140012",
+  "1797935705449",
+  "1798024252827",
+  "1798031015440",
+  "1798206097341"
+ ],
+ "15": {
+  "by_cutoff": {
+   "sha": "124159d3c20c32dbb40adfafe7fddf1a668d56c0",
+   "at": "2026-12-14T23:24:17+07:00",
+   "tree": "4eb9e8c3338b43d60f6523cffee9e4c680beecf7"
+  },
+  "checked": {
+   "sha": "d6f3af68643c34ee9f697c58c4248b593ebc7238",
+   "at": "2026-12-15T00:08:33+07:00",
+   "tree": "1b14f833fc885c96580d48e3975d07379431eee6"
+  },
+  "current": {
+   "sha": "d6f3af68643c34ee9f697c58c4248b593ebc7238",
+   "at": "2026-12-15T00:08:33+07:00",
+   "tree": "1b14f833fc885c96580d48e3975d07379431eee6"
+  },
+  "after": [
+   {
+    "sha": "d6f3af68643c34ee9f697c58c4248b593ebc7238",
+    "at": "2026-12-15T00:08:33+07:00",
+    "tree": "1b14f833fc885c96580d48e3975d07379431eee6"
+   }
+  ],
+  "changed_since_cutoff": [
+   "docs/product-vision.md"
+  ],
+  "blob_count_cutoff": 465,
+  "blob_count_checked": 466,
+  "changed_checked_vs_cutoff": [
+   "docs/product-vision.md"
+  ],
+  "alternative_ref": "origin/sprint3/final-submission",
+  "alternative_tip": {
+   "sha": "650d1e88781126b7ee93a91351348f60f71e9deb",
+   "at": "2026-11-29T18:57:38+07:00",
+   "tree": "83d26aad80fc78177daf55d1f1ae0eed4d087c42"
+  },
+  "alternative_merge_base": "650d1e88781126b7ee93a91351348f60f71e9deb",
+  "alternative_delta": [
+   "docs/architecture/design-patterns.md",
+   "docs/product-vision.md",
+   "docs/prototype-wireframe.html",
+   "src/application/use-cases/orders/create-order.use-case.ts",
+   "src/domain/constants/delivery-constraints.constant.ts",
+   "src/domain/services/shipping-fee.strategy.ts",
+   "src/presentation/actions/order.actions.ts",
+   "src/presentation/actions/shipment.actions.ts",
+   "src/presentation/constants/order-status-refresh-paths.constant.ts",
+   "src/presentation/observers/order-status-events.ts",
+   "src/presentation/observers/order-status.observer.ts",
+   "tests/application/order_use_cases.test.ts",
+   "tests/domain/shipping-fee-strategy.test.ts",
+   "tests/presentation/order-status-observer.test.ts"
+  ],
+  "tags": [],
+  "version": [
+   "NOT PROVIDED",
+   "AMBIGUOUS"
+  ],
+  "product_vision_is_late_document": true
+ },
+ "08": {
+  "by_cutoff": {
+   "sha": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0",
+   "at": "2026-12-14T21:09:15+07:00",
+   "tree": "4839d8f855401c9c89416670c826b624422eb663"
+  },
+  "checked": {
+   "sha": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0",
+   "at": "2026-12-14T21:09:15+07:00",
+   "tree": "4839d8f855401c9c89416670c826b624422eb663"
+  },
+  "current": {
+   "sha": "bb662d04e9b9673e8765afcc195c103a25efaf49",
+   "at": "2026-12-26T20:50:40+07:00",
+   "tree": "4839d8f855401c9c89416670c826b624422eb663"
+  },
+  "after": [
+   {
+    "sha": "4bf6b48350af5ce057b59f1a189dbf1a50032d0a",
+    "at": "2026-12-26T17:46:11+07:00",
+    "tree": "c8b6b455bff912d3e5098fe876b2bdeb94a6fbe3"
+   },
+   {
+    "sha": "bb662d04e9b9673e8765afcc195c103a25efaf49",
+    "at": "2026-12-26T20:50:40+07:00",
+    "tree": "4839d8f855401c9c89416670c826b624422eb663"
+   }
+  ],
+  "changed_since_cutoff": [],
+  "blob_count_cutoff": 248,
+  "blob_count_checked": 248,
+  "changed_checked_vs_cutoff": [],
+  "alternative_ref": "origin/deploy",
+  "alternative_tip": {
+   "sha": "09b7d639eb6e7666070341105ef5beea987dea2c",
+   "at": "2026-12-14T20:40:29+07:00",
+   "tree": "1f8a7a7fae886b5400791028aebcec8e6deb89b7"
+  },
+  "alternative_merge_base": "2e1dd451c139760a5b386424de19e56961e1c139",
+  "alternative_delta": [
+   ".dockerignore",
+   ".github/workflows/deploy.yml",
+   "Dockerfile",
+   "Slide Hệ Thống Chia Sẻ & Trao Tặng Đồ Cũ - SE Nhóm 8.pdf",
+   "deploy/README.md",
+   "deploy/serve.py",
+   "deploy/smoke-test.sh"
+  ],
+  "tags": [],
+  "version": [
+   "NOT PROVIDED",
+   "AMBIGUOUS"
+  ],
+  "common_code_and_test_files_deploy_vs_checked": 211,
+  "code_proofs": {
+   "frontend/js/pages/post-requests.js": {
+    "git_blob": "3cdaf5e83ae410b347ab0eb1dec05b1b60da770e",
+    "lines": {
+     "68": "await acceptRequest"
+    }
+   },
+   "frontend/js/api/requests.api.js": {
+    "git_blob": "89c163994d38be3ddc60977e2401ce2825acc1e0",
+    "lines": {
+     "11": "/accept"
+    }
+   },
+   "backend/app/receive_requests/router.py": {
+    "git_blob": "2f60e9c5825a633794d6a4c075a386b92f808f11",
+    "lines": {
+     "54": "router.patch",
+     "57": "service.accept_request"
+    }
+   },
+   "backend/app/receive_requests/service.py": {
+    "git_blob": "66fde404b2e314ea9fb1b4e0dda00ab66b15bccb",
+    "lines": {
+     "126": "transaction",
+     "127": "lock=True",
+     "132": "set_accepted",
+     "133": "reserved",
+     "134": "handovers_repo.create"
+    }
+   },
+   "frontend/js/pages/handover.js": {
+    "git_blob": "97020a544a9aa9e1e4527871d7cf835cc69d9ab3",
+    "lines": {
+     "181": "finish(completeHandover"
+    }
+   },
+   "frontend/js/api/handovers.api.js": {
+    "git_blob": "97a4b172773642e627c3d8613852e16482c302d6",
+    "lines": {
+     "10": "/complete"
+    }
+   },
+   "backend/app/handovers/router.py": {
+    "git_blob": "bb483303527a9dfc6d7ea4b675b78c6556c4f9c1",
+    "lines": {
+     "47": "router.patch",
+     "50": "service.complete_handover"
+    }
+   },
+   "backend/app/handovers/service.py": {
+    "git_blob": "52c78e63917fc8c0b876ed6bd473d4d1ab1ec0e1",
+    "lines": {
+     "114": "posts_repo.lock",
+     "115": "repository.lock",
+     "121": "accepted",
+     "126": "transaction",
+     "128": "giver_id",
+     "133": "conn.execute",
+     "138": "completed",
+     "139": "given",
+     "140": "reject_all_pending"
+    }
+   },
+   "backend/app/handovers/repository.py": {
+    "git_blob": "d65861278d4eeefbfd80a61a47ee848ad291ba6c",
+    "lines": {
+     "31": "FOR UPDATE"
+    }
+   },
+   "frontend/js/components/header.js": {
+    "git_blob": "81b254497819ec7551a5b76eb4627cdcc63b7b7e",
+    "lines": {
+     "118": "page: 1, limit: 12",
+     "137": "catch(() => {})",
+     "141": "location.href",
+     "167": "30000"
+    }
+   },
+   "frontend/js/api/notifications.js": {
+    "git_blob": "68a8dedcaf934ea99343e3f62dcc9c6806f9fa3d",
+    "lines": {
+     "7": "fetch(",
+     "16": "403",
+     "19": "401",
+     "38": "/notifications?",
+     "42": "PATCH"
+    }
+   },
+   "backend/app/notifications/service.py": {
+    "git_blob": "986fab45cd281ee8e699dfd43a49701dbf615233",
+    "lines": {
+     "45": "query.offset",
+     "47": "paged(",
+     "48": "count_unread",
+     "60": "user_id",
+     "63": "mark_read"
+    }
+   }
+  },
+  "author_details": {
+   "Thái Sơn": {
+    "commits": [
+     [
+      "b5adc3f15e9394e3f9fcc62217c85e34bd1b401a",
+      "2026-12-14T19:38:40+07:00",
+      2
+     ],
+     [
+      "7d7f8cc28f8c2706cb313f2f2cfcf9a51ddad5ec",
+      "2026-12-14T18:08:42+07:00",
+      4
+     ],
+     [
+      "bf9b238a6777cf3522422209c8bafbf403542f0e",
+      "2026-12-14T01:37:16+07:00",
+      2
+     ],
+     [
+      "6d3fb41cb3f63eee1e9c5d584b9a32c62d99399d",
+      "2026-12-14T01:15:44+07:00",
+      37
+     ],
+     [
+      "405671e7a388e0d25ae00a53710ac5ae84179ba2",
+      "2026-12-14T01:09:13+07:00",
+      1
+     ],
+     [
+      "fefd0e1217fcd498dc5265ab02340d53ea9232be",
+      "2026-12-13T22:52:59+07:00",
+      3
+     ],
+     [
+      "3b33a179d2ffb353064108f42b57a1664726fe3f",
+      "2026-12-13T22:52:59+07:00",
+      3
+     ],
+     [
+      "e818fdf8ca758a6db9cf782016f95a3192ad0e90",
+      "2026-11-29T23:18:51+07:00",
+      35
+     ],
+     [
+      "c3de1aa61804980e91aec753595df978be82ee95",
+      "2026-11-29T18:20:40+07:00",
+      3
+     ],
+     [
+      "3634573011f86b78b1f6cebe20e1ba8d98db88f4",
+      "2026-11-15T18:56:33+07:00",
+      2
+     ],
+     [
+      "17c369715574b0fc82bc46395d2413fa52ff58ca",
+      "2026-11-15T18:56:33+07:00",
+      35
+     ],
+     [
+      "8fb159b5712b40a8c9c2a654742d04e5020a54f7",
+      "2026-11-15T18:56:33+07:00",
+      4
+     ]
+    ],
+    "paths": [
+     ".gitattributes",
+     ".gitignore",
+     "README.md",
+     "backend/.env.example",
+     "backend/README.md",
+     "backend/app/__init__.py",
+     "backend/app/auth/__init__.py",
+     "backend/app/auth/dependencies.py",
+     "backend/app/auth/router.py",
+     "backend/app/auth/schemas.py",
+     "backend/app/auth/service.py",
+     "backend/app/categories/__init__.py",
+     "backend/app/categories/repository.py",
+     "backend/app/categories/router.py",
+     "backend/app/categories/schemas.py",
+     "backend/app/core/__init__.py",
+     "backend/app/core/config.py",
+     "backend/app/core/db.py",
+     "backend/app/core/errors.py",
+     "backend/app/core/schemas.py",
+     "backend/app/core/security.py",
+     "backend/app/handovers/__init__.py",
+     "backend/app/handovers/repository.py",
+     "backend/app/handovers/router.py",
+     "backend/app/handovers/schemas.py",
+     "backend/app/handovers/service.py",
+     "backend/app/main.py",
+     "backend/app/posts/__init__.py",
+     "backend/app/posts/repository.py",
+     "backend/app/posts/router.py",
+     "backend/app/posts/schemas.py",
+     "backend/app/posts/service.py",
+     "backend/app/receive_requests/__init__.py",
+     "backend/app/receive_requests/repository.py",
+     "backend/app/receive_requests/router.py",
+     "backend/app/receive_requests/schemas.py",
+     "backend/app/receive_requests/service.py",
+     "backend/app/users/__init__.py",
+     "backend/app/users/repository.py",
+     "backend/app/users/router.py",
+     "backend/app/users/schemas.py",
+     "backend/app/users/service.py",
+     "backend/requirements.txt",
+     "backend/scripts/__init__.py",
+     "backend/scripts/seed_demo.py",
+     "backend/tests/__init__.py",
+     "backend/tests/conftest.py",
+     "backend/tests/test_api.py",
+     "backend/tests/test_auth_token.py",
+     "backend/tests/test_docs.py",
+     "backend/tests/test_notification_time.py",
+     "backend/tests/test_seed.py",
+     "backend/tests/test_sprint2.py",
+     "database/README.md",
+     "database/init.sql",
+     "database/migrations/sprint2.sql",
+     "database/schema.sql",
+     "database/seed.sql",
+     "docs/api-sprint2.md",
+     "docs/design_pattern/README.md",
+     "docs/design_pattern/design_pattern_nhom8.xlsx",
+     "frontend/js/api/notifications.js",
+     "start.bat",
+     "start.sh",
+     "tests/README.md",
+     "tests/cases/01-ui-test-cases.md",
+     "tests/cases/02-system-test-cases.md",
+     "tests/cases/03-integration-test-cases.md",
+     "tests/report/01-bug-report.md",
+     "tests/report/02-system-test-results.md",
+     "tests/report/03-ui-test-results.md",
+     "tests/report/04-automated-suites.md",
+     "tests/report/05-regression-checklist.md",
+     "tests/report/README.md",
+     "tests/report/checklist9_nhom8.xlsx",
+     "tests/report/evidence/BUG-02-pytest-truoc-va-sau-khi-sua.log",
+     "tests/report/evidence/frontend-test-run.log",
+     "tests/report/evidence/pytest-run.log",
+     "tests/report/evidence/system-test-run.log",
+     "tests/report/evidence/ui-regression-run.log",
+     "tests/report/evidence/ui-scripts/README.md",
+     "tests/report/evidence/ui-scripts/make_admin.py",
+     "tests/report/evidence/ui-scripts/make_token.py",
+     "tests/report/evidence/ui-scripts/serve_isolated.py",
+     "tests/report/evidence/ui-scripts/ui_bug03.mjs",
+     "tests/report/evidence/ui-scripts/ui_more.mjs",
+     "tests/report/evidence/ui-scripts/ui_run.mjs",
+     "tests/report/evidence/ui/UI-APR-01-chap-nhan-sau-khi-sua.jpg",
+     "tests/report/evidence/ui/UI-APR-02-tu-choi-kem-ly-do.jpg",
+     "tests/report/evidence/ui/UI-CMN-03-sau-khi-sua-BUG-03.jpg",
+     "tests/report/evidence/ui/UI-CMN-03-truoc-khi-sua-BUG-03.jpg",
+     "tests/report/evidence/ui/UI-CMN-05-dien-thoai-sau-khi-sua.jpg",
+     "tests/report/evidence/ui/UI-HO-01-luu-thong-tin-ban-giao.jpg",
+     "tests/report/evidence/ui/UI-HO-02-huy-ban-giao-so-tang-ngay.jpg",
+     "tests/report/evidence/ui/UI-HO-04-sau-khi-sua-BUG-01.jpg",
+     "tests/report/evidence/ui/UI-HO-05-lich-su-sau-khi-sua.jpg",
+     "tests/report/evidence/ui/UI-NOTI-01-chuong-sau-khi-sua.jpg",
+     "tests/report/evidence/ui/UI-NOTI-02-du-loai-thong-bao-sau-khi-sua.jpg",
+     "tests/report/evidence/ui/UI-NOTI-03-sau-khi-sua-BUG-02.jpg",
+     "tests/report/evidence/ui/UI-NOTI-03-trang-ban-giao-gio-dung.jpg",
+     "tests/report/evidence/ui/UI-NOTI-03-truoc-khi-sua-BUG-02.jpg",
+     "tests/report/evidence/ui/UI-RVW-01-gui-danh-gia-so-giam-ngay.jpg",
+     "tests/system/cases_sprint1.py",
+     "tests/system/cases_sprint3.py"
+    ],
+    "areas": {
+     "docs": 2,
+     "tests": 5,
+     "frontend": 1,
+     "backend": 4,
+     "root": 4,
+     "database": 2
+    }
+   },
+   "tuanpham8c12-droid": {
+    "commits": [
+     [
+      "82971171839f65f4cdb093c84d24fe4af729dc92",
+      "2026-12-14T17:43:26+07:00",
+      1
+     ]
+    ],
+    "paths": [
+     "Slide Hệ Thống Chia Sẻ & Trao Tặng Đồ Cũ - SE Nhóm 8.pdf"
+    ],
+    "areas": {
+     "root": 1
+    }
+   },
+   "Hoàng Huy": {
+    "commits": [
+     [
+      "a93b0edb8259510ae9c42410f80c16b14abefc0c",
+      "2026-12-13T22:45:07+07:00",
+      3
+     ]
+    ],
+    "paths": [
+     "frontend/js/components/header.js",
+     "frontend/js/components/review-dialog.js",
+     "frontend/js/pages/handover.js"
+    ],
+    "areas": {
+     "frontend": 1
+    }
+   },
+   "Le Khanh Ngoc": {
+    "commits": [
+     [
+      "19fe293464d4e501a6f4501521c49d309e87c913",
+      "2026-12-13T13:19:17+07:00",
+      1
+     ],
+     [
+      "27dae16e62084d8c68ef43b139219534762cb36b",
+      "2026-12-12T22:15:16+07:00",
+      1
+     ],
+     [
+      "185079c9b02712880fef20b936732c9a4b13892d",
+      "2026-12-12T22:14:57+07:00",
+      1
+     ],
+     [
+      "7fa23bd4495a44c335a6aa8baa51878671628407",
+      "2026-12-12T22:14:51+07:00",
+      1
+     ],
+     [
+      "e8850eed2c3d76d2d13b084bfb098a5875a943a8",
+      "2026-12-12T22:14:26+07:00",
+      1
+     ],
+     [
+      "14e1364b2a50e9d073e3bee2a5bf2b5c0b450ffb",
+      "2026-12-12T22:14:14+07:00",
+      20
+     ],
+     [
+      "fae56d79f3e243c4ff4971bce0e205d33bb06046",
+      "2026-12-12T22:14:09+07:00",
+      2
+     ],
+     [
+      "357d7b700900676062f98ffe22e891fd4a67bfbb",
+      "2026-12-12T22:14:03+07:00",
+      1
+     ],
+     [
+      "51ca6042d7e876dd31cf8dfb28ff22ce10cdcd2c",
+      "2026-12-12T22:13:55+07:00",
+      1
+     ],
+     [
+      "6068ead45d328fb12dcbeb346a6c89103ddc0996",
+      "2026-12-12T22:13:43+07:00",
+      1
+     ],
+     [
+      "3b768d453a3aa8490c3c795bb95868aec174abf2",
+      "2026-12-12T22:13:34+07:00",
+      1
+     ],
+     [
+      "137c3fbc4ffdb6d909ea06912db0f1eebba4b459",
+      "2026-12-12T22:13:24+07:00",
+      2
+     ],
+     [
+      "945ec35dbdd6de087a705f3a8e33e9e32b38ca0a",
+      "2026-12-12T22:13:17+07:00",
+      1
+     ],
+     [
+      "c8ae7c3948c72e4108ba56936ed1a668b6dbcb5c",
+      "2026-12-12T22:13:09+07:00",
+      1
+     ],
+     [
+      "90662fb93a924e866caf98734921aaf2fe4a7ab7",
+      "2026-12-12T22:13:02+07:00",
+      1
+     ],
+     [
+      "9da83aec87cdade144dfead1e039f3aa496ecc21",
+      "2026-12-12T22:11:22+07:00",
+      1
+     ],
+     [
+      "604a9cb084b06c2ae115858b91309bb94d64836c",
+      "2026-12-12T22:11:19+07:00",
+      1
+     ],
+     [
+      "7e6f392f3c411caef39be46d9c0a7b796373dde7",
+      "2026-12-10T19:45:58+07:00",
+      2
+     ],
+     [
+      "f1fc6da8307aef25a5fe773026b3709d04031c0f",
+      "2026-12-10T17:13:16+07:00",
+      5
+     ],
+     [
+      "457ce17a74b7252db0495a090e649e256196d52e",
+      "2026-12-10T17:13:02+07:00",
+      5
+     ],
+     [
+      "235ed5f6aec79e01e636d24b209b66b53fe2fe6f",
+      "2026-12-10T14:40:44+07:00",
+      5
+     ],
+     [
+      "73c8aaa2c4072e30da3b0d5229b0141fba1f2b0d",
+      "2026-12-10T14:35:58+07:00",
+      7
+     ],
+     [
+      "7f61eb8066cdde1c3995c1e7066345bf2f06634d",
+      "2026-12-10T14:35:44+07:00",
+      6
+     ],
+     [
+      "906cb103d2c2a7b864c7c9be0c2b4746bcb5512e",
+      "2026-12-10T10:49:19+07:00",
+      7
+     ],
+     [
+      "1527b49eeb429d96ee99d75e59a6f9c22370b67e",
+      "2026-12-10T10:35:58+07:00",
+      6
+     ],
+     [
+      "13150a184263462cd4406ce52785b9ce1b720e80",
+      "2026-12-10T10:32:27+07:00",
+      1
+     ],
+     [
+      "6e41cb1fcc6f4320600c2466d55461a9dc3f4346",
+      "2026-12-10T10:27:33+07:00",
+      1
+     ],
+     [
+      "22e2746c8ab62ddcba4859808f33e12569c28ac9",
+      "2026-12-10T10:07:11+07:00",
+      2
+     ],
+     [
+      "ea07ad32e626eb8178e60231a8a6ef800b4f4011",
+      "2026-12-10T10:02:05+07:00",
+      1
+     ],
+     [
+      "6767d4c4839bbf3d87ae99d0527b23b80eb908ad",
+      "2026-12-10T09:53:34+07:00",
+      1
+     ],
+     [
+      "a93e49ad60c369a91d1e2b66abfefa51af15efa9",
+      "2026-12-10T09:48:39+07:00",
+      3
+     ]
+    ],
+    "paths": [
+     "README.md",
+     "backend/README.md",
+     "backend/app/core/errors.py",
+     "backend/app/main.py",
+     "backend/app/reviews/__init__.py",
+     "backend/app/reviews/repository.py",
+     "backend/app/reviews/router.py",
+     "backend/app/reviews/schemas.py",
+     "backend/app/reviews/service.py",
+     "backend/tests/test_docs.py",
+     "backend/tests/test_reviews.py",
+     "database/README.md",
+     "database/init.sql",
+     "database/migrations/sprint3_reviews.sql",
+     "database/schema.sql",
+     "docs/api-sprint3-reviews.md",
+     "frontend/css/base.css",
+     "frontend/css/reviews.css",
+     "frontend/js/api/reviews.api.js",
+     "frontend/js/components/handover-review.js",
+     "frontend/js/components/header.js",
+     "frontend/js/components/pending-reviews.js",
+     "frontend/js/components/review-card.js",
+     "frontend/js/components/review-dialog.js",
+     "frontend/js/components/sent-reviews.js",
+     "frontend/js/config.js",
+     "frontend/js/pages/handover.js",
+     "frontend/js/pages/history.js",
+     "frontend/js/pages/post-requests.js",
+     "frontend/js/pages/profile.js",
+     "frontend/js/pages/user.js",
+     "frontend/js/utils/local-paged-list.js",
+     "frontend/pages/handover.html",
+     "frontend/pages/history.html",
+     "frontend/pages/profile.html",
+     "frontend/pages/user.html",
+     "frontend/posts/posts.css",
+     "frontend/posts/posts.js",
+     "tests/README.md",
+     "tests/cases/01-ui-test-cases.md",
+     "tests/cases/02-system-test-cases.md",
+     "tests/cases/03-integration-test-cases.md",
+     "tests/data/README.md",
+     "tests/report/01-bug-report.md",
+     "tests/report/02-system-test-results.md",
+     "tests/report/03-ui-test-results.md",
+     "tests/report/04-automated-suites.md",
+     "tests/report/05-regression-checklist.md",
+     "tests/report/README.md",
+     "tests/report/evidence/system-test-run.log",
+     "tests/report/evidence/ui/UI-ADM-02-quan-ly-nguoi-dung.jpg",
+     "tests/report/evidence/ui/UI-ADM-03-khong-an-bai-dang-ban-giao.jpg",
+     "tests/report/evidence/ui/UI-APR-01-chap-nhan-mo-trang-ban-giao.jpg",
+     "tests/report/evidence/ui/UI-AUTH-03-sai-mat-khau.jpg",
+     "tests/report/evidence/ui/UI-AUTH-04-dang-nhap-quay-lai-trang-truoc.jpg",
+     "tests/report/evidence/ui/UI-AUTH-06-tai-khoan-bi-khoa.jpg",
+     "tests/report/evidence/ui/UI-CMN-05-giao-dien-dien-thoai.jpg",
+     "tests/report/evidence/ui/UI-HO-03-hoan-thanh-ban-giao-BUG-01.jpg",
+     "tests/report/evidence/ui/UI-HO-05-lich-su-va-cho-danh-gia.jpg",
+     "tests/report/evidence/ui/UI-NOTI-01-chuong-thong-bao.jpg",
+     "tests/report/evidence/ui/UI-NOTI-02-danh-sach-thong-bao.jpg",
+     "tests/report/evidence/ui/UI-POST-01-trang-chu.jpg",
+     "tests/report/evidence/ui/UI-POST-02-tim-va-loc.jpg",
+     "tests/report/evidence/ui/UI-POST-04-chi-tiet-khi-la-khach.jpg",
+     "tests/report/evidence/ui/UI-POST-07-the-html-hien-dang-chu.jpg",
+     "tests/report/evidence/ui/UI-REQ-01-gui-yeu-cau.jpg",
+     "tests/report/evidence/ui/UI-REQ-03-yeu-cau-da-gui.jpg",
+     "tests/report/evidence/ui/UI-RVW-01-hop-thoai-danh-gia.jpg",
+     "tests/report/evidence/ui/UI-RVW-02-ho-so-cong-khai.jpg",
+     "tests/system/cases_integration.py",
+     "tests/system/cases_sprint1.py",
+     "tests/system/cases_sprint2.py",
+     "tests/system/cases_sprint3.py",
+     "tests/system/framework.py",
+     "tests/system/run_system_tests.py"
+    ],
+    "areas": {
+     "tests": 17,
+     "docs": 2,
+     "frontend": 7,
+     "database": 1,
+     "backend": 7,
+     "root": 1
+    }
+   },
+   "Johnluyf": {
+    "commits": [
+     [
+      "84f65a5d8062b1400d5e9a15416728ef52e10210",
+      "2026-12-12T13:50:16+07:00",
+      17
+     ],
+     [
+      "ea33588ebc4caa60a21124710a5821644e25930a",
+      "2026-11-13T12:40:38+07:00",
+      4
+     ]
+    ],
+    "paths": [
+     "database/README.md",
+     "database/init.sql",
+     "database/schema.sql",
+     "database/seed.sql",
+     "docs/UML_diagrams/01-use-case-diagram.drawio",
+     "docs/UML_diagrams/02-activity-diagram.drawio",
+     "docs/UML_diagrams/03-class-diagram.drawio",
+     "docs/UML_diagrams/04-sequence-diagram.drawio",
+     "docs/UML_diagrams/05-component-diagram.drawio",
+     "docs/UML_diagrams/06-deployment-diagram.drawio",
+     "docs/UML_diagrams/images/01-use-case-diagram.png",
+     "docs/UML_diagrams/images/02-activity-diagram.png",
+     "docs/UML_diagrams/images/03-class-diagram.png",
+     "docs/UML_diagrams/images/04A-sequence-diagram.png",
+     "docs/UML_diagrams/images/04B-sequence-diagram.png",
+     "docs/UML_diagrams/images/04C-sequence-diagram.png",
+     "docs/UML_diagrams/images/05-component-diagram.png",
+     "docs/UML_diagrams/images/06-deployment-diagram.png",
+     "docs/database_ERD/07-database-erd.drawio",
+     "docs/database_ERD/07-database-erd.png",
+     "docs/database_ERD/data-design.md"
+    ],
+    "areas": {
+     "docs": 1,
+     "database": 1
+    }
+   },
+   "Nguyễn Việt Dũng": {
+    "commits": [
+     [
+      "31c457ba620506e9d9a25ff41899508d51d066f1",
+      "2026-12-11T20:10:55+07:00",
+      2
+     ],
+     [
+      "e530da90e9301535dcc34c36f812e94e1318e2d5",
+      "2026-12-11T19:59:45+07:00",
+      1
+     ],
+     [
+      "a6427d36a8f929708a0f2c349c1dad507e562c48",
+      "2026-12-11T19:58:29+07:00",
+      3
+     ],
+     [
+      "ab9aee7ae7b83f660c64ff93e47c3f49ad70f3e6",
+      "2026-12-11T19:54:45+07:00",
+      9
+     ],
+     [
+      "12e518e252fc0d7abe924bd5b7ee75ed4f23bc96",
+      "2026-12-09T10:22:47+07:00",
+      16
+     ],
+     [
+      "01d7fb1435920597fddaa5d5937608ad6a49adf4",
+      "2026-12-09T10:22:47+07:00",
+      5
+     ],
+     [
+      "13869a1cc751d1ac991b733d98d2b86eefb95b81",
+      "2026-12-09T10:22:47+07:00",
+      8
+     ],
+     [
+      "54a6082bebc9efa11aaee0f311369ae763f4fd5a",
+      "2026-12-09T10:22:47+07:00",
+      9
+     ],
+     [
+      "eea325aac7089e391a5a2952081f6562c2674119",
+      "2026-12-09T10:22:47+07:00",
+      2
+     ],
+     [
+      "54cc9abf1b2a8ec645b275f39ef8e4fb5d7781b7",
+      "2026-12-09T10:22:47+07:00",
+      4
+     ],
+     [
+      "a882cb43b788edb2409128ae701ebca0e7e89720",
+      "2026-11-16T20:34:16+07:00",
+      1
+     ],
+     [
+      "0aa040e16b1b395dfb92bb38ecf4d9546d303968",
+      "2026-11-12T16:27:36+07:00",
+      1
+     ],
+     [
+      "570f20792698f9c9a8d868faa62208381a8df659",
+      "2026-11-12T16:27:36+07:00",
+      8
+     ],
+     [
+      "9dd26ea6c7a1a5e4a724adf317194a032cae76d1",
+      "2026-11-12T16:27:36+07:00",
+      3
+     ],
+     [
+      "202222f6562f9aea3702512c4417ad3c0e6e4a75",
+      "2026-11-12T16:27:36+07:00",
+      7
+     ]
+    ],
+    "paths": [
+     ".github/workflows/ci.yml",
+     "README.md",
+     "backend/README.md",
+     "backend/app/admin/__init__.py",
+     "backend/app/admin/repository.py",
+     "backend/app/admin/router.py",
+     "backend/app/admin/schemas.py",
+     "backend/app/admin/service.py",
+     "backend/app/auth/dependencies.py",
+     "backend/app/auth/service.py",
+     "backend/app/core/errors.py",
+     "backend/app/handovers/service.py",
+     "backend/app/main.py",
+     "backend/app/notifications/router.py",
+     "backend/app/notifications/schemas.py",
+     "backend/app/posts/repository.py",
+     "backend/app/receive_requests/repository.py",
+     "backend/app/receive_requests/service.py",
+     "backend/app/users/repository.py",
+     "backend/tests/test_admin.py",
+     "backend/tests/test_sprint2.py",
+     "database/README.md",
+     "database/init.sql",
+     "database/migrations/sprint3.sql",
+     "database/schema.sql",
+     "docs/increment/README.md",
+     "docs/increment/database-and-accounts.md",
+     "docs/increment/demo.md",
+     "docs/increment/deploy-environment.md",
+     "docs/increment/deployment-guide.md",
+     "docs/increment/source-and-build.md",
+     "docs/increment/traceability-matrix.md",
+     "frontend/README.md",
+     "frontend/css/admin.css",
+     "frontend/css/auth.css",
+     "frontend/css/base.css",
+     "frontend/index.html",
+     "frontend/js/api/admin.api.js",
+     "frontend/js/api/auth.api.js",
+     "frontend/js/api/client.js",
+     "frontend/js/api/mock.js",
+     "frontend/js/api/notifications.js",
+     "frontend/js/components/admin-page.js",
+     "frontend/js/components/header.js",
+     "frontend/js/config.js",
+     "frontend/js/pages/admin-categories.js",
+     "frontend/js/pages/admin-posts.js",
+     "frontend/js/pages/admin-reviews.js",
+     "frontend/js/pages/admin-users.js",
+     "frontend/js/pages/handover.js",
+     "frontend/js/pages/login.js",
+     "frontend/js/pages/profile.js",
+     "frontend/js/pages/register.js",
+     "frontend/js/utils/auth-guard.js",
+     "frontend/js/utils/filtered-list.js",
+     "frontend/js/utils/form.js",
+     "frontend/js/utils/labels.js",
+     "frontend/js/utils/storage.js",
+     "frontend/js/utils/validators.js",
+     "frontend/pages/admin-categories.html",
+     "frontend/pages/admin-posts.html",
+     "frontend/pages/admin-reviews.html",
+     "frontend/pages/admin-users.html",
+     "frontend/pages/login.html",
+     "frontend/pages/profile.html",
+     "frontend/pages/register.html"
+    ],
+    "areas": {
+     "docs": 3,
+     "root": 2,
+     ".github": 1,
+     "frontend": 7,
+     "backend": 3,
+     "database": 1
+    }
+   },
+   "Binh Ngo": {
+    "commits": [
+     [
+      "c31de31aab5e66969f34539ef4f352dad73395f3",
+      "2026-12-09T05:15:04+07:00",
+      12
+     ]
+    ],
+    "paths": [
+     "backend/app/handovers/service.py",
+     "backend/app/main.py",
+     "backend/app/notifications/__init__.py",
+     "backend/app/notifications/repository.py",
+     "backend/app/notifications/router.py",
+     "backend/app/notifications/schemas.py",
+     "backend/app/notifications/service.py",
+     "backend/app/posts/repository.py",
+     "backend/app/receive_requests/service.py",
+     "database/migrations/sprint3.sql",
+     "frontend/js/api/notifications.js",
+     "frontend/js/components/header.js"
+    ],
+    "areas": {
+     "database": 1,
+     "frontend": 1,
+     "backend": 1
+    }
+   },
+   "Littlecloud7": {
+    "commits": [
+     [
+      "b65df0e46ce2e20c2e6b9dc7d0e5d8babc1af68e",
+      "2026-12-08T21:20:09+07:00",
+      1
+     ],
+     [
+      "8d41cd6243d39b1f306209af2f88551f4e43fb28",
+      "2026-11-29T19:14:05+07:00",
+      7
+     ],
+     [
+      "d5f56e0bc55083e278700784fd6f24a6364a5848",
+      "2026-11-29T19:00:58+07:00",
+      6
+     ],
+     [
+      "b4313f4a1e878ef4a7a8212dda60777c2ec2f118",
+      "2026-11-29T18:24:23+07:00",
+      1
+     ],
+     [
+      "2bd16c6b4d4114b136f4858ba16345456fa03e34",
+      "2026-11-29T18:24:22+07:00",
+      33
+     ],
+     [
+      "3b5e0a83e764a511fd7c1770902fc2b2b961376f",
+      "2026-11-13T15:55:58+07:00",
+      17
+     ],
+     [
+      "bda0983b737993cf100ba8cd157596743f578c3a",
+      "2026-11-13T15:43:33+07:00",
+      21
+     ]
+    ],
+    "paths": [
+     ".vscode/tasks.json",
+     "apispec.md",
+     "frontend/README.md",
+     "frontend/css/auth.css",
+     "frontend/css/base.css",
+     "frontend/css/flow.css",
+     "frontend/index.html",
+     "frontend/js/api/client.js",
+     "frontend/js/api/handovers.api.js",
+     "frontend/js/api/me.api.js",
+     "frontend/js/api/mock.js",
+     "frontend/js/api/requests.api.js",
+     "frontend/js/components/header.js",
+     "frontend/js/components/my-posts-list.js",
+     "frontend/js/components/profile-editor.js",
+     "frontend/js/config.js",
+     "frontend/js/pages/handover.js",
+     "frontend/js/pages/history.js",
+     "frontend/js/pages/my-posts.js",
+     "frontend/js/pages/my-requests.js",
+     "frontend/js/pages/post-requests.js",
+     "frontend/js/pages/profile.js",
+     "frontend/js/utils/handover-form.js",
+     "frontend/js/utils/labels.js",
+     "frontend/js/utils/paged-list.js",
+     "frontend/js/utils/profile-form.js",
+     "frontend/js/utils/query.js",
+     "frontend/js/utils/storage.js",
+     "frontend/js/utils/ui.js",
+     "frontend/package.json",
+     "frontend/pages/handover.html",
+     "frontend/pages/history.html",
+     "frontend/pages/my-posts.html",
+     "frontend/pages/my-requests.html",
+     "frontend/pages/post-requests.html",
+     "frontend/pages/profile.html",
+     "frontend/posts/README.md",
+     "frontend/posts/assets/bicycle.jpg",
+     "frontend/posts/assets/books.jpg",
+     "frontend/posts/assets/chair.jpg",
+     "frontend/posts/assets/desk.jpg",
+     "frontend/posts/assets/favicon.svg",
+     "frontend/posts/assets/jacket.jpg",
+     "frontend/posts/assets/lamp.jpg",
+     "frontend/posts/assets/mouse.jpg",
+     "frontend/posts/assets/plant.jpg",
+     "frontend/posts/filters.js",
+     "frontend/posts/posts.api.js",
+     "frontend/posts/posts.css",
+     "frontend/posts/posts.js",
+     "frontend/posts/posts.mock.js",
+     "frontend/posts/request-panel.js",
+     "frontend/posts/tests/api-contract.test.mjs",
+     "frontend/posts/validators.js",
+     "start.sh"
+    ],
+    "areas": {
+     "root": 3,
+     "frontend": 5,
+     ".vscode": 1
+    }
+   },
+   "Bình Ngô": {
+    "commits": [
+     [
+      "0368febaf96faf5ff79030ac38180d681894c38c",
+      "2026-11-14T08:35:06Z",
+      1
+     ]
+    ],
+    "paths": [
+     "frontend/js/config.js"
+    ],
+    "areas": {
+     "frontend": 1
+    }
+   },
+   "DevVoid-echo": {
+    "commits": [
+     [
+      "7f791f76a373096e3245ee36614a5eca9efca8db",
+      "2026-10-30T13:29:53+07:00",
+      1
+     ]
+    ],
+    "paths": [
+     "README.md"
+    ],
+    "areas": {
+     "root": 1
+    }
+   }
+  },
+  "ci": {
+   "jobs": [
+    "pytest",
+    "npm run test:posts"
+   ],
+   "system_as_job": false,
+   "test_entrypoint": "tests/system/run_system_tests.py"
+  }
+ },
+ "health": {
+  "46568": {
+   "at": "2026-12-27T12:11:51+07:00",
+   "status": 200,
+   "path": "/api/health",
+   "bytes": 118
+  },
+  "46569": {
+   "at": "2026-12-27T12:11:51+07:00",
+   "status": 200,
+   "path": "/api/health",
+   "bytes": 31
+  },
+  "46570": {
+   "at": "2026-12-27T12:11:51+07:00",
+   "status": 200,
+   "path": "/index.html",
+   "bytes": 9910
+  },
+  "46571": {
+   "at": "2026-12-27T12:11:51+07:00",
+   "status": 200,
+   "path": "/api/health",
+   "bytes": 31
+  },
+  "46572": {
+   "at": "2026-12-27T12:11:51+07:00",
+   "status": 200,
+   "path": "/index.html",
+   "bytes": 9975
+  }
+ }
+}

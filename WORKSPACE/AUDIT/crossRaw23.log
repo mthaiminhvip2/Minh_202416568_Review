@@ -1,0 +1,10 @@
+Identity, 4 inputs and 3 final files match.
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\handover_check_202416568.py", line 140, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\handover_check_202416568.py", line 66, in main
+    im.verify()
+  File "C:\Users\ADMIN\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\PIL\PngImagePlugin.py", line 877, in verify
+    raise RuntimeError(msg)
+RuntimeError: verify must be called directly after open

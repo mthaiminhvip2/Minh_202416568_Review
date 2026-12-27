@@ -1,0 +1,42 @@
+@startuml UC22_DoiSoatTienCOD
+title UC22: Đối soát tiền thu hộ COD - Chống Double-Spending (F05)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Shipper|
+start
+:Chọn các đơn DELIVERED có tiền COD để tạo phiên nộp tiền;
+
+|Hệ thống (Application)|
+if (Số lượng đơn <= 100 (MAX_SETTLEMENT_BATCH_SIZE)?) then (Vượt 100 đơn)
+  :Từ chối phiên nộp quá giới hạn;
+  stop
+endif
+
+|Cơ sở dữ liệu|
+:Kiểm tra từng đơn: đúng shipperId, trạng thái DELIVERED, codAmount > 0;
+:Kiểm tra hasOrdersInActiveSettlement (đã nằm trong phiên PENDING/CONFIRMED chưa);
+
+|Hệ thống (Application)|
+if (Có đơn đã thuộc phiên PENDING/CONFIRMED hoặc không hợp lệ?) then (Vi phạm)
+  :Từ chối tạo phiên (Chống COD Double-Spending);
+  |Shipper|
+  stop
+else (Hợp lệ)
+  :Tính tổng tiền nộp totalCodAmount;
+  |Cơ sở dữ liệu (ACID Transaction)|
+  :Tạo CODSettlement (status = PENDING) & các CODSettlementDetail;
+  |Quản lý trạm (HUB_MANAGER / ADMIN)|
+  :Kiểm tra tiền mặt thực tế & xem chi tiết phiên nộp PENDING;
+  if (Quyết định duyệt?) then (Xác nhận)
+    |Cơ sở dữ liệu|
+    :Cập nhật trạng thái phiên -> CONFIRMED & lưu managerId;
+  else (Từ chối)
+    |Cơ sở dữ liệu|
+    :Cập nhật trạng thái phiên -> REJECTED & lưu managerId (giải phóng đơn);
+  endif
+  |Hệ thống (Application)|
+  :Thông báo kết quả đối soát COD;
+  stop
+endif
+@enduml

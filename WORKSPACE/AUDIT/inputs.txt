@@ -1,0 +1,228 @@
+SE_02 – Ba sản phẩm review cá nhân
+Nhập môn Công nghệ phần mềm   –   IT3180, lớp 172880, học kỳ 20261Bản 4 ngày 27/12/2026. Áp dụng cho đúng một sinh viên trong mỗi dự án.
+1. Xác định sinh viên của dự án hiện tại
+Đọc tệp MD cá nhân trước. Đối chiếu REVIEWER_FULL_NAME với tên thư mục C:\Projects\<Họ tên>, bảng phân công và sheet “Định danh”. Chỉ làm nhóm UR và nhóm DR trên cùng dòng. MD quy định nghiệp vụ và đầu ra của luồng này.
+Tên thư mục dự án
+MSSV
+User (UR)
+Dev (DR)
+Ô nguồn
+Nguyễn Danh Tiến Nam
+202416575
+SE_14
+SE_09
+A12
+Trần Thái Minh
+202416568
+SE_15
+SE_08
+A13
+Trang Công Chẩn
+202416431
+SE_16
+SE_07
+A14
+Cách đối chiếu. Tìm MSSV trong “Phân công review”, cột B. So tên ở E, nhóm UR ở G và DR ở H với ô nguồn trong sheet “Định danh” của mẫu RR.
+FINAL_OUTPUT chứa đúng 3 tệp gồm một Review Record (RR) Excel đủ 7 sheet, một báo cáo User Review (.md) và một báo cáo Developer Review (.md). Sinh viên nộp cho cô một liên kết RR theo mục 3. Tên ba tệp ghi trong MD cá nhân.
+2. Hạn nộp cá nhân và lịch tham dự
+Thời điểm năm 2026
+Ai thực hiện và việc phải làm
+23h59 ngày 27/12
+Mỗi người nộp một link Google Sheets cá nhân qua biểu mẫu RR. Quá hạn, form đóng và sinh viên mất quyền trình bày review.
+Sáng 29/12
+Có mặt từ 06h30 theo thông báo. Lịch bảo vệ ghi điểm danh 06h40–06h44. Kiểm tra form ngay khi mở và hoàn tất trước 06h45.
+Cả 4 tiết sáng 29/12
+Dự từ đầu đến cuối phần giới thiệu và demo của tất cả các nhóm. Cuối buổi, từng người bình chọn cho mọi nhóm trừ SE_02.
+Chiều 29/12, tối 29/12 và tối 30/12
+Mỗi người chỉ dự 2 khung giờ ứng với 2 nhóm ở mục 1. Tra sheet “Lịch bảo vệ” để xác định giờ cụ thể.
+Tất cả các phiên đều trực tuyến trên Teams. Vào trước giờ bảo vệ dự kiến ít nhất 15 phút. Kiểm tra mạng, mic và camera. Có thể dùng thêm điện thoại khi thiết bị gặp sự cố. Vắng mặt ở phiên bắt buộc sẽ mất điểm.
+Phạm vi làm việc. Chỉ đọc INPUT. Lưu bản làm việc tại WORKSPACE. Mục 8 và 9 quy định cách kiểm tra trước khi bàn giao. Lịch của từng người ghi trong MD.
+3. Bản RR dành cho giảng viên
+Hướng dẫn review bài tập lớn của giảng viên
+https://docs.google.com/document/d/1Th31pCUD_C3ojJhbYKCHD8w8RVzZA4KC/edit
+Mẫu Google Sheets dùng để tạo Review Record cá nhân
+https://docs.google.com/spreadsheets/d/1dColpzZAImzJr6DfYBqeHf_qmDTK0fMxehGuweaL5bc/edit?gid=2043771844#gid=2043771844
+Biểu mẫu nộp Review Record cá nhân
+https://forms.gle/f8joJx8zz4R5QKXH9
+3.1. Chọn đúng một tên theo MSSV ở mục 1
+Dùng tên ở dòng đã chọn cho bản Google Sheets trong thư mục Drive của SE_02. Thêm đuôi .xlsx cho bản Excel. Chọn đúng sinh viên tại UR - Review Record!B2 và kiểm tra định danh tự điền trên các sheet còn lại.
+Người nộp
+Tên bảng tính cá nhân
+Kiểm tra tiêu đề UR và DR
+Nam
+IT3180 172880 – RR - 202416575
+SE_14 và SE_09
+Minh
+IT3180 172880 – RR - 202416568
+SE_15 và SE_08
+Chẩn
+IT3180 172880 – RR - 202416431
+SE_16 và SE_07
+Dùng bản sao mẫu của sinh viên hiện tại. Nếu đã có bản đúng MSSV, kiểm tra và tiếp tục trên bản đó. Chỉ điền vào ô nhập theo mục 6. Giữ nguyên công thức, danh sách lựa chọn và sheet “Định danh”.
+Đồng bộ hai bản RR. Mở lại Google Sheets và Excel, đối chiếu định danh, mã lỗi, kết quả và liên kết. Lưu Excel cùng hai báo cáo trong FINAL_OUTPUT. Trả liên kết Google Sheets trong cuộc trò chuyện.
+3.2. Kiểm tra trước khi sinh viên gửi biểu mẫu
+Agent kiểm tra MSSV, hai nhóm, đủ 7 sheet và cột K của từng sheet Findings. Thay dữ liệu ví dụ bằng kết quả đã kiểm chứng. Xử lý các liên kết theo mục 8.
+Agent cấp quyền xem Google Sheets cho giangvth@soict.hust.edu.vn và trả lại liên kết của bản cá nhân. Không dùng liên kết mẫu, tệp .xlsx hoặc đường dẫn cục bộ để điền vào biểu mẫu.
+Sinh viên gửi biểu mẫu bằng tài khoản của mình. Xác nhận email, chọn MSSV, dán link Google Sheets, nhấn Gửi và lưu xác nhận trước 23h59 ngày 27/12/2026. Hai báo cáo Markdown phục vụ đối chiếu và tập phản biện.
+Khi thiếu quyền ghi trên Drive, lưu đủ ba bản cục bộ với trạng thái thực tế và báo rõ phần chưa đồng bộ. Không khai đã gửi biểu mẫu khi chưa có xác nhận.
+4. User Reviewer (UR) – nghiệm thu sản phẩm
+Chỉ nghiệm thu nhóm ở cột UR. Xác minh bản nộp V2 theo MD. Dùng V1 để truy vết lịch sử. Chạy bản triển khai đã xác minh hoặc chạy cục bộ, giữ nguyên mã UR.
+Chọn nghiệp vụ cốt lõi trong checklist. Không chọn chức năng phổ dụng, đơn giản như đăng nhập hoặc đăng xuất. Dùng các tài liệu liên quan đến cùng một luồng để đối chiếu.
+4.1. Sáu nhiệm vụ của vai trò UR
+Mã và nội dung
+Tối thiểu cần làm và kết quả cần ghi
+UR01Yêu cầu
+Đọc Product Vision và Product Backlog. Chọn ít nhất 3 User Stories (US) thuộc ít nhất 2 nhóm nghiệp vụ. Kiểm tra mục tiêu, người dùng, giá trị, tính rõ ràng, đầy đủ và khả năng kiểm thử của các tiêu chí chấp nhận (AC).
+UR02Nghiệm thu
+Dùng lại các US đã chọn. Chạy chức năng trên phiên bản cuối, kiểm từng AC và so kết quả với mức hoàn thành mà nhóm đã khai. Chỉ rõ nội dung chưa đáp ứng.
+UR03Thiết kế
+Đối chiếu ít nhất 3 màn hình với prototype hoặc wireframe. So luồng thực tế với Use Case và Activity Diagram. Nêu tác động đến người dùng. Khác thiết kế đơn thuần chưa đủ để kết luận lỗi.
+UR04Kiểm thử độc lập
+Rà bộ test hiện có. Tự tạo dữ liệu, thiết kế ít nhất 5 ca bổ sung và chạy tất cả. Gồm ca bình thường, ngoại lệ và dữ liệu biên nếu phù hợp. Lưu bước thử, kỳ vọng và kết quả thực tế.
+UR05Luồng hoàn chỉnh
+Chạy ít nhất một kịch bản cốt lõi từ đầu đến cuối. So với giá trị nhóm đã giới thiệu trong tài liệu và video nếu có. Ghi rõ khâu sản phẩm chưa hỗ trợ đúng hoặc đầy đủ.
+UR06Xác minh lỗi
+Đối chiếu Bug Report, báo cáo chạy thử và checklist hồi quy. Kiểm lại ít nhất 2 lỗi đã ghi nhận nếu có. Phát hiện, xác minh ít nhất 3 lỗi mới hợp lệ. Báo cho nhóm phát triển, ghi nhận phản hồi và tác động.
+4.2. Khi nào được tính là một lỗi mới?
+Lỗi phải tồn tại trên phiên bản đã nộp, có căn cứ cụ thể, có ảnh hưởng xác định được và có thể tái hiện hoặc kiểm chứng độc lập. Không tính nhận xét do sở thích cá nhân. Lỗi trong Bug Report chỉ được tính mới nếu nhóm đã báo sửa mà vẫn tái hiện được.
+Nếu chưa đủ lỗi, tiếp tục mở rộng phạm vi. Nhiều ca thử cùng chứng minh một lỗi chỉ dùng một Finding ID. Mỗi người phải tự chỉ ra căn cứ, giải thích tác động và điều chỉnh ca thử khi cô thay đổi điều kiện.
+Nguồn đối chiếu gồm phần A, C và D của hướng dẫn cùng các sheet UR trong mẫu RR.
+5. Developer Reviewer (DR) – chạy và sửa mã
+Chỉ sửa mã trên bản sao V2 của nhóm DR. Sửa thành công ít nhất 1 lỗi L3 trở lên hoặc 2 lỗi L2. Bảng dưới dùng mã hướng dẫn của cô. Xem mục 9.1 trước khi điền RR.
+Mã trong hướng dẫn
+Công việc và căn cứ kiểm chứng
+DR01Tiếp nhận
+Clone đúng phiên bản nộp, đọc hướng dẫn, thiết lập môi trường và cơ sở dữ liệu độc lập. Build, chạy ít nhất 1 nghiệp vụ và xử lý lỗi cài đặt. Link demo không thay thế bản tự chạy.
+DR02Sprint
+Chọn 1 Sprint, đối chiếu Sprint Backlog với Product Backlog. Kiểm ít nhất 3 nhiệm vụ đã báo hoàn tất qua sản phẩm thực tế.
+DR03Truy vết
+Chọn ít nhất 2 US cốt lõi. Truy từ US và AC qua UML, mã nguồn, cơ sở dữ liệu, ca thử và bản chạy. Ghi mắt xích thiếu hoặc sai.
+DR04UML và ERD
+So ít nhất 2 sơ đồ UML với mã. Chọn ít nhất 2 bảng có quan hệ nghiệp vụ trong ERD, đối chiếu thuộc tính, khóa, quan hệ và ràng buộc với cơ sở dữ liệu thực tế.
+DR05Kiến trúc
+Đối chiếu kiến trúc thiết kế với mã do AI sinh theo hướng dẫn riêng của cô. Ghi vị trí và căn cứ của từng sai lệch.
+DR06Mẫu thiết kế
+Kiểm ít nhất 2 mẫu nhóm đã khai hoặc toàn bộ nếu ít hơn 2. Chỉ ra thành phần, luồng chạy, cơ chế và mức phù hợp. Nếu chưa có, chỉnh mã để áp dụng thành công ít nhất 2 mẫu.
+DR07Kiểm thử
+Chạy lại ít nhất 5 ca của nhóm. So yêu cầu, thiết kế và dữ liệu với ca thử. Đối chiếu kết quả với báo cáo kiểm thử đã nộp.
+DR08Đọc thay đổi mã
+Chọn ít nhất 2 pull request (PR) có thay đổi nghiệp vụ hoặc thiết kế. Đọc phần mã thay đổi, so với mục tiêu và yêu cầu. Chỉ ra vấn đề logic, thiết kế hoặc bảo trì.
+DR09Đóng góp
+Áp dụng hướng dẫn riêng về công sức trên GitHub. So bằng chứng từ commit và PR với khai báo của từng thành viên.
+DR10Nguyên nhân
+Tái hiện lỗi kỹ thuật trên bản gốc. Ghi điều kiện, đường thực thi, tệp, hàm, nguyên nhân gốc và phạm vi ảnh hưởng.
+DR11Sửa và hồi quy
+Tạo nhánh riêng hoặc fork. Chỉnh mã, build và chạy lại. Chứng minh cùng ca thử thất bại trước sửa và đạt sau sửa. Kiểm thử lại chức năng liên quan để phát hiện lỗi phát sinh.
+Kiểm tra bản sửa. Dùng cùng ca thử trên V2 gốc và V2 đã sửa. Chứng minh nguyên nhân thay đổi kết quả, kiểm tra hồi quy, lưu bản vá và hai bản chạy. Không đẩy mã lên kho của nhóm.
+Nguồn đối chiếu gồm phần B–D của hướng dẫn. Xem cách phân mức lỗi ở mục 6 và đối chiếu mã ở mục 9.1.
+6. Cách ghi minh chứng vào mẫu RR
+Mẫu có 7 sheet. “Định danh” cấp thông tin cho cả hai vai. Mỗi vai có Review Record, Findings, Checklist. Ký tự cột bên dưới áp dụng trước khi thêm cột thành viên.
+6.1. Vị trí nhập và cột tự tính
+Sheet
+Cách ghi kết quả của chính người thực hiện
+UR / DRReview Record
+D ghi đối tượng đã review, F ghi link minh chứng, G ghi kết quả. E tự tính Finding ID. Với mã KHAC, nêu rõ tình huống và căn cứ tại G. Khi xác minh lại ở UR06, dẫn mã lỗi đã có tại G.
+UR / DRFindings
+A và B tự tính. Chọn C theo Subtask ID. Ghi D vị trí, E mã commit (SHA) hoặc phiên bản và thời điểm sửa tài liệu, F thời điểm kiểm tra, G căn cứ và sai lệch, H cách tái hiện, I tác động, J link minh chứng. K chọn Có hoặc Không cho phần bảo vệ. L dành cho phản hồi của nhóm (Master).
+DR - FindingsLỗi đã sửa
+Thêm M mức L, N nguyên nhân gốc, O mã trước sửa, P mã sau sửa, Q ca thử hoặc lệnh chạy, R kết quả trước và sau, S kết quả hoặc link kiểm thử hồi quy.
+UR / DRChecklist
+Ghép theo đầu mục và tên cột. Chép C–D, dữ liệu thành viên, ghi chú và link đúng trường. Mẫu có 4 cột thành viên, nguồn có 8. Theo MD để giữ đủ dữ liệu. Ghi L số xác minh, M mẫu đã kiểm, N mẫu đạt, Q minh chứng. E, O, P tự tính.
+Một lỗi chỉ có một ID. Không đảo dòng đã dùng. Khi xác minh ở UR06, dẫn ID gốc vào G. Với dòng “Khác”, xem lưu ý về -xxx và -KHAC trong MD. Để trống số chưa kiểm, chỉ nhập 0 khi đã kiểm và không có.
+6.2. Phân loại lỗi theo độ phức tạp khi sửa
+Mức
+Bản chất của lỗi
+Điều kiện DR
+L1
+Chính tả, CSS, nội dung thông báo đơn giản.
+Ghi nhận, không tính.
+L2
+Sai logic cục bộ, điều kiện hoặc công thức.
+Sửa 2 lỗi L2.
+L3
+Các thành phần tương tác sai, làm lệch trạng thái, luồng hoặc dữ liệu.
+Sửa 1 lỗi L3 là đủ về số lượng.
+L4
+Sai kiến trúc, phân tầng hoặc phân chia trách nhiệm.
+Sửa 1 lỗi L4 cũng đạt ngưỡng.
+Đánh giá theo bản chất vấn đề và phạm vi cần phân tích. Số tệp hoặc số dòng mã thay đổi không quyết định mức lỗi.
+Nguồn đối chiếu gồm các hàng hướng dẫn 1–6 trong mẫu RR và phần C, D của hướng dẫn.
+7. Phản biện trực tiếp và đánh giá cá nhân
+7.1. Chuẩn bị từ chính Review Record đã nộp
+Kiểm tra hồ sơ. Mở bản Google Sheets đã gửi, đối chiếu MSSV, nhóm UR và nhóm DR. Từ mỗi Finding ID, kiểm tra có thể mở đúng phiên bản, căn cứ, dữ liệu thử và kết quả ghi trong bảng. Cô dùng RR để đối chiếu khi đánh giá năng lực thực hành.
+Với UR, chuẩn bị tài khoản thử, dữ liệu ban đầu và màn hình cần thao tác. Tập giải thích tiêu chí nào bị vi phạm, người dùng bị ảnh hưởng ra sao và kết quả phải thay đổi thế nào nếu cô đổi một điều kiện.
+Với DR, mở sẵn bản gốc, bản sửa và đoạn mã gây lỗi. Chuẩn bị cùng một ca thử cho cả hai phiên bản, kèm kết quả hồi quy. Tập chỉ ra nguyên nhân và giải thích vì sao thay đổi mã giải quyết được lỗi.
+7.2. Nhiệm vụ trong hai khung giờ phản biện
+Vai trò
+Nội dung phải tự thực hiện trong giờ chấm
+UR2 phút/người
+Chứng minh một lỗi có ảnh hưởng đáng kể, ưu tiên nghiệp vụ cốt lõi. Nêu căn cứ, tác động đến người dùng và thực hiện một tình huống kiểm thử biến đổi.
+DR3 phút/người
+Chứng minh sản phẩm chạy từ mã nguồn, chỉ lỗi và nguyên nhân gốc trong mã. Chứng minh bản sửa hoạt động. Trả lời câu hỏi về ảnh hưởng hoặc tình huống thay đổi.
+Cô có thể chọn ngẫu nhiên người và lỗi đã báo cáo. Reviewer có thể xung phong tái hiện lỗi liên quan đến kịch bản được chọn. Có thể đính kèm video vào RR. Nếu không tìm được lỗi, reviewer nhận 0 điểm phần đó. Trùng lỗi thì chia điểm. Cô không gia hạn và không tính điểm tiêu chí chưa chứng minh được.
+Trần điểm theo phần E của hướng dẫn. Không review nhận 0 điểm. Thiếu điều kiện bắt buộc của vai trò thì tối đa 4/10. Làm được nhưng không giải thích được thì tối đa 5/10. Giải thích được nhưng không xử lý được biến thể thì tối đa 8/10. Tự thực hiện, phân tích và vận dụng độc lập có thể đạt 10/10.
+8. Thực hiện theo tệp MD của dự án
+Thứ tự sử dụng nguồn. MD cá nhân quy định phạm vi, cách kiểm tra V1/V2, nơi lưu và ba đầu ra. Bảng phân công xác định người và nhóm. Hướng dẫn của cô quy định nội dung đánh giá. Mẫu RR quyết định mã được phép chọn và vị trí ghi.
+8.1. Tổ chức một luồng độc lập
+Đọc cả bốn tệp trong INPUT. Chỉ xử lý người trùng khớp với thư mục dự án. Tự thực hiện các bước kỹ thuật đã được phép. Dùng cơ sở dữ liệu, cổng và môi trường riêng. Không ảnh hưởng đến hai dự án khác.
+INPUT chứa một MD cá nhân, tài liệu Word này, bảng phân công và mẫu RR. Tìm hai checklist nguồn theo liên kết trong MD. Không sửa bản gốc.
+WORKSPACE chứa bản sao mã nguồn, bản vá, ca thử, log, minh chứng và thư mục AUDIT để tiếp tục công việc. Giữ riêng UR và DR.
+FINAL_OUTPUT là thư mục bàn giao. Đặt trực tiếp tại đây ba tệp có tên chính xác theo MD. Không tạo thêm thư mục deliverables hoặc bản sao khác.
+8.2. Bắt buộc tải và kiểm tra minh chứng trên Drive
+Tải lên. Dùng đúng EVIDENCE_DRIVE_FOLDER_URL trong MD cá nhân. Tạo thư mục UR, DR và Evidence_Index theo MD. Tải minh chứng, hai bản báo cáo đã lọc dữ liệu nhạy cảm và danh mục EVIDENCE_MANIFEST.md. Đặt bản RR dùng để nộp ở thư mục Nhóm 2 theo mục 3.
+Chia sẻ. Chỉ cấp “Bất kỳ ai có đường liên kết – Người xem” cho bản được phép chia sẻ sau khi lọc. Không đổi quyền thư mục gốc, kho tài liệu chung hoặc bảng RR của người khác. Giữ riêng thông tin tài khoản và dữ liệu thật.
+Xác minh. Mở từng link công khai trong phiên chưa đăng nhập. Đối chiếu minh chứng với RR và báo cáo. Ghi trạng thái vào danh mục. Tránh tải trùng khi chạy lại.
+8.3. Khi một bước không thể tự hoàn tất
+Nếu chưa xác định được người, không ghi hồ sơ hay tải tệp cá nhân. Nếu thiếu quyền hoặc nguồn, lưu tiến độ, làm tiếp các phần độc lập rồi thử lại. Ghi cụ thể giới hạn trong báo cáo. Không coi checklist có nhãn V2 là bằng chứng duy nhất về phiên bản mã.
+9. Đối chiếu yêu cầu và kiểm tra lần cuối
+9.1. Khi tài liệu hướng dẫn và mẫu khác nhau
+Phiên bản. Không nhầm V1/V2 của sản phẩm với hai trạng thái trước và sau khi reviewer sửa V2. Đối chiếu mã commit của từng kho với lần giao nộp.
+Mã DR. Báo cáo theo DR01–DR08 của MD và mẫu RR. Kiểm thêm 11 nhiệm vụ của cô theo mục 5. Ghi rõ hệ mã khi dẫn chiếu. Bảng sau gợi ý một số cặp theo nội dung.
+Nội dung
+Hướng dẫn
+Dòng tương ứng trong mẫu
+Kiến trúc và mã do AI sinh
+DR05
+DR02-01
+Truy vết từ yêu cầu tới kiểm thử
+DR03
+DR07-01
+Kiểm tra và chạy lại ca thử
+DR07
+DR05-01
+Đóng góp qua GitHub
+DR09
+DR08-01
+Mục chưa có dòng riêng được giải thích trong báo cáo DR. Chỉ dùng KHAC khi phù hợp. Không tự thêm mã vào mẫu. DR10 và DR11 của hướng dẫn được chứng minh ở Findings, cột D–S, kèm kết quả kiểm thử.
+9.2. Đối chiếu lịch và tài liệu nguồn
+Lịch bảo vệ dùng cột H, J, K, L của bảng đăng ký. Tên tệp lớp ghi IT3080, tên RR theo mẫu ghi IT3180. Hai hướng dẫn riêng cần tìm là so khớp kiến trúc và xác định đóng góp. Nếu chưa tìm được, nêu rõ phần chưa đối chiếu.
+9.3. Điều kiện báo hoàn tất
+Kiểm đủ ba tệp. Mở lại Excel, báo cáo UR và báo cáo DR. Đối chiếu tên người, MSSV, nhóm, phiên bản, số ca thử, Finding ID và liên kết. Thử tính lại mã lỗi và kiểm tra các danh sách chọn trên bản làm việc.
+Kiểm tra nghiệp vụ. Đối chiếu toàn bộ UR01–UR06, DR01–DR08 theo MD và các tiêu chí bổ sung tại mục 5. Phân biệt kết quả đã chạy, nhận xét từ tài liệu và thay đổi do reviewer thực hiện. Ghi rõ phần chưa xác minh.
+Kiểm tra Drive. Xác minh đủ minh chứng, quyền xem, đường dẫn báo cáo và danh mục. Ghi riêng tình trạng bản Google Sheets cho cô. Thiếu điều kiện bắt buộc thì báo phần chưa đạt, kể cả khi đã tạo đủ ba tệp.
+Bàn giao bằng ba đường dẫn cục bộ, link RR, link danh mục, số minh chứng đã kiểm tra và phần còn vướng. Chỉ sinh viên thực hiện bước gửi biểu mẫu.
+Sheet1 154 0 1
+15 {'B15': 'Trần Thái Minh', 'C15': '202416568'} {}
+Sheet2 0 0 0
+Phân công review 159 4 0
+15 {'A15': 'SE_02', 'B15': '202416568', 'C15': 'TRẦN THÁI', 'D15': 'MINH', 'E15': 'TRẦN THÁI MINH', 'G15': 'SE_15', 'H15': 'SE_08', 'J15': 'SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08'} {}
+Lịch bảo vệ 24 27 0
+1 {'A1': 'Giai đoạn 1 + 2', 'H1': 'Giai đoạn 3', 'M1': '142.5', 'N1': '174.75'} {}
+2 {'A2': 'Buổi bảo vệ', 'B2': 'Thứ tự trong buổi', 'C2': 'Bắt đầu', 'D2': 'Kết thúc', 'E2': 'Nhóm làm BTL', 'H2': 'Buổi bảo vệ', 'I2': 'Thứ tự trong buổi', 'J2': 'Bắt đầu', 'K2': 'Kết thúc', 'L2': 'Nhóm cần review', 'M2': 'Số reviewer tối thiểu được gọi', 'N2': 'Số reviewer tối đa được gọi'} {}
+3 {'A3': 'Submit form điểm danh', 'C3': '0.27777777777777779', 'D3': '0.28055555555555556', 'E3': 'All', 'H3': 'Chiều 29/12', 'I3': '1', 'J3': '0.52083333333333337', 'K3': '0.53749999999999998', 'L3': 'SE_08', 'M3': '7.5', 'N3': '8.25'} {}
+4 {'A4': 'Sáng 29/12', 'B4': '1', 'C4': '0.28125', 'D4': '0.28611111111111109', 'E4': 'SE_08', 'H4': 'Chiều 29/12', 'I4': '2', 'J4': '0.53749999999999998', 'K4': '0.5541666666666667', 'L4': 'SE_05', 'M4': '7.5', 'N4': '8.25'} {}
+11 {'A11': 'Sáng 29/12', 'B11': '8', 'C11': '0.32500000000000001', 'D11': '0.3298611111111111', 'E11': 'SE_15', 'H11': 'Chiều 29/12', 'I11': '9', 'J11': '0.65833333333333333', 'K11': '0.67500000000000004', 'L11': 'SE_01', 'M11': '8', 'N11': '9.5'} {}
+19 {'A19': 'Sáng 29/12', 'B19': '16', 'C19': '0.375', 'D19': '0.37986111111111109', 'E19': 'SE_19', 'H19': 'Tối 30/12', 'I19': '3', 'J19': '0.82499999999999996', 'K19': '0.84166666666666667', 'L19': 'SE_15', 'M19': '7.5', 'N19': '8.25'} {}
+Link đến github của các nhóm 19 0 1
+1 {'A1': 'Timestamp', 'B1': 'Score', 'C1': 'Thông tin nhóm (chỉ điền STT của nhóm, phải điền đúng)', 'D1': 'Tên Project (ngắn gọn)', 'E1': 'Mục tiêu project (mô tả ngắn gọn các vấn đề chính mà hệ thống sẽ giải quyết)', 'F1': 'Link Github (share cho cô Giang: vthgiang@gmail.com)', 'G1': 'Sprint 1 - Mô tả các chức năng đã đạt được sau Sprint 1 của nhóm', 'H1': 'Sprint 2 - Mô tả các chức năng đã đạt được sau Sprint 2 của nhóm', 'I1': 'Sprint 3 - Kết thúc dự kiến các chức năng nào sẽ hoàn thành sau 2 tuần nữa ?', 'J1': 'V2 (sau 14.12)'} {}
+2 {'A2': '46034.352777777778', 'B2': '0 / 6', 'C2': '17', 'D2': 'Web quản lý chung cư mini (ASHES)', 'E2': 'Lập hóa đơn tháng cho cả tòa nhanh và đúng, theo bảng giá và chỉ số điện nước\nBiết ngay công nợ của từng phòng và các hóa đơn quá hạn\nNgười thuê tự xem hóa đơn, hợp đồng, lịch sử thanh toán và gửi yêu cầu trực tuyến\nChủ nhà có số liệu doanh thu, chi phí, lợi nhuận và tỷ lệ lấp đầy\nDữ liệu tiền minh bạch: không sửa, xóa ngầm; mọi điều chỉnh đều có duyệt và nhật ký', 'F2': 'https://github.com/BooZDev/mini-apartment-management.git', 'G2': 'Sprint 1 (28/10 đến 10/11) là sprint thiết kế, chưa lập trình nên chưa có chức năng chạy được. Kết quả: viết tiêu chí chấp nhận chi tiết cho 8 story Must (US-01, 02, 06, 07, 08, 13, 14, 29); thiết kế CSDL gồm ERD, đặc tả 26 bảng và ràng buộc toàn vẹn; thiết kế API v0.7 với 90 endpoint và ma trận quyền cho 5 vai trò; viết test case hộp đen cho 10 story; chốt kiến trúc Next.js, NestJS, PostgreSQL và cách đăng nhập bằng cookie HttpOnly. Thiết kế giao diện, AC và test case của US-04, US-23 chuyển sang Sprint 2.', 'H2': 'Sprint 2 (11/11 đến 29/11) hoàn thành 7/7 story cam kết (32 SP) và làm thêm 5 story (10 SP). Các chức năng chạy được trên web: đăng nhập, menu theo vai trò, tạm chặn khi sai mật khẩu 5 lần (US-01); bắt buộc đổi mật khẩu tạm ở lần đăng nhập đầu (US-02); Quản trị tạo tài khoản nhân viên, gán vai trò, sửa, khóa, mở khóa (US-04), đặt lại mật khẩu (US-05), người dùng xem và sửa thông tin cá nhân (US-03); quản lý phòng: lọc, thêm, sửa, đánh dấu bảo trì (US-06); nhập hợp đồng đã ký giấy kèm tạo tài khoản người thuê, chặn thời hạn chồng nhau (US-07); quản lý người ở, che số CCCD, ghi trạng thái tạm trú, xuất Excel (US-08, 11, 12); bảng giá khoản thu có ngày hiệu lực và lịch sử giá (US-13); danh sách, chi tiết hợp đồng, người thuê xem hợp đồng của mình (US-30). Máy chủ có 93 endpoint; kiểm thử API tự động đạt 304/304 bước, kiểm thử giao diện đạt 35/35 kịch bản.', 'I2': 'Đến cuối Sprint 3 (nộp ngày 20/12), nhóm dự kiến hoàn thành chu trình thu tiền hằng tháng (30 SP): ghi chỉ số điện, nước hằng tháng (US-14); lập hóa đơn tháng cho các phòng, xem trước rồi phát hành (US-15); ghi nhận thanh toán một phần hoặc toàn bộ (US-18); xem công nợ theo phòng, gồm hóa đơn quá hạn (US-22); xem doanh thu theo tháng (US-23); người thuê xem hóa đơn và lịch sử thanh toán (US-29). Kèm theo là dựng CI chạy kiểm thử tự động và bản triển khai. Nếu kịp: in biên lai (US-19), thông báo trong ứng dụng (US-32), gia hạn và kết thúc hợp đồng (US-09). API của các chức năng này đã có từ Sprint 2, nên Sprint 3 tập trung làm giao diện và kiểm thử.'} {}
+14 {'A14': '46034.398275462961', 'B14': '0 / 6', 'C14': '15', 'D14': 'Hệ thống quản lý Delivery Hub', 'E14': 'Xây dựng trạm giao nhận, tập trung vào CRUD đơn hàng, nhân viên và trạng thái vận chuyển', 'F14': 'https://github.com/love2206nm/IT3180_Project', 'G14': 'Nền tảng CSDL, quản lý cơ bản', 'H14': 'Tạo chức năng điều phối, vận hành', 'I14': 'Đối soát tiền, tra cứu khách hàng'} {}
+18 {'A18': '46034.420775462961', 'B18': '0 / 6', 'C18': '8', 'D18': 'Website trao đổi đồ cũ', 'E18': 'Xây dựng website "Cho & Nhận" để mọi người tặng đồ cũ còn dùng được cho nhau. Người có đồ đăng bài, người cần đồ tìm kiếm và xin nhận. Chủ đồ duyệt và chọn người nhận, rồi hai bên thống nhất cách bàn giao cho đến khi trao xong. Một tài khoản vừa cho vừa nhận được đồ. Khách chưa đăng nhập vẫn xem được bài.', 'F18': 'https://github.com/DevVoid-echoi/group_8_software_engineering', 'G18': '1. Thiết kế UI: trang chủ (danh sách đồ), đăng ký, đăng nhập, đăng và sửa đồ, chi tiết bài.\n2. Database PostgreSQL: 3 bảng users (vai trò user/admin), categories và posts. Có ràng buộc, index, trigger cập nhật updated_at và dữ liệu mẫu.\n3. Kết nối hệ thống: backend FastAPI kết nối database và cung cấp 9 API JSON. Frontend HTML, CSS và JS thuần gọi API thật.\n4. Quản lý tài khoản: đăng ký, đăng nhập (JWT hạn 7 ngày, mật khẩu băm bcrypt) và xem tài khoản. Form kiểm tra dữ liệu và báo lỗi ở từng ô.\n5. Quản lý bài đăng: danh sách có phân trang, xem chi tiết, đăng, sửa và xóa bài. Chỉ chủ bài được sửa hoặc xóa, backend có kiểm tra quyền. Ảnh nhập bằng link URL.', 'H18': '6. Hồ sơ cá nhân: xem và sửa hồ sơ (họ tên, email, số điện thoại, địa chỉ), xem các bài mình đã đăng kèm trạng thái.\n7. Tìm kiếm, tra cứu: tìm theo tên đồ, lọc theo danh mục, khu vực và trạng thái (dùng kết hợp được), có phân trang và xem chi tiết.\n8. Yêu cầu nhận đồ: gửi yêu cầu kèm lời nhắn và cách nhận (trực tiếp hoặc vận chuyển). Người gửi theo dõi kết quả ở trang "Yêu cầu đã gửi" và hủy được khi yêu cầu còn chờ.\n9. Xét duyệt: chủ bài xem danh sách yêu cầu, rồi chấp nhận, từ chối (kèm lý do) hoặc để sau. Khi chấp nhận, bài chuyển sang "đã giữ" và hệ thống tự tạo lượt bàn giao. Chủ bài hủy giữ đồ được.\n10. Bàn giao: hai bên xem liên hệ của nhau. Chủ bài ghi và đổi lịch hẹn (thời gian, địa điểm, cách nhận), rồi xác nhận trao thành công để bài chuyển sang "đã trao". Hủy bàn giao thì bài mở lại. Có trang lịch sử trao nhận.', 'I18': '11. Chức năng thông báo\n12. Đánh giá người cho- người nhận\n13. Dashboard\n14. Chức năng của admin'} {}
+Định danh 158 0 0
+{'A13': 'SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08'}
+UR - Review Record 30 25 0
+UR - Findings 9 996 0
+UR - Checklist 54 6 0
+DR - Review Record 22 18 0
+DR - Findings 7 996 0
+DR - Checklist 54 6 0

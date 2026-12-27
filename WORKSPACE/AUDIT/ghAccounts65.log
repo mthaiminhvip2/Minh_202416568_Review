@@ -1,0 +1,16 @@
+{"active":true,"login":"tnam107","state":"success"}
+Description:
+  List all known GitHub accounts.
+
+Usage:
+  git-credential-manager github list [options]
+
+Options:
+  --url <url>     URL of the GitHub instance to target, otherwise use GitHub.com
+  --no-ui         Do not use graphical user interface prompts
+  -?, -h, --help  Show help and usage information
+
+
+GCM configured = True
+GCM list available = True; contains target owner = False; contains current CLI owner = True
+Target invitations query 0. Matched = 0

@@ -1,0 +1,9 @@
+Context_SE02_Nam_Minh_Chan_v4.docx 3 đoạn nhắc hướng dẫn riêng, toàn tài liệu có 3 link ['forms.gle', 'docs.google.com']
+guide.docx 2 đoạn nhắc hướng dẫn riêng, toàn tài liệu có 2 link ['forms.gle', 'docs.google.com']
+A5 {'at': '2026-12-27T11:26:31+07:00', 'url': 'https://docs.google.com/spreadsheets/d/1F4hcdei_tLVD09LTf8XTAbOIuVGcyFPE/edit', 'status': 200, 'host': 'docs.google.com', 'title': '172880_SE_xx_Checklist_Template.xlsx - Google Trang tính Đang tải...', 'ok': True}
+Checklist [49, 49] ứng viên dòng 2..50
+run08 {'head': '2f6260ba6b6f9f1749ac702234a8c35f2227d2f0', 'tree': '4839d8f855401c9c89416670c826b624422eb663', 'status': ''}
+fix08 {'head': '3b9fe637d95f2ae58bb1ad945792b3fffb5094f8', 'tree': '8383f6e589152595a81c8b3c656699b87035682c', 'status': ''}
+run15 {'head': 'd6f3af68643c34ee9f697c58c4248b593ebc7238', 'tree': '1b14f833fc885c96580d48e3975d07379431eee6', 'status': 'M next-env.d.ts'}
+git apply run08 [] ok
+git apply fix08 ['--reverse'] ok

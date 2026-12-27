@@ -1,0 +1,301 @@
+{
+  "time": "2026-12-27T12:32:01+07:00",
+  "scope": "PostgreSQL se02_202416568",
+  "read_only": true,
+  "stage": "state after all suites",
+  "original_logs_not_modified": true,
+  "U": {
+    "existing_orders": {
+      "U01": {
+        "grams": 1000,
+        "cod": 240000,
+        "fee": 20000,
+        "states": [
+          "AT_HUB",
+          "OUT_FOR_DELIVERY",
+          "DELIVERED"
+        ]
+      },
+      "U02": {
+        "grams": 1001,
+        "cod": 0,
+        "fee": 25000,
+        "states": [
+          "AT_HUB",
+          "OUT_FOR_DELIVERY"
+        ]
+      },
+      "U03": {
+        "grams": 1,
+        "cod": 50000000,
+        "fee": 20000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U04": {
+        "grams": 50000,
+        "cod": 10000,
+        "fee": 510000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U05": {
+        "grams": 500,
+        "cod": 10000,
+        "fee": 20000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U06": {
+        "grams": 500,
+        "cod": 10000,
+        "fee": 20000,
+        "states": [
+          "AT_HUB",
+          "OUT_FOR_DELIVERY",
+          "DELIVERED"
+        ]
+      },
+      "U08": {
+        "grams": 500,
+        "cod": 0,
+        "fee": 20000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U09": {
+        "grams": 500,
+        "cod": 125000,
+        "fee": 20000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U13": {
+        "grams": 1501,
+        "cod": 0,
+        "fee": 30000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U14": {
+        "grams": 999,
+        "cod": 0,
+        "fee": 25000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U15": {
+        "grams": 500,
+        "cod": 0,
+        "fee": 16010000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U44": {
+        "grams": 5000,
+        "cod": 0,
+        "fee": 60000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U45": {
+        "grams": 600,
+        "cod": 80000,
+        "fee": 20000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U46": {
+        "grams": 600,
+        "cod": 0,
+        "fee": 16010000,
+        "states": [
+          "AT_HUB"
+        ]
+      },
+      "U47": {
+        "grams": 600,
+        "cod": 0,
+        "fee": 20000,
+        "states": [
+          "AT_HUB"
+        ]
+      }
+    },
+    "settlements": {
+      "U01": [
+        {
+          "status": "CONFIRMED",
+          "amount": 240000
+        }
+      ],
+      "U06": [
+        {
+          "status": "REJECTED",
+          "amount": 10000
+        },
+        {
+          "status": "CONFIRMED",
+          "amount": 10000
+        }
+      ]
+    },
+    "confirmed": 250000
+  },
+  "B": {
+    "D05": [
+      [
+        1,
+        "given",
+        [
+          "accepted",
+          "rejected"
+        ],
+        [
+          "completed"
+        ],
+        [
+          "2027-01-12 06:30"
+        ],
+        0
+      ],
+      [
+        2,
+        "given",
+        [
+          "accepted",
+          "rejected"
+        ],
+        [
+          "completed"
+        ],
+        [
+          "2027-01-12 06:30"
+        ],
+        1
+      ]
+    ],
+    "D06": [
+      [
+        3,
+        "reserved",
+        [
+          "accepted",
+          "cancelled"
+        ],
+        [
+          "cancelled",
+          "pending"
+        ],
+        [
+          null,
+          null
+        ],
+        0
+      ]
+    ],
+    "D07": [
+      [
+        4,
+        "reserved",
+        [
+          "accepted"
+        ],
+        [
+          "pending"
+        ],
+        [
+          null
+        ],
+        0
+      ]
+    ],
+    "D14": [
+      [
+        13,
+        13,
+        0,
+        5,
+        17
+      ]
+    ]
+  },
+  "F": {
+    "D05": [
+      [
+        1,
+        "given",
+        [
+          "accepted",
+          "rejected"
+        ],
+        [
+          "completed"
+        ],
+        [
+          "2027-01-12 06:30"
+        ],
+        1
+      ]
+    ],
+    "D06": [
+      [
+        2,
+        "reserved",
+        [
+          "accepted",
+          "cancelled"
+        ],
+        [
+          "cancelled",
+          "pending"
+        ],
+        [
+          null,
+          null
+        ],
+        0
+      ]
+    ],
+    "D07": [
+      [
+        3,
+        "available",
+        [
+          "cancelled"
+        ],
+        [],
+        [],
+        0
+      ]
+    ],
+    "D14": [
+      [
+        13,
+        13,
+        0,
+        4,
+        16
+      ]
+    ],
+    "D18": [
+      [
+        25,
+        25,
+        0,
+        17,
+        41
+      ]
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+@startuml UC16_DieuPhoiGanDonShipper
+title UC16: Điều phối & Gán đơn cho Shipper (F04)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Nhân viên trạm / Quản lý|
+start
+:Chọn danh sách đơn hàng tại trạm & chọn Shipper đi giao;
+
+|Hệ thống (Application)|
+if (Role là ADMIN, HUB_MANAGER hoặc HUB_STAFF?) then (Không)
+  :Từ chối truy cập (RBAC);
+  stop
+endif
+if (Số lượng đơn <= 100 (MAX_ASSIGN_BATCH_SIZE)?) then (Vượt 100 đơn)
+  :Từ chối batch vượt giới hạn;
+  stop
+endif
+
+|Cơ sở dữ liệu|
+:Kiểm tra Shipper tồn tại, role == SHIPPER, status == ACTIVE & cùng trạm;
+:Kiểm tra tất cả đơn hàng đều đang AT_HUB tại trạm điều phối;
+
+|Hệ thống (Application)|
+if (Shipper không hợp lệ hoặc có đơn không ở AT_HUB tại trạm?) then (Không hợp lệ)
+  :Từ chối điều phối & báo lỗi chi tiết;
+  |Nhân viên trạm / Quản lý|
+  stop
+else (Hợp lệ)
+  |Cơ sở dữ liệu (ACID Transaction)|
+  :Bắt đầu Transaction nguyên tử;
+  :Cập nhật toàn bộ đơn sang OUT_FOR_DELIVERY & gán assignedShipperId;
+  :Ghi OrderStatusLog cho từng đơn hàng;
+  :Commit Transaction;
+  |Hệ thống (Application)|
+  :Thông báo gán đơn cho Shipper thành công;
+  |Nhân viên trạm / Quản lý|
+  stop
+endif
+@enduml

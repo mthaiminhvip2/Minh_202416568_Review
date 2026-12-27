@@ -1,0 +1,678 @@
+{
+  "08": {
+    "commit": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0",
+    "tree": "4839d8f855401c9c89416670c826b624422eb663",
+    "authors": {
+      "Thái Sơn": 12,
+      "tuanpham8c12-droid": 1,
+      "Hoàng Huy": 1,
+      "Le Khanh Ngoc": 31,
+      "Johnluyf": 2,
+      "Nguyễn Việt Dũng": 15,
+      "Binh Ngo": 1,
+      "Littlecloud7": 7,
+      "Bình Ngô": 1,
+      "DevVoid-echo": 1
+    },
+    "md": 29,
+    "api": 9,
+    "services": 8,
+    "repos": 8,
+    "schemas": 10,
+    "html": 14,
+    "db": [
+      "categories",
+      "handovers",
+      "notifications",
+      "posts",
+      "receive_requests",
+      "reviews",
+      "users"
+    ],
+    "testfiles": [
+      "backend/tests/test_admin.py",
+      "backend/tests/test_api.py",
+      "backend/tests/test_auth_token.py",
+      "backend/tests/test_docs.py",
+      "backend/tests/test_notification_time.py",
+      "backend/tests/test_reviews.py",
+      "backend/tests/test_seed.py",
+      "backend/tests/test_sprint2.py",
+      "frontend/posts/tests/api-contract.test.mjs",
+      "tests/system/cases_integration.py",
+      "tests/system/cases_sprint1.py",
+      "tests/system/cases_sprint2.py",
+      "tests/system/cases_sprint3.py"
+    ],
+    "evidence": 46,
+    "screenshots": 34,
+    "logcnt": 5,
+    "uml": 6,
+    "trace": [
+      "US01",
+      "US02",
+      "US03",
+      "US04",
+      "US05",
+      "US06",
+      "US07",
+      "US08",
+      "US09",
+      "US10.1",
+      "US10.2",
+      "US10.3",
+      "US10.4",
+      "US10.5",
+      "US11.1",
+      "US11.2",
+      "US11.3",
+      "US11.4",
+      "US11.5",
+      "US11.6",
+      "US11.7",
+      "US11.8",
+      "US11.9",
+      "US12.1",
+      "US12.2",
+      "US12.3",
+      "US12.4",
+      "US12.5",
+      "US14.1",
+      "US14.2",
+      "US14.3",
+      "US14.4",
+      "US14.5",
+      "US14.6",
+      "US14.7",
+      "US6.1",
+      "US6.2",
+      "US6.3",
+      "US7.1",
+      "US7.2",
+      "US7.3",
+      "US7.4",
+      "US7.5",
+      "US8.1",
+      "US8.2",
+      "US8.3",
+      "US8.4",
+      "US8.5",
+      "US9.1",
+      "US9.2",
+      "US9.3",
+      "US9.4"
+    ],
+    "ui": [
+      "UI-ADM-01",
+      "UI-ADM-02",
+      "UI-ADM-03",
+      "UI-ADM-04",
+      "UI-ADM-05",
+      "UI-ADM-06",
+      "UI-ADM-07",
+      "UI-ADM-08",
+      "UI-ADM-09",
+      "UI-APR-01",
+      "UI-APR-02",
+      "UI-AUTH-01",
+      "UI-AUTH-02",
+      "UI-AUTH-03",
+      "UI-AUTH-04",
+      "UI-AUTH-05",
+      "UI-AUTH-06",
+      "UI-AUTH-07",
+      "UI-CMN-01",
+      "UI-CMN-02",
+      "UI-CMN-03",
+      "UI-CMN-04",
+      "UI-CMN-05",
+      "UI-HO-01",
+      "UI-HO-02",
+      "UI-HO-03",
+      "UI-HO-04",
+      "UI-HO-05",
+      "UI-NOTI-01",
+      "UI-NOTI-02",
+      "UI-NOTI-03",
+      "UI-POST-01",
+      "UI-POST-02",
+      "UI-POST-03",
+      "UI-POST-04",
+      "UI-POST-05",
+      "UI-POST-06",
+      "UI-POST-07",
+      "UI-POST-08",
+      "UI-POST-09",
+      "UI-PRO-01",
+      "UI-PRO-02",
+      "UI-REQ-01",
+      "UI-REQ-02",
+      "UI-REQ-03",
+      "UI-RVW-01",
+      "UI-RVW-02",
+      "UI-RVW-03"
+    ],
+    "group-system": [
+      155,
+      155
+    ],
+    "icu": [
+      155,
+      20,
+      87,
+      [],
+      []
+    ],
+    "fixicu": [
+      155,
+      20,
+      87,
+      [],
+      []
+    ],
+    "prs": [
+      20,
+      19,
+      0
+    ],
+    "proof": [
+      [
+        "backend/app/auth/dependencies.py",
+        18,
+        "def get_current_user("
+      ],
+      [
+        "backend/app/auth/dependencies.py",
+        35,
+        "def require_admin(user: Annotated[dict, Depends(get_current_user)]) -> dict:"
+      ],
+      [
+        "backend/app/core/config.py",
+        34,
+        "@lru_cache"
+      ],
+      [
+        "backend/app/core/db.py",
+        19,
+        "_pool: ConnectionPool | None = None"
+      ],
+      [
+        "backend/app/core/db.py",
+        70,
+        "def get_conn() -> Iterator[Connection]:"
+      ],
+      [
+        "backend/app/notifications/service.py",
+        13,
+        "def notify("
+      ],
+      [
+        "frontend/js/api/client.js",
+        34,
+        "export async function request(path, { method = 'GET', body, auth = false } = {}) {"
+      ],
+      [
+        "frontend/js/api/notifications.js",
+        5,
+        "async function request(path, options = {}) {"
+      ],
+      [
+        "frontend/js/utils/filtered-list.js",
+        24,
+        "export function filteredList({ root, fields, load, render, empty }) {"
+      ],
+      [
+        "frontend/js/utils/local-paged-list.js",
+        19,
+        "export function localPagedList({ body, pager, load, render, empty, errorTitle, pageSize = 5, onLoaded }) {"
+      ],
+      [
+        "frontend/js/utils/paged-list.js",
+        13,
+        "export function pagedList({ root, filter, load, render, empty }) {"
+      ]
+    ]
+  },
+  "15": {
+    "commit": "d6f3af68643c34ee9f697c58c4248b593ebc7238",
+    "tree": "1b14f833fc885c96580d48e3975d07379431eee6",
+    "authors": {
+      "HPB": 3,
+      "Phạm Đức Anh": 3,
+      "Đàm Gia Huy": 1,
+      "Nguyễn Minh Thái Sơn": 2,
+      "Trương Hữu Việt Anh": 1,
+      "Nguyễn Hải Nam": 4,
+      "Nguyễn Việt Dũng": 2,
+      "Hoàng Phú Bình": 2,
+      "Đào Tiến Đạt": 3
+    },
+    "specs": 7,
+    "us": [
+      "US-01.01",
+      "US-01.02",
+      "US-01.03",
+      "US-02.01",
+      "US-02.02",
+      "US-02.03",
+      "US-02.04",
+      "US-02.05",
+      "US-03.01",
+      "US-03.02",
+      "US-03.03",
+      "US-03.04",
+      "US-03.05",
+      "US-04.01",
+      "US-04.02",
+      "US-04.03",
+      "US-04.04",
+      "US-04.05",
+      "US-05.01",
+      "US-05.02",
+      "US-06.01",
+      "US-07.01",
+      "US-07.02",
+      "US-07.03",
+      "US-07.04",
+      "US-07.05"
+    ],
+    "ac": [
+      "AC-01.01.01",
+      "AC-01.01.02",
+      "AC-01.01.03",
+      "AC-01.01.04",
+      "AC-01.01.05",
+      "AC-01.02.01",
+      "AC-01.02.02",
+      "AC-01.02.03",
+      "AC-01.03.01",
+      "AC-01.03.02",
+      "AC-01.03.03",
+      "AC-02.01.01",
+      "AC-02.01.02",
+      "AC-02.01.03",
+      "AC-02.02.01",
+      "AC-02.02.02",
+      "AC-02.02.03",
+      "AC-02.03.01",
+      "AC-02.03.02",
+      "AC-02.04.01",
+      "AC-02.04.02",
+      "AC-02.05.01",
+      "AC-02.05.02",
+      "AC-03.01.01",
+      "AC-03.01.02",
+      "AC-03.01.03",
+      "AC-03.02.01",
+      "AC-03.02.02",
+      "AC-03.03.01",
+      "AC-03.03.02",
+      "AC-03.04.01",
+      "AC-03.04.02",
+      "AC-03.05.01",
+      "AC-03.05.02",
+      "AC-04.01.01",
+      "AC-04.01.02",
+      "AC-04.02.01",
+      "AC-04.03.01",
+      "AC-04.03.02",
+      "AC-04.04.01",
+      "AC-04.04.02",
+      "AC-04.05.01",
+      "AC-04.05.02",
+      "AC-05.01.01",
+      "AC-05.02.01",
+      "AC-05.02.02",
+      "AC-05.02.03",
+      "AC-06.01.01",
+      "AC-06.01.02",
+      "AC-07.01.01",
+      "AC-07.01.02",
+      "AC-07.02.01",
+      "AC-07.02.02",
+      "AC-07.03.01",
+      "AC-07.04.01",
+      "AC-07.04.02",
+      "AC-07.05.01",
+      "AC-07.05.02"
+    ],
+    "tc": [
+      "TC-01.01.01",
+      "TC-01.01.02",
+      "TC-01.01.03",
+      "TC-01.01.04",
+      "TC-01.01.05",
+      "TC-01.01.06",
+      "TC-01.02.01",
+      "TC-01.02.02",
+      "TC-01.02.03",
+      "TC-01.03.01",
+      "TC-01.03.02",
+      "TC-01.03.03",
+      "TC-01.03.04",
+      "TC-02.01.01",
+      "TC-02.01.02",
+      "TC-02.02.01",
+      "TC-02.02.02",
+      "TC-02.02.03",
+      "TC-02.03.01",
+      "TC-02.04.01",
+      "TC-02.04.02",
+      "TC-02.05.01",
+      "TC-03.01.01",
+      "TC-03.01.02",
+      "TC-03.01.03",
+      "TC-03.02.01",
+      "TC-03.02.02",
+      "TC-03.03.01",
+      "TC-03.03.02",
+      "TC-03.04.01",
+      "TC-03.04.02",
+      "TC-03.05.01",
+      "TC-03.05.02",
+      "TC-04.01.01",
+      "TC-04.01.02",
+      "TC-04.02.01",
+      "TC-04.03.01",
+      "TC-04.03.02",
+      "TC-04.04.01",
+      "TC-04.04.02",
+      "TC-04.05.01",
+      "TC-04.05.02",
+      "TC-05.01.01",
+      "TC-05.02.01",
+      "TC-05.02.02",
+      "TC-06.01.01",
+      "TC-06.01.02",
+      "TC-06.01.03",
+      "TC-07.01.01",
+      "TC-07.01.02",
+      "TC-07.02.01",
+      "TC-07.02.02",
+      "TC-07.03.01",
+      "TC-07.04.01",
+      "TC-07.04.02",
+      "TC-07.04.03",
+      "TC-07.05.01",
+      "TC-07.05.02"
+    ],
+    "pages": 17,
+    "routes": 1,
+    "mocks": 6,
+    "prisma": [
+      "CODSettlement",
+      "CODSettlementDetail",
+      "DeliveryZone",
+      "Hub",
+      "Order",
+      "OrderStatusLog",
+      "ShipperZone",
+      "User"
+    ],
+    "md": 16,
+    "pptx": 2,
+    "test-presentation": 15,
+    "test-application": 80,
+    "test-infrastructure": 37,
+    "test-domain": 14,
+    "test-e2e": 15,
+    "test-": 161,
+    "proof": [
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        23,
+        "getStaffListAction,"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        33,
+        "const [staffList, setStaffList] = useState<StaffItemDTO[]>([]);"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        54,
+        "const loadStaffList = async () => {"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        57,
+        "getStaffListAction({ page: 1, limit: 50 }),"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        72,
+        "setStaffList(res.data.items);"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        87,
+        "loadStaffList();"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        99,
+        "loadStaffList();"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        120,
+        "loadStaffList();"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        137,
+        "setStaffList((prev) =>"
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        335,
+        ") : staffList.length === 0 ? ("
+      ],
+      [
+        "src/app/(dashboard)/hub/staff/page.tsx",
+        342,
+        "staffList.map((staff) => ("
+      ],
+      [
+        "src/app/(dashboard)/orders/create/page.tsx",
+        58,
+        "const volumetricWeight = Math.round((lengthCm * widthCm * heightCm) / 5);"
+      ],
+      [
+        "src/app/(dashboard)/shipments/dispatch/page.tsx",
+        16,
+        "import { getStaffListAction } from '../../../../presentation/actions/staff.actions';"
+      ],
+      [
+        "src/app/(dashboard)/shipments/dispatch/page.tsx",
+        52,
+        "getStaffListAction({ page: 1, limit: 50, role: USER_ROLE.SHIPPER }),"
+      ],
+      [
+        "src/application/dtos/order.dto.ts",
+        46,
+        ".max(DELIVERY_CONSTRAINTS.MAX_WEIGHT_GRAM, `Khối lượng tối đa ${DELIVERY_CONSTRAINTS.MAX_WEIGHT_GRAM}g`),"
+      ],
+      [
+        "src/application/dtos/order.dto.ts",
+        68,
+        "DELIVERY_CONSTRAINTS.MAX_SHIPPING_FEE_VND,"
+      ],
+      [
+        "src/application/dtos/order.dto.ts",
+        69,
+        "`Cước phí vận chuyển không vượt quá ${DELIVERY_CONSTRAINTS.MAX_SHIPPING_FEE_VND.toLocaleString('vi-VN')} VNĐ`"
+      ],
+      [
+        "src/application/dtos/staff.dto.ts",
+        17,
+        "export const GetStaffListQuerySchema = PaginationQuerySchema.extend({"
+      ],
+      [
+        "src/application/dtos/staff.dto.ts",
+        28,
+        "export type GetStaffListQueryDTO = z.infer<typeof GetStaffListQuerySchema>;"
+      ],
+      [
+        "src/application/dtos/staff.dto.ts",
+        44,
+        "export type StaffListOutputDTO = PaginatedResultDTO<StaffItemDTO>;"
+      ],
+      [
+        "src/application/use-cases/staff/get-staff-list.use-case.ts",
+        13,
+        "import { type GetStaffListQueryDTO, type StaffListOutputDTO, type StaffItemDTO } from '../../dtos/staff.dto';"
+      ],
+      [
+        "src/application/use-cases/staff/get-staff-list.use-case.ts",
+        16,
+        "export class GetStaffListUseCase"
+      ],
+      [
+        "src/application/use-cases/staff/get-staff-list.use-case.ts",
+        17,
+        "implements IUseCase<GetStaffListQueryDTO, Result<StaffListOutputDTO, string>>"
+      ],
+      [
+        "src/application/use-cases/staff/get-staff-list.use-case.ts",
+        28,
+        "* @returns {Promise<Result<StaffListOutputDTO, string>>}"
+      ],
+      [
+        "src/application/use-cases/staff/get-staff-list.use-case.ts",
+        31,
+        "query: GetStaffListQueryDTO,"
+      ],
+      [
+        "src/application/use-cases/staff/get-staff-list.use-case.ts",
+        33,
+        "): Promise<Result<StaffListOutputDTO, string>> {"
+      ],
+      [
+        "src/application/use-cases/staff/get-staff-list.use-case.ts",
+        94,
+        "const output: StaffListOutputDTO = {"
+      ],
+      [
+        "src/domain/constants/delivery-constraints.constant.ts",
+        15,
+        "MAX_WEIGHT_GRAM: 50000,"
+      ],
+      [
+        "src/domain/constants/delivery-constraints.constant.ts",
+        36,
+        "MAX_SHIPPING_FEE_VND: 10000000,"
+      ],
+      [
+        "src/domain/value-objects/package-dimensions.vo.ts",
+        39,
+        "if (props.weightGram > DELIVERY_CONSTRAINTS.MAX_WEIGHT_GRAM) {"
+      ],
+      [
+        "src/domain/value-objects/package-dimensions.vo.ts",
+        41,
+        "`Khối lượng vượt quá giới hạn tối đa cho phép (${DELIVERY_CONSTRAINTS.MAX_WEIGHT_GRAM}g).`"
+      ],
+      [
+        "src/domain/value-objects/package-dimensions.vo.ts",
+        53,
+        "this.weightGram = Math.round(props.weightGram);"
+      ],
+      [
+        "src/domain/value-objects/package-dimensions.vo.ts",
+        56,
+        "this.heightCm = Math.round(height * 10) / 10;"
+      ],
+      [
+        "src/domain/value-objects/package-dimensions.vo.ts",
+        90,
+        "return Math.round((this.lengthCm * this.widthCm * this.heightCm) / 5);"
+      ],
+      [
+        "src/infrastructure/database/repositories/prisma-user.repository.ts",
+        156,
+        "return rawShippers.map(UserMapper.toDomain);"
+      ],
+      [
+        "src/infrastructure/di/container.ts",
+        39,
+        "GetStaffListUseCase,"
+      ],
+      [
+        "src/infrastructure/di/container.ts",
+        103,
+        "private _getStaffListUseCase?: GetStaffListUseCase;"
+      ],
+      [
+        "src/infrastructure/di/container.ts",
+        167,
+        "this._getStaffListUseCase = undefined;"
+      ],
+      [
+        "src/infrastructure/di/container.ts",
+        240,
+        "getStaffList: (): GetStaffListUseCase =>"
+      ],
+      [
+        "src/infrastructure/di/container.ts",
+        241,
+        "(this._getStaffListUseCase ??= new GetStaffListUseCase("
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        13,
+        "GetStaffListQuerySchema,"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        18,
+        "type GetStaffListQueryDTO,"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        19,
+        "type StaffListOutputDTO,"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        40,
+        "* @param {GetStaffListQueryDTO} query Tham số lọc và phân trang"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        41,
+        "* @returns {Promise<Result<StaffListOutputDTO, string>>}"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        43,
+        "export async function getStaffListAction("
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        44,
+        "query: GetStaffListQueryDTO"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        45,
+        "): Promise<Result<StaffListOutputDTO, string>> {"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        52,
+        "const parsed = GetStaffListQuerySchema.safeParse(query);"
+      ],
+      [
+        "src/presentation/actions/staff.actions.ts",
+        59,
+        "const result = await appContainer.staff.getStaffList().execute("
+      ],
+      [
+        "src/presentation/components/orders/order-timeline.tsx",
+        130,
+        "MỚI NHẤT"
+      ]
+    ]
+  }
+}

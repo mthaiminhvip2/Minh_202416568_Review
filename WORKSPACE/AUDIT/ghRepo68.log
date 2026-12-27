@@ -1,0 +1,6 @@
+Exception: 
+Line |
+   4 |  … ath -cne 'C:\\Projects\Trần Thái Minh\WORKSPACE'){throw 'Wrong root'}
+     |                                                      ~~~~~~~~~~~~~~~~~~
+     | Wrong root
+

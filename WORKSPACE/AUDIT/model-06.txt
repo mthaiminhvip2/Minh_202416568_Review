@@ -1,0 +1,25 @@
+## 6. Deployment Diagram
+v_3 | DEPLOYMENT DIAGRAM — TRÌNH DUYỆT · MÁY CHẠY ỨNG DỤNG · SUPABASE · CI
+v_4 | <<device>> Máy người dùng (PC / laptop / điện thoại)
+v_5 | <<executionEnvironment>> Trình duyệt web (Chrome/Edge/Firefox — ES Modules, <dialog>)
+v_6 | <<artifact>> Giao diện "Cho & Nhận" • index.html, pages/*.html (gồm user.html) • ES Modules (js/, posts/) • CSS (base, auth, flow, reviews, admin, posts)
+v_7 | <<artifact>> localStorage • auth_token (JWT HS256, hạn 7 ngày) • auth_user (id, fullName, role)
+v_8 | <<artifact>> Header & Chuông (header.js) • GET .../notifications/unread-count (mỗi 30s) • GET .../reviews/pending?limit=1 (khi tải trang)
+v_9 | <<device>> Máy chạy ứng dụng (start.bat / start.sh)
+v_10 | <<executionEnvironment>> Static HTTP server (127.0.0.1:5500)
+v_11 | <<artifact>> python -m http.server 5500 (hoặc VS Code Live Server) • Phục vụ thư mục frontend/ qua HTTP (ES Modules không chạy với file://)
+v_12 | <<executionEnvironment>> Python 3.11+ (.venv) · Uvicorn (:3000)
+v_13 | <<artifact>> FastAPI app (app.main:app, v0.3.0) • 9 router: auth, users, categories, posts, receive_requests, handovers, notifications, admin, reviews • /docs (Swagger) và /api/health
+v_14 | <<artifact>> Thư viện • fastapi, uvicorn, pydantic, PyJWT, bcrypt • psycopg 3 + psycopg_pool (min 1, max 5)
+v_15 | <<artifact>> backend/.env (POSTGRES_*, JWT_SECRET, CORS_ORIGINS)
+v_16 | <<artifact>> scripts/seed_demo.py (tài khoản & luồng trao nhận mẫu)
+v_17 | <<cloud>> Supabase (PostgreSQL được quản lý)
+v_18 | <<executionEnvironment>> Connection pooler (:5432, session mode)
+v_19 | <<artifact>> *.pooler.supabase.com:5432 • TLS (sslmode=require) • Backend tắt prepared statement nên dùng được cả cổng 6543
+v_20 | <<executionEnvironment>> PostgreSQL 16
+v_21 | <<artifact>> database/schema.sql • 7 bảng: users, categories, posts, receive_requests, handovers, reviews, notifications • Partial UNIQUE index, trigger updated_at & trg_reviews_rules
+v_22 | <<artifact>> Khởi tạo & nâng cấp • init.sql, seed.sql (5 danh mục) • migrations/sprint2.sql, sprint3.sql, sprint3_reviews.sql
+v_23 | Môi trường Kiểm thử Tự động CI (.github/workflows/ci.yml — GitHub Actions ubuntu-latest) • Job backend : Python 3.13 + pytest (78 test: test_api, test_sprint2, test_admin, test_reviews, test_seed, test_docs) chạy trên service container PostgreSQL 16 tạm (không đụng Supabase). • Job frontend : Node.js 20 + npm run test:posts (kiểm tra hợp đồng API Feature 5).
+e_24 | HTTP GET :5500 (HTML/CSS/JS)
+e_25 | HTTP REST JSON :3000 (CORS + Bearer JWT)
+e_26 | PostgreSQL :5432 (TLS)

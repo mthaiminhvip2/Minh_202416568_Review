@@ -1,0 +1,5 @@
+INFO:     Started server process [6000]
+INFO:     Waiting for application startup.
+INFO:     [app.db] Đã kết nối database 127.0.0.1
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:46571 (Press CTRL+C to quit)

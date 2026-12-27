@@ -1,0 +1,420 @@
+
+> delivery-hub-management-system@1.0.0 test
+> npm run test:unit
+
+
+> delivery-hub-management-system@1.0.0 test:unit
+> tsx --test tests/domain/*.test.ts tests/application/*.test.ts tests/infrastructure/*.test.ts tests/presentation/*.test.ts
+
+▶ Application Layer: Auth Use Cases (UC01 - UC03)
+  ▶ UC01: LoginUserUseCase
+    ✔ successfully logs in with valid username and password (3.4537ms)
+    ✔ successfully logs in with email (0.589ms)
+    ✔ rejects with incorrect password (1.3493ms)
+    ✔ rejects locked user account (0.5277ms)
+    ✔ [SEC-P01] temporarily locks account after 5 consecutive failed login attempts (Brute Force Defense) (0.8725ms)
+  ✔ UC01: LoginUserUseCase (8.1619ms)
+  ▶ UC02: ChangePasswordUseCase
+    ✔ successfully changes password with correct current password (0.82ms)
+    ✔ rejects if current password is wrong (0.6409ms)
+    ✔ [SEC-P02] rejects change password when securityContext is missing (Fail-Closed) (0.3495ms)
+  ✔ UC02: ChangePasswordUseCase (2.2573ms)
+  ▶ UC03: UpdateProfileUseCase & GetProfileUseCase
+    ✔ successfully updates fullName and phone (0.7556ms)
+    ✔ rejects if new phone already belongs to another user (0.4406ms)
+    ✔ [SEC-P03] rejects update profile without securityContext (Fail-Closed) (0.2378ms)
+    ✔ gets profile info correctly for authenticated user (0.3492ms)
+    ✔ [SEC-P04] non-admin is prevented from getting another user profile (Anti-IDOR) (0.2294ms)
+    ✔ allows Admin to view another user profile (0.1671ms)
+  ✔ UC03: UpdateProfileUseCase & GetProfileUseCase (2.6195ms)
+✔ Application Layer: Auth Use Cases (UC01 - UC03) (13.8061ms)
+▶ Application Layer: COD & KPI Use Cases (UC21, UC22)
+  ▶ UC21: GetHubStatisticsUseCase
+    ✔ returns status breakdown and shipper KPI performance (8.2443ms)
+  ✔ UC21: GetHubStatisticsUseCase (9.2374ms)
+  ▶ UC22: CreateCODSettlementUseCase & ReviewCODSettlementUseCase
+    ✔ creates settlement, confirms it and rejects when needed (4.6775ms)
+  ✔ UC22: CreateCODSettlementUseCase & ReviewCODSettlementUseCase (4.9385ms)
+✔ Application Layer: COD & KPI Use Cases (UC21, UC22) (14.9211ms)
+▶ Application Layer: Zod Schemas & DTO Validation Suite
+  ▶ Auth Schemas (UC01 - UC03)
+    ✔ LoginInputSchema: accepts valid username or email with password (4.764ms)
+    ✔ ChangePasswordInputSchema: validates password confirmation match (3.6125ms)
+    ✔ UpdateProfileInputSchema: validates fullName and VN mobile phone (1.4937ms)
+  ✔ Auth Schemas (UC01 - UC03) (11.1633ms)
+  ▶ Staff Schemas (UC04 - UC08)
+    ✔ CreateStaffInputSchema: validates staff creation input and role enum (2.1774ms)
+    ✔ AssignShipperZoneInputSchema: validates shipper ID and zone ID (0.9522ms)
+  ✔ Staff Schemas (UC04 - UC08) (3.4223ms)
+  ▶ Order Schemas (UC09 - UC14)
+    ✔ CreateOrderInputSchema: validates complete order creation input (2.4402ms)
+    ✔ CreateOrderInputSchema: rejects invalid weight, negative COD or invalid phone (0.9379ms)
+    ✔ CancelOrderInputSchema: requires non-empty cancellation reason (0.8792ms)
+  ✔ Order Schemas (UC09 - UC14) (4.6976ms)
+  ▶ Shipment & Status Schemas (UC15 - UC20)
+    ✔ CheckInHubInputSchema: validates inbound scanning input (0.9562ms)
+    ✔ AssignOrdersToShipperInputSchema: requires non-empty array of order IDs (1.3767ms)
+    ✔ MarkDeliveredInputSchema: validates POD URL, COD amount, and GPS coordinates (1.6332ms)
+    ✔ MarkFailedAttemptInputSchema: validates valid failure reason from domain enum (1.5057ms)
+  ✔ Shipment & Status Schemas (UC15 - UC20) (6.8509ms)
+  ▶ COD Settlement Schemas (UC22)
+    ✔ CreateCODSettlementInputSchema: validates settlement creation (0.8181ms)
+    ✔ ReviewCODSettlementInputSchema: validates CONFIRM and REJECT decisions (0.8678ms)
+  ✔ COD Settlement Schemas (UC22) (1.908ms)
+  ▶ Public Tracking Schemas (UC23)
+    ✔ PublicTrackingQuerySchema: accepts valid tracking codes and rejects invalid ones (0.6771ms)
+  ✔ Public Tracking Schemas (UC23) (0.7987ms)
+  ▶ Result Pattern Helpers & Interfaces
+    ✔ success() & failure(): construct correct tagged union results (0.8546ms)
+  ✔ Result Pattern Helpers & Interfaces (0.9657ms)
+  ▶ Security Hardening & Penetration Testing Suite (SEC-01 - SEC-06)
+    ✔ [SEC-02] ProofImageUrlSchema: rejects SSRF attacks and accepts whitelisted storage domains (0.7703ms)
+    ✔ [SEC-03] CreateOrderInputSchema: enforces COD max ceiling (50M VND) to prevent numeric overflow (0.567ms)
+    ✔ [SEC-04] Batch Schemas: prevents Unbounded Array DoS attacks (1.1574ms)
+    ✔ [SEC-04] Pagination & Identifier: restricts search string and identifier lengths against DB DoS (1.7166ms)
+    ✔ [SEC-06] Stored XSS: rejects HTML tags and script injections in free-text fields (0.64ms)
+  ✔ Security Hardening & Penetration Testing Suite (SEC-01 - SEC-06) (5.2501ms)
+✔ Application Layer: Zod Schemas & DTO Validation Suite (36.1152ms)
+▶ Application Layer: Hub & Zone Management Use Cases (UC24 - UC28)
+  ▶ UC24: GetHubListUseCase
+    ✔ [TC-07.01.01] returns filtered hubs for Admin by status and search keyword (6.6083ms)
+    ✔ [TC-07.01.02] rejects unauthenticated request (Fail-Closed) and isolates non-Admin hub (0.5236ms)
+  ✔ UC24: GetHubListUseCase (8.5987ms)
+  ▶ UC25: CreateHubUseCase
+    ✔ [TC-07.02.01] allows Admin to create new hub with normalized uppercase code (1.994ms)
+    ✔ [TC-07.02.02] rejects duplicate hub code and blocks Hub Manager from creating hub (0.8779ms)
+  ✔ UC25: CreateHubUseCase (3.2549ms)
+  ▶ UC26: UpdateHubUseCase
+    ✔ [TC-07.03.01] allows Admin to update hub details while keeping code immutable (11.6606ms)
+  ✔ UC26: UpdateHubUseCase (17.9708ms)
+  ▶ UC27: ToggleHubStatusUseCase & Inactive Hub Guard
+    ✔ [TC-07.04.01] toggles clean hub between INACTIVE and ACTIVE (0.7195ms)
+    ✔ [TC-07.04.02] blocks deactivating hub with active orders or pending COD settlements (5.8399ms)
+    ✔ [TC-07.04.03] blocks creating staff or order into INACTIVE hub (0.8594ms)
+  ✔ UC27: ToggleHubStatusUseCase & Inactive Hub Guard (7.8576ms)
+  ▶ UC28: DeliveryZone Management per Hub
+    ✔ [TC-07.05.01] creates and lists delivery zones for a Hub (1.1342ms)
+    ✔ [TC-07.05.02] blocks Hub Manager from other hub and blocks duplicate zone code or staff role (0.6066ms)
+  ✔ UC28: DeliveryZone Management per Hub (1.9955ms)
+✔ Application Layer: Hub & Zone Management Use Cases (UC24 - UC28) (40.6771ms)
+▶ Application Layer: Order & Tracking Use Cases (UC09 - UC14, UC23)
+  ▶ UC09: CreateOrderUseCase
+    ✔ creates order with auto-generated tracking code and auto-calculated shipping fee (4.7588ms)
+    ✔ uses a supplied shipping fee through the fixed-fee strategy (0.9902ms)
+    ✔ [SEC-P05] prevents unauthenticated order creation (Fail-Closed) (0.9827ms)
+  ✔ UC09: CreateOrderUseCase (8.1475ms)
+  ▶ UC10: GetOrderListUseCase
+    ✔ searches and filters orders with pagination (1.6452ms)
+    ✔ [SEC-P06] forces Hub Isolation when non-admin staff queries orders (Anti-BOLA) (0.6592ms)
+  ✔ UC10: GetOrderListUseCase (2.6887ms)
+  ▶ UC11: GetOrderDetailUseCase
+    ✔ retrieves order details along with audit logs (1.3364ms)
+    ✔ [SEC-P07] rejects viewing order belonging to another hub (Anti-BOLA) (0.8061ms)
+  ✔ UC11: GetOrderDetailUseCase (2.5787ms)
+  ▶ UC12: UpdateOrderUseCase
+    ✔ updates receiver address and notes when order is AT_HUB (0.8359ms)
+    ✔ [SEC-P08] blocks Delivery Hijacking: rejects unauthenticated or unauthorized update (0.5551ms)
+  ✔ UC12: UpdateOrderUseCase (1.603ms)
+  ▶ UC13: CancelOrderUseCase
+    ✔ cancels order when at hub and creates audit log (0.8516ms)
+    ✔ [SEC-P09] blocks Shipper or other Hub from cancelling order (0.5316ms)
+  ✔ UC13: CancelOrderUseCase (1.5579ms)
+  ▶ UC14: ImportOrdersUseCase
+    ✔ imports batch of orders successfully (7.679ms)
+  ✔ UC14: ImportOrdersUseCase (8.5188ms)
+  ▶ UC23: GetPublicTrackingUseCase
+    ✔ returns tracking details with masked receiver phone and masked receiver name for privacy (5.6005ms)
+  ✔ UC23: GetPublicTrackingUseCase (5.843ms)
+✔ Application Layer: Order & Tracking Use Cases (UC09 - UC14, UC23) (32.1631ms)
+▶ Application Layer: Shipment & Dispatching Use Cases (UC15 - UC20)
+  ▶ UC15: CheckInHubUseCase
+    ✔ checks in order to hub and updates status to AT_HUB (5.4406ms)
+    ✔ [SEC-P12] blocks Shipper from check-in (RBAC) (0.4622ms)
+  ✔ UC15: CheckInHubUseCase (6.852ms)
+  ▶ UC16: AssignOrdersToShipperUseCase
+    ✔ assigns order to active shipper at the same hub (0.9206ms)
+  ✔ UC16: AssignOrdersToShipperUseCase (1.1495ms)
+  ▶ UC17 & UC18: MarkDeliveredUseCase
+    ✔ marks order delivered with correct COD collected and POD image (1.3573ms)
+    ✔ [SEC-P13] blocks another shipper from marking order delivered (Anti-BOLA) (9.9858ms)
+    ✔ rejects if COD collected does not match order COD amount (35.6361ms)
+  ✔ UC17 & UC18: MarkDeliveredUseCase (51.1278ms)
+  ▶ UC19: MarkFailedAttemptUseCase
+    ✔ marks failed attempt and increments deliveryAttempts counter (1.3656ms)
+    ✔ automatically transitions to RETURN_PENDING when customer rejects permanently (0.7344ms)
+  ✔ UC19: MarkFailedAttemptUseCase (2.4363ms)
+  ▶ UC20: ProcessReturnOrderUseCase
+    ✔ transitions return lifecycle: RETURN_PENDING -> RETURNED (8.1954ms)
+    ✔ [SEC-P14] blocks Shipper from processing returns (RBAC) (1.8325ms)
+  ✔ UC20: ProcessReturnOrderUseCase (10.2909ms)
+✔ Application Layer: Shipment & Dispatching Use Cases (UC15 - UC20) (72.8799ms)
+▶ Application Layer: Staff Use Cases (UC04 - UC08)
+  ▶ UC04: GetStaffListUseCase
+    ✔ returns paginated staff list with enriched hub names (3.6251ms)
+    ✔ enforces RBAC: Hub Manager only sees staff from their hub (0.6382ms)
+  ✔ UC04: GetStaffListUseCase (5.407ms)
+  ▶ UC05: CreateStaffUseCase
+    ✔ successfully creates new staff with hashed password (1.1322ms)
+    ✔ rejects duplicate username (0.6981ms)
+    ✔ [SEC-P10] rejects creating staff without securityContext (Fail-Closed) (0.554ms)
+    ✔ [SEC-P11] prevents Hub Manager from creating Admin account (3.2433ms)
+  ✔ UC05: CreateStaffUseCase (7.0153ms)
+  ▶ UC06: UpdateStaffUseCase
+    ✔ updates staff profile and transfers hub (1.2102ms)
+  ✔ UC06: UpdateStaffUseCase (1.4767ms)
+  ▶ UC07: ToggleStaffStatusUseCase
+    ✔ deactivates and activates staff account (0.4169ms)
+    ✔ prevents user from locking their own account (0.3505ms)
+  ✔ UC07: ToggleStaffStatusUseCase (0.9443ms)
+  ▶ UC08: AssignShipperZoneUseCase
+    ✔ assigns zone to shipper matching hub (0.5507ms)
+  ✔ UC08: AssignShipperZoneUseCase (0.6336ms)
+✔ Application Layer: Staff Use Cases (UC04 - UC08) (16.4283ms)
+▶ Domain Layer: Value Objects Test Suite
+  ✔ TrackingCode: validates format and generates correctly (3.6662ms)
+  ✔ PhoneNumber: validates VN phone numbers and masks correctly for UC23 (0.5402ms)
+  ✔ Money: arithmetic, non-negative validation, and formatting (38.305ms)
+  ✔ Address: builds full address correctly (0.2875ms)
+  ✔ PackageDimensions: volumetric weight calculation (0.2255ms)
+  ✔ Coordinates: distance calculation via Haversine (0.9098ms)
+✔ Domain Layer: Value Objects Test Suite (45.8404ms)
+▶ Domain Layer: Order State Machine & Business Invariants
+  ✔ Order lifecycle: CREATED -> AT_HUB -> OUT_FOR_DELIVERY -> DELIVERED (0.8302ms)
+  ✔ Order: blocks invalid status transition (0.4435ms)
+  ✔ Order: 3 failed delivery attempts triggers RETURN_PENDING (0.5652ms)
+✔ Domain Layer: Order State Machine & Business Invariants (2.2387ms)
+▶ Domain Layer: User, Hub & COD Settlement Entities
+  ✔ User: role checking, login recording, and deactivation (0.4475ms)
+  ✔ CODSettlement: confirm and reject flow (0.3212ms)
+✔ Domain Layer: User, Hub & COD Settlement Entities (0.9362ms)
+▶ Shipping fee strategies
+  ✔ charges the base fee through the included weight and rounds excess up by tariff step (1.0924ms)
+  ✔ calculates extra fee steps from billable weight, including volumetric weight (0.3209ms)
+  ✔ uses the supplied fixed fee instead of the standard weight tariff (0.1913ms)
+✔ Shipping fee strategies (3.014ms)
+▶ Infrastructure Layer: Data Mappers & Type Helpers Test Suite
+  ▶ Mapper Helpers: toBigInt, fromBigInt, fromDecimal
+    ✔ toBigInt: converts numbers and strings to bigint safely (1.7666ms)
+    ✔ fromBigInt: converts bigint to string safely without overflow (0.6882ms)
+    ✔ fromDecimal: handles numbers, string decimals, and decimal-like objects (0.3001ms)
+  ✔ Mapper Helpers: toBigInt, fromBigInt, fromDecimal (3.7857ms)
+  ▶ OrderMapper
+    ✔ toDomain: correctly reconstructs rich Order entity with Value Objects (2.3587ms)
+    ✔ toPersistenceCreate: converts Domain Order to Prisma Create Input (0.6253ms)
+  ✔ OrderMapper (3.2823ms)
+  ▶ UserMapper
+    ✔ toDomain & toPersistenceCreate: converts User entity two-way (0.6868ms)
+  ✔ UserMapper (0.9193ms)
+  ▶ HubMapper
+    ✔ toDomain & toPersistenceCreate: converts Hub entity two-way (0.4816ms)
+  ✔ HubMapper (0.7189ms)
+  ▶ DeliveryZoneMapper
+    ✔ toDomain & toPersistenceCreate: converts DeliveryZone entity two-way (0.3649ms)
+  ✔ DeliveryZoneMapper (0.4648ms)
+  ▶ OrderStatusLogMapper
+    ✔ toDomain & toPersistenceCreate: converts OrderStatusLog entity with Coordinates (0.553ms)
+  ✔ OrderStatusLogMapper (0.6679ms)
+  ▶ CODSettlementMapper
+    ✔ toDomain & toPersistenceCreate: converts CODSettlement with details (0.6829ms)
+  ✔ CODSettlementMapper (0.7874ms)
+✔ Infrastructure Layer: Data Mappers & Type Helpers Test Suite (11.6208ms)
+▶ Infrastructure Layer: Prisma Schema & Indexing Integrity Test Suite
+  ✔ Prisma Schema: File exists and uses PostgreSQL provider (1.4349ms)
+  ✔ Prisma Schema: Contains all 8 core models from database_design.md (0.2379ms)
+  ✔ Prisma Schema: Contains all 7 Enums matching Domain Constants (0.1807ms)
+  ✔ Prisma Indexing: All 12 indexes for 23 Use Cases are present (0.1652ms)
+  ✔ Prisma Client: client.ts exports singleton instance properly (2.4312ms)
+✔ Infrastructure Layer: Prisma Schema & Indexing Integrity Test Suite (7.2701ms)
+prisma:query SELECT 1
+prisma:query SELECT "public"."hubs"."id", "public"."hubs"."code", "public"."hubs"."name", "public"."hubs"."address", "public"."hubs"."province", "public"."hubs"."district", "public"."hubs"."ward", "public"."hubs"."phone", "public"."hubs"."status"::text, "public"."hubs"."created_at", "public"."hubs"."updated_at" FROM "public"."hubs" WHERE ("public"."hubs"."code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+▶ Infrastructure Layer: Prisma Repositories Integration Test Suite
+  ▶ PrismaHubRepository
+    ✖ findByCode & findById: returns rich Hub domain entity
+    ✖ findAll: filters by status correctly
+  ✖ PrismaHubRepository
+  ▶ PrismaUserRepository
+    ✖ findByUsername & findByEmail: authenticates user properly
+    ✖ findActiveShippersByHub: retrieves available shippers at hub (UC16)
+    ✖ search: supports pagination and multi-field keyword filtering (UC04)
+  ✖ PrismaUserRepository
+  ▶ PrismaDeliveryZoneRepository
+    ✖ findByCode & findAssignedZonesByShipper: manages zones & shipper assignments (UC08)
+  ✖ PrismaDeliveryZoneRepository
+  ▶ PrismaOrderRepository
+    ✖ findByTrackingCode: retrieves seed orders accurately (UC15, UC23)
+    ✖ findByHubAndStatus: filters hub inventory (UC10, UC16)
+    ✖ countByStatus: generates KPI dashboard metrics correctly (UC21)
+    ✖ search: paginates and filters by receiver phone and status (UC10)
+    ✖ saveWithAuditLog: ACID transaction creates order and audit log atomically
+    ✖ assignOrdersBatch: assigns multiple orders to shipper atomically (UC16)
+  ✖ PrismaOrderRepository
+  ▶ PrismaCODSettlementRepository
+    ✖ save & findByCode: creates and retrieves settlement with detail lines (UC22)
+    ✖ hasOrdersInActiveSettlement: detects orders already in pending/confirmed settlements
+  ✖ PrismaCODSettlementRepository
+  ▶ Batch Loading & Aggregation Performance Repositories
+    ✖ findByIds: batch loads hubs and users in a single query
+    ✖ getShipperPerformanceStats: aggregates shipper performance in 1 groupBy query
+  ✖ Batch Loading & Aggregation Performance Repositories
+✖ Infrastructure Layer: Prisma Repositories Integration Test Suite (223.0084ms)
+▶ Infrastructure Layer: Security & Configuration Integrity Suite
+  ▶ Config Module (env.ts)
+    ✔ env: successfully validates and loads environment variables (0.4276ms)
+  ✔ Config Module (env.ts) (0.9527ms)
+  ▶ JwtAuthTokenService (Token Lifecycle & Revocation)
+    ✔ generateToken: automatically injects a unique jti identifier (6.2593ms)
+    ✔ revokeToken: revokes token by jti and prevents further verification (0.9506ms)
+  ✔ JwtAuthTokenService (Token Lifecycle & Revocation) (7.4661ms)
+  ▶ JwtAuthTokenService (Brute-Force & Lockout Protection)
+    ✔ recordFailedLogin & checkLoginLockout: temporarily locks account after 5 failed attempts (1.3393ms)
+  ✔ JwtAuthTokenService (Brute-Force & Lockout Protection) (1.5868ms)
+✔ Infrastructure Layer: Security & Configuration Integrity Suite (10.6231ms)
+▶ Presentation Layer: Server Actions Test Suite (UC01 - UC23)
+  ▶ Presentation Helpers: Form Parser & Session
+    ✔ parseActionInput: passes plain objects and parses FormData (84.4536ms)
+    ✔ sessionHelper: manages cookies and validates requireAuth (67.2696ms)
+  ✔ Presentation Helpers: Form Parser & Session (153.1415ms)
+  ▶ Auth Actions (UC01 - UC03)
+    ✔ loginAction: validates Zod input and rejects invalid login (147.6602ms)
+    ✔ loginAction & getCurrentUserAction & logoutAction: complete auth lifecycle (339.5987ms)
+  ✔ Auth Actions (UC01 - UC03) (487.6711ms)
+  ▶ Staff Actions (UC04 - UC08)
+    ✔ manages staff lifecycle: list, create, update, toggle and assign zone (132.9266ms)
+  ✔ Staff Actions (UC04 - UC08) (133.154ms)
+  ▶ Order Actions (UC09 - UC14)
+    ✔ creates, lists, gets detail, updates and cancels orders (73.2755ms)
+  ✔ Order Actions (UC09 - UC14) (73.5663ms)
+  ▶ Shipment Actions (UC15 - UC20)
+    ✔ executes full shipment lifecycle: check-in, assign, deliver with COD & POD (66.6371ms)
+    ✔ handles failed delivery attempt and returns lifecycle (UC19, UC20) (69.616ms)
+  ✔ Shipment Actions (UC15 - UC20) (136.5482ms)
+  ▶ COD & KPI Actions (UC21, UC22)
+    ✔ generates statistics and handles settlement lifecycle (107.1866ms)
+  ✔ COD & KPI Actions (UC21, UC22) (107.8152ms)
+  ▶ Public Tracking Action (UC23)
+    ✔ trackOrderPublicAction: allows public access and masks phone number (180.6404ms)
+  ✔ Public Tracking Action (UC23) (181.1958ms)
+✔ Presentation Layer: Server Actions Test Suite (UC01 - UC23) (1274.301ms)
+▶ Presentation Layer: Hooks & Components Module Integrity Test
+  ✔ PresentationModule correctly exports hooks, components and actions (7.5591ms)
+  ✔ maskReceiverName: masks recipient full name safely against PII scraping (0.3239ms)
+  ✔ domain constants are rigorously exposed for UI badge mapping (0.104ms)
+✔ Presentation Layer: Hooks & Components Module Integrity Test (9.0075ms)
+▶ Order status Observer
+  ✔ notifies subscribers and stops notifying after unsubscribe (1.5368ms)
+  ✔ refreshes each route and propagates observer failures (0.6655ms)
+✔ Order status Observer (3.4288ms)
+ℹ tests 144
+ℹ suites 76
+ℹ pass 128
+ℹ fail 0
+ℹ cancelled 16
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4946.7617
+
+✖ failing tests:
+
+test at tests\infrastructure\repositories.test.ts:82:5
+✖ findByCode & findById: returns rich Hub domain entity
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:96:5
+✖ findAll: filters by status correctly
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:81:3
+✖ PrismaHubRepository
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:105:5
+✖ findByUsername & findByEmail: authenticates user properly
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:122:5
+✖ findActiveShippersByHub: retrieves available shippers at hub (UC16)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:130:5
+✖ search: supports pagination and multi-field keyword filtering (UC04)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:104:3
+✖ PrismaUserRepository
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:146:5
+✖ findByCode & findAssignedZonesByShipper: manages zones & shipper assignments (UC08)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:145:3
+✖ PrismaDeliveryZoneRepository
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:160:5
+✖ findByTrackingCode: retrieves seed orders accurately (UC15, UC23)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:173:5
+✖ findByHubAndStatus: filters hub inventory (UC10, UC16)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:181:5
+✖ countByStatus: generates KPI dashboard metrics correctly (UC21)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:190:5
+✖ search: paginates and filters by receiver phone and status (UC10)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:203:5
+✖ saveWithAuditLog: ACID transaction creates order and audit log atomically
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:245:5
+✖ assignOrdersBatch: assigns multiple orders to shipper atomically (UC16)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:159:3
+✖ PrismaOrderRepository
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:293:5
+✖ save & findByCode: creates and retrieves settlement with detail lines (UC22)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:317:5
+✖ hasOrdersInActiveSettlement: detects orders already in pending/confirmed settlements
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:292:3
+✖ PrismaCODSettlementRepository
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:366:5
+✖ findByIds: batch loads hubs and users in a single query
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:376:5
+✖ getShipperPerformanceStats: aggregates shipper performance in 1 groupBy query
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:365:3
+✖ Batch Loading & Aggregation Performance Repositories
+  'test did not finish before its parent and was cancelled'
+
+test at tests\infrastructure\repositories.test.ts:37:1
+✖ Infrastructure Layer: Prisma Repositories Integration Test Suite (223.0084ms)
+  AssertionError [ERR_ASSERTION]: Hub Hanoi must exist in seeded DB
+      at SuiteContext.<anonymous> (C:\Projects\Trần Thái Minh\WORKSPACE\run15\tests\infrastructure\repositories.test.ts:63:12)
+      at async TestHook.run (node:internal/test_runner/test:1409:7)
+      at async Suite.runHook (node:internal/test_runner/test:1289:9)
+      at async Suite.run (node:internal/test_runner/test:1899:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: null,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,38 @@
+
+> delivery-hub-management-system@1.0.0 db:seed
+> tsx src/infrastructure/database/prisma/seed.ts
+
+🚀 [SEED] Bắt đầu quá trình nạp dữ liệu mẫu vào PostgreSQL...
+
+🧹 [BƯỚC 1/6] Dọn dẹp dữ liệu cũ trong các bảng...
+   ✔ Đã làm sạch toàn bộ dữ liệu cũ.
+
+🏢 [BƯỚC 2/6] Tạo danh sách Trạm giao nhận mẫu (Hubs)...
+   ✔ Tạo thành công: [HUB-HAN-01] Trạm Giao Nhận Cầu Giấy - Hà Nội
+   ✔ Tạo thành công: [HUB-SGN-01] Trạm Giao Nhận Bến Nghé - TP.HCM
+
+👥 [BƯỚC 3/6] Tạo danh sách Tài khoản Nhân sự (Admin, Manager, Staff, Shipper)...
+   ✔ Admin     : admin | love2206nm@gmail.com
+   ✔ Manager   : manager.cg | manager.cg@delivery.vn
+   ✔ Staff     : staff.cg | staff.cg@delivery.vn
+   ✔ Shipper 1 : shipper01 | 0904000004
+   ✔ Shipper 2 : shipper02 | 0905000005
+
+🗺️ [BƯỚC 4/6] Tạo tuyến đường địa bàn và phân công cho Shipper...
+   ✔ Gán [shipper01] -> Tuyến Dịch Vọng Hậu - Trần Thái Tông
+   ✔ Gán [shipper02] -> Tuyến Mai Dịch - Hồ Tùng Mậu
+
+📦 [BƯỚC 5/6] Tạo 5 Đơn hàng mẫu ở các trạng thái khác nhau...
+   ✔ [TRK-20261029-0001] -> CREATED
+   ✔ [TRK-20261029-0002] -> AT_HUB (Tại trạm Cầu Giấy)
+   ✔ [TRK-20261029-0003] -> OUT_FOR_DELIVERY (Shipper 01 đang giao)
+   ✔ [TRK-20261029-0004] -> DELIVERED (Đã thu COD 250.000đ)
+   ✔ [TRK-20261029-0005] -> FAILED_ATTEMPT (Lần 1 không liên lạc được)
+
+📜 [BƯỚC 6/6] Tạo bản ghi Kiểm vết lịch sử hành trình (OrderStatusLogs)...
+   ✔ Đã tạo 4 bản ghi kiểm vết mẫu cho Timeline tracking.
+
+🎉 [HOÀN TẤT] Quá trình seed dữ liệu thành công 100%!
+👉 Bây giờ bạn có thể mở giao diện quản lý bằng lệnh:
+   $ npm run db:studio
+

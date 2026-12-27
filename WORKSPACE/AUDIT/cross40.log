@@ -1,0 +1,5 @@
+stored {'at': '2026-12-27T12:32:01+07:00', 'U': {'orders': 15, 'confirmed': 250000}, 'B': {'matched_post': 2, 'excluded_same_title': 1, 'D06': 3, 'D07': 4, 'D14': [13, 13, 0], 'D18': None}, 'F': {'matched_post': 1, 'excluded_same_title': 0, 'D06': 2, 'D07': 3, 'D14': [13, 13, 0], 'D18': [[25, 25, 0, 17, 41]]}}
+projected [('UR', 8, ['E12', 'E18', 'E22', 'E23', 'E25', 'E26']), ('DR', 2, ['E11', 'E19'])]
+15 Git archive same bytes 466 raw blob same 37 CRLF only 429
+08 Git archive same bytes 248 raw blob same 60 CRLF only 188
+Git objects in original ZIP archives verified

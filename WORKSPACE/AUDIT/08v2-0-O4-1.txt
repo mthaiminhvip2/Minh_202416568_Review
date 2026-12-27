@@ -1,0 +1,79 @@
+1 Mã story | Feature | Story / Task | Mã task | Loại | Story points | Ước lượng (giờ) | Còn lại (giờ) | Trạng thái
+2 US6.1 | Feature 6 | Xem hồ sơ cá nhân | 1.0 | 3 | 0 | Done
+3 API xem hồ sơ cá nhân | T6.1-1 | Backend | 1.0 | 0 | Done
+4 Trang hồ sơ cá nhân | T6.1-2 | Frontend | 2.0 | 0 | Done
+5 US6.2 | Feature 6 | Cập nhật thông tin cá nhân | 2.0 | 6 | 0 | Done
+6 Thêm cột số điện thoại, địa chỉ cho users (migration sprint 2) | T6.2-1 | Database | 1.0 | 0 | Done
+7 API cập nhật hồ sơ, kiểm tra dữ liệu | T6.2-2 | Backend | 2.0 | 0 | Done
+8 Form sửa hồ sơ trong trang cá nhân | T6.2-3 | Frontend | 2.0 | 0 | Done
+9 Test cập nhật hồ sơ hợp lệ và không hợp lệ | T6.2-4 | Kiểm thử | 1.0 | 0 | Done
+10 US6.3 | Feature 6 | Xem các bài đăng của mình | 2.0 | 3 | 0 | Done
+11 API danh sách bài của tôi kèm trạng thái | T6.3-1 | Backend | 1.0 | 0 | Done
+12 Danh sách bài đã đăng trong trang cá nhân | T6.3-2 | Frontend | 2.0 | 0 | Done
+13 US7.1 | Feature 7 | Tìm bài đăng theo từ khóa | 3.0 | 5 | 0 | Done
+14 Chỉ mục tìm kiếm theo tiêu đề và mô tả | T7.1-1 | Database | 1.0 | 0 | Done
+15 Tham số tìm theo từ khóa cho API danh sách bài | T7.1-2 | Backend | 2.0 | 0 | Done
+16 Ô tìm kiếm và thông báo không có kết quả | T7.1-3 | Frontend | 2.0 | 0 | Done
+17 US7.2 | Feature 7 | Lọc bài đăng theo danh mục | 2.0 | 2 | 0 | Done
+18 Lọc bài theo danh mục | T7.2-1 | Backend | 1.0 | 0 | Done
+19 Bộ lọc danh mục và nút xóa lọc | T7.2-2 | Frontend | 1.0 | 0 | Done
+20 US7.3 | Feature 7 | Lọc bài đăng theo khu vực | 2.0 | 2 | 0 | Done
+21 Lọc bài theo khu vực | T7.3-1 | Backend | 1.0 | 0 | Done
+22 Bộ lọc khu vực | T7.3-2 | Frontend | 1.0 | 0 | Done
+23 US7.4 | Feature 7 | Lọc theo trạng thái | 1.0 | 3 | 0 | Done
+24 Lọc bài theo trạng thái | T7.4-1 | Backend | 1.0 | 0 | Done
+25 Bộ lọc trạng thái | T7.4-2 | Frontend | 1.0 | 0 | Done
+26 Test kết hợp từ khóa và các bộ lọc | T7.4-3 | Kiểm thử | 1.0 | 0 | Done
+27 US7.5 | Feature 7 | Xem chi tiết bài đăng | 1.0 | 1 | 0 | Done
+28 Mở chi tiết từ kết quả tìm kiếm và nút xin nhận | T7.5-1 | Frontend | 1.0 | 0 | Done
+29 US8.1 | Feature 8 | Gửi yêu cầu nhận món đồ | 3.0 | 8 | 0 | Done
+30 Bảng receive_requests và ràng buộc một yêu cầu chờ mỗi bài | T8.1-1 | Database | 2.0 | 0 | Done
+31 API gửi yêu cầu: bài còn đồ, không xin bài của mình | T8.1-2 | Backend | 3.0 | 0 | Done
+32 Khung gửi yêu cầu ở trang chi tiết bài | T8.1-3 | Frontend | 2.0 | 0 | Done
+33 Test gửi yêu cầu hợp lệ, trùng, xin bài của mình | T8.1-4 | Kiểm thử | 1.0 | 0 | Done
+34 US8.2 | Feature 8 | Viết lời nhắn khi gửi yêu cầu | 1.0 | 2 | 0 | Done
+35 Lưu lời nhắn cùng yêu cầu | T8.2-1 | Backend | 1.0 | 0 | Done
+36 Ô nhập lời nhắn và giới hạn độ dài | T8.2-2 | Frontend | 1.0 | 0 | Done
+37 US8.3 | Feature 8 | Xem yêu cầu đã gửi | 2.0 | 5 | 0 | Done
+38 API danh sách yêu cầu đã gửi | T8.3-1 | Backend | 2.0 | 0 | Done
+39 Trang "Yêu cầu của tôi" | T8.3-2 | Frontend | 3.0 | 0 | Done
+40 US8.4 | Feature 8 | Hủy yêu cầu đang chờ | 2.0 | 2 | 0 | Done
+41 API hủy yêu cầu đang chờ của chính mình | T8.4-1 | Backend | 1.0 | 0 | Done
+42 Nút hủy yêu cầu kèm xác nhận | T8.4-2 | Frontend | 1.0 | 0 | Done
+43 US8.5 | Feature 8 | Xem kết quả xét duyệt | 1.0 | 1 | 0 | Done
+44 Nhãn trạng thái chờ duyệt, chấp nhận, từ chối, đã hủy | T8.5-1 | Frontend | 1.0 | 0 | Done
+45 US9.1 | Feature 9 | Xem danh sách yêu cầu nhận đồ | 2.0 | 5 | 0 | Done
+46 API danh sách yêu cầu của một bài, chỉ chủ bài xem | T9.1-1 | Backend | 2.0 | 0 | Done
+47 Trang danh sách yêu cầu của bài | T9.1-2 | Frontend | 3.0 | 0 | Done
+48 US9.2 | Feature 9 | Chấp nhận một yêu cầu | 3.0 | 5 | 0 | Done
+49 API chấp nhận yêu cầu, chuyển bài sang đã giữ (transaction) | T9.2-1 | Backend | 3.0 | 0 | Done
+50 Nút chấp nhận và cập nhật danh sách | T9.2-2 | Frontend | 1.0 | 0 | Done
+51 Test chấp nhận: quyền chủ bài, yêu cầu không còn chờ | T9.2-3 | Kiểm thử | 1.0 | 0 | Done
+52 US9.3 | Feature 9 | Từ chối yêu cầu | 2.0 | 3 | 0 | Done
+53 API từ chối yêu cầu kèm lý do | T9.3-1 | Backend | 2.0 | 0 | Done
+54 Nút từ chối và ô nhập lý do | T9.3-2 | Frontend | 1.0 | 0 | Done
+55 US9.4 | Feature 9 | Hủy việc giữ đồ | 3.0 | 4 | 0 | Done
+56 API hủy giữ đồ, trả bài về còn đồ | T9.4-1 | Backend | 2.0 | 0 | Done
+57 Nút hủy giữ đồ kèm xác nhận | T9.4-2 | Frontend | 1.0 | 0 | Done
+58 Test hủy giữ đồ và trạng thái yêu cầu | T9.4-3 | Kiểm thử | 1.0 | 0 | Done
+59 US10.1 | Feature 10 | Xem liên hệ của người nhận | 2.0 | 4 | 0 | Done
+60 API bàn giao trả liên hệ người nhận cho chủ bài | T10.1-1 | Backend | 2.0 | 0 | Done
+61 Trang bàn giao: khối liên hệ người nhận | T10.1-2 | Frontend | 2.0 | 0 | Done
+62 US10.2 | Feature 10 | Xem liên hệ của người cho | 1.0 | 2 | 0 | Done
+63 Trả liên hệ người cho cho người nhận được chọn | T10.2-1 | Backend | 1.0 | 0 | Done
+64 Khối liên hệ người cho | T10.2-2 | Frontend | 1.0 | 0 | Done
+65 US10.3 | Feature 10 | Cập nhật thông tin bàn giao | 3.0 | 5 | 0 | Done
+66 Bảng/cột thông tin bàn giao: phương thức, thời gian, địa điểm | T10.3-1 | Database | 1.0 | 0 | Done
+67 API cập nhật thông tin bàn giao | T10.3-2 | Backend | 2.0 | 0 | Done
+68 Form thời gian, địa điểm bàn giao | T10.3-3 | Frontend | 2.0 | 0 | Done
+69 US10.4 | Feature 10 | Xác nhận đã bàn giao | 3.0 | 5 | 0 | Done
+70 API xác nhận đã bàn giao, bài chuyển sang đã trao | T10.4-1 | Backend | 2.0 | 0 | Done
+71 Nút xác nhận bàn giao | T10.4-2 | Frontend | 1.0 | 0 | Done
+72 Test luồng xin nhận – chấp nhận – bàn giao | T10.4-3 | Kiểm thử | 2.0 | 0 | Done
+73 US10.5 | Feature 10 | Xem lịch sử trao nhận | 2.0 | 4 | 0 | Done
+74 API lịch sử trao nhận theo vai trò | T10.5-1 | Backend | 2.0 | 0 | Done
+75 Trang lịch sử trao nhận | T10.5-2 | Frontend | 2.0 | 0 | Done
+76 – | Việc chung của sprint | 7 | 0 | Done
+77 Viết migration sprint2.sql | C2-1 | Database | 1.0 | 0 | Done
+78 Cập nhật đặc tả API Sprint 2 (apispec.md) | C2-2 | Tài liệu | 2.0 | 0 | Done
+79 Sprint planning, review và retrospective | C2-3 | Tài liệu | 4.0 | 0 | Done

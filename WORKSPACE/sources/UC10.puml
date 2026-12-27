@@ -1,0 +1,35 @@
+@startuml UC10_TraCuuDanhSachDonHang
+title UC10: Tra cứu danh sách đơn hàng (F03)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Người dùng nội bộ|
+start
+:Nhập từ khóa tìm kiếm, bộ lọc trạng thái, thời gian & phân trang;
+
+|Hệ thống (Application)|
+if (Có SecurityContext?) then (Không)
+  :Từ chối truy cập (Fail-Closed);
+  stop
+endif
+if (Độ dài từ khóa <= 100 ký tự?) then (Vượt giới hạn)
+  :Trả về lỗi validation (Chống DB DoS);
+  stop
+endif
+if (Role là gì?) then (ADMIN)
+  :Cho phép lọc toàn quốc hoặc theo hubId chọn;
+elseif (HUB_MANAGER / HUB_STAFF)
+  :Khóa cứng phạm vi currentHubId = securityContext.hubId (Hub Isolation);
+else (SHIPPER)
+  :Khóa cứng phạm vi assignedShipperId = securityContext.userId (Data Ownership);
+endif
+
+|Cơ sở dữ liệu|
+:Truy vấn danh sách Orders theo bộ lọc bảo mật & phân trang;
+
+|Hệ thống (Application)|
+:Trả về danh sách đơn hàng;
+|Người dùng nội bộ|
+:Hiển thị bảng danh sách đơn hàng;
+stop
+@enduml

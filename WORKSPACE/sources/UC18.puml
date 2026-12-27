@@ -1,0 +1,31 @@
+@startuml UC18_GhiNhanThuTienCODKhiGiao
+title UC18: Ghi nhận thu tiền COD & Chốt trạng thái DELIVERED (F04)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Shipper|
+start
+:Nhập số tiền COD thực tế đã thu từ người nhận (codCollected);
+
+|Hệ thống (Application & Domain)|
+if (order.codAmount > 0?) then (Có thu hộ COD)
+  if (codCollected == order.codAmount?) then (Không khớp số tiền)
+    :Từ chối chốt đơn (Yêu cầu thu đủ chính xác tiền COD);
+    |Shipper|
+    stop
+  endif
+else (Không có COD)
+  :Xác nhận codCollected == 0;
+endif
+
+|Cơ sở dữ liệu (ACID Transaction)|
+:Bắt đầu Transaction;
+:Cập nhật order.currentStatus = DELIVERED;
+:Lưu ảnh POD, tọa độ GPS & số tiền COD đã thu vào OrderStatusLog;
+:Commit Transaction;
+
+|Hệ thống (Application & Domain)|
+:Thông báo giao hàng thành công & ghi nhận nghĩa vụ nộp COD cho Shipper;
+|Shipper|
+stop
+@enduml

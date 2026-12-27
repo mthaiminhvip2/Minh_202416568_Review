@@ -1,0 +1,398 @@
+
+> delivery-hub-management-system@1.0.0 db:seed
+> tsx src/infrastructure/database/prisma/seed.ts
+
+🚀 [SEED] Bắt đầu quá trình nạp dữ liệu mẫu vào PostgreSQL...
+
+🧹 [BƯỚC 1/6] Dọn dẹp dữ liệu cũ trong các bảng...
+   ✔ Đã làm sạch toàn bộ dữ liệu cũ.
+
+🏢 [BƯỚC 2/6] Tạo danh sách Trạm giao nhận mẫu (Hubs)...
+   ✔ Tạo thành công: [HUB-HAN-01] Trạm Giao Nhận Cầu Giấy - Hà Nội
+   ✔ Tạo thành công: [HUB-SGN-01] Trạm Giao Nhận Bến Nghé - TP.HCM
+
+👥 [BƯỚC 3/6] Tạo danh sách Tài khoản Nhân sự (Admin, Manager, Staff, Shipper)...
+   ✔ Admin     : admin | love2206nm@gmail.com
+   ✔ Manager   : manager.cg | manager.cg@delivery.vn
+   ✔ Staff     : staff.cg | staff.cg@delivery.vn
+   ✔ Shipper 1 : shipper01 | 0904000004
+   ✔ Shipper 2 : shipper02 | 0905000005
+
+🗺️ [BƯỚC 4/6] Tạo tuyến đường địa bàn và phân công cho Shipper...
+   ✔ Gán [shipper01] -> Tuyến Dịch Vọng Hậu - Trần Thái Tông
+   ✔ Gán [shipper02] -> Tuyến Mai Dịch - Hồ Tùng Mậu
+
+📦 [BƯỚC 5/6] Tạo 5 Đơn hàng mẫu ở các trạng thái khác nhau...
+   ✔ [TRK-20261029-0001] -> CREATED
+   ✔ [TRK-20261029-0002] -> AT_HUB (Tại trạm Cầu Giấy)
+   ✔ [TRK-20261029-0003] -> OUT_FOR_DELIVERY (Shipper 01 đang giao)
+   ✔ [TRK-20261029-0004] -> DELIVERED (Đã thu COD 250.000đ)
+   ✔ [TRK-20261029-0005] -> FAILED_ATTEMPT (Lần 1 không liên lạc được)
+
+📜 [BƯỚC 6/6] Tạo bản ghi Kiểm vết lịch sử hành trình (OrderStatusLogs)...
+   ✔ Đã tạo 4 bản ghi kiểm vết mẫu cho Timeline tracking.
+
+🎉 [HOÀN TẤT] Quá trình seed dữ liệu thành công 100%!
+👉 Bây giờ bạn có thể mở giao diện quản lý bằng lệnh:
+   $ npm run db:studio
+
+
+> delivery-hub-management-system@1.0.0 test:unit
+> tsx --test tests/domain/*.test.ts tests/application/*.test.ts tests/infrastructure/*.test.ts tests/presentation/*.test.ts
+
+▶ Application Layer: Auth Use Cases (UC01 - UC03)
+  ▶ UC01: LoginUserUseCase
+    ✔ successfully logs in with valid username and password (2.8846ms)
+    ✔ successfully logs in with email (0.4839ms)
+    ✔ rejects with incorrect password (0.6412ms)
+    ✔ rejects locked user account (0.4671ms)
+    ✔ [SEC-P01] temporarily locks account after 5 consecutive failed login attempts (Brute Force Defense) (0.7543ms)
+  ✔ UC01: LoginUserUseCase (6.4211ms)
+  ▶ UC02: ChangePasswordUseCase
+    ✔ successfully changes password with correct current password (0.5488ms)
+    ✔ rejects if current password is wrong (0.3146ms)
+    ✔ [SEC-P02] rejects change password when securityContext is missing (Fail-Closed) (0.1965ms)
+  ✔ UC02: ChangePasswordUseCase (1.3546ms)
+  ▶ UC03: UpdateProfileUseCase & GetProfileUseCase
+    ✔ successfully updates fullName and phone (0.5212ms)
+    ✔ rejects if new phone already belongs to another user (0.2964ms)
+    ✔ [SEC-P03] rejects update profile without securityContext (Fail-Closed) (0.1681ms)
+    ✔ gets profile info correctly for authenticated user (0.3295ms)
+    ✔ [SEC-P04] non-admin is prevented from getting another user profile (Anti-IDOR) (0.1422ms)
+    ✔ allows Admin to view another user profile (0.1047ms)
+  ✔ UC03: UpdateProfileUseCase & GetProfileUseCase (1.8661ms)
+✔ Application Layer: Auth Use Cases (UC01 - UC03) (10.3014ms)
+▶ Application Layer: COD & KPI Use Cases (UC21, UC22)
+  ▶ UC21: GetHubStatisticsUseCase
+    ✔ returns status breakdown and shipper KPI performance (6.0721ms)
+  ✔ UC21: GetHubStatisticsUseCase (9.4055ms)
+  ▶ UC22: CreateCODSettlementUseCase & ReviewCODSettlementUseCase
+    ✔ creates settlement, confirms it and rejects when needed (14.0211ms)
+  ✔ UC22: CreateCODSettlementUseCase & ReviewCODSettlementUseCase (14.5201ms)
+✔ Application Layer: COD & KPI Use Cases (UC21, UC22) (27.2116ms)
+▶ Application Layer: Zod Schemas & DTO Validation Suite
+  ▶ Auth Schemas (UC01 - UC03)
+    ✔ LoginInputSchema: accepts valid username or email with password (4.1741ms)
+    ✔ ChangePasswordInputSchema: validates password confirmation match (2.3262ms)
+    ✔ UpdateProfileInputSchema: validates fullName and VN mobile phone (1.443ms)
+  ✔ Auth Schemas (UC01 - UC03) (9.5858ms)
+  ▶ Staff Schemas (UC04 - UC08)
+    ✔ CreateStaffInputSchema: validates staff creation input and role enum (2.3856ms)
+    ✔ AssignShipperZoneInputSchema: validates shipper ID and zone ID (1.9097ms)
+  ✔ Staff Schemas (UC04 - UC08) (5.0174ms)
+  ▶ Order Schemas (UC09 - UC14)
+    ✔ CreateOrderInputSchema: validates complete order creation input (2.4683ms)
+    ✔ CreateOrderInputSchema: rejects invalid weight, negative COD or invalid phone (1.0325ms)
+    ✔ CancelOrderInputSchema: requires non-empty cancellation reason (0.9484ms)
+  ✔ Order Schemas (UC09 - UC14) (4.9724ms)
+  ▶ Shipment & Status Schemas (UC15 - UC20)
+    ✔ CheckInHubInputSchema: validates inbound scanning input (1.8678ms)
+    ✔ AssignOrdersToShipperInputSchema: requires non-empty array of order IDs (1.9576ms)
+    ✔ MarkDeliveredInputSchema: validates POD URL, COD amount, and GPS coordinates (2.1219ms)
+    ✔ MarkFailedAttemptInputSchema: validates valid failure reason from domain enum (1.8414ms)
+  ✔ Shipment & Status Schemas (UC15 - UC20) (8.4902ms)
+  ▶ COD Settlement Schemas (UC22)
+    ✔ CreateCODSettlementInputSchema: validates settlement creation (2.513ms)
+    ✔ ReviewCODSettlementInputSchema: validates CONFIRM and REJECT decisions (1.3376ms)
+  ✔ COD Settlement Schemas (UC22) (4.1278ms)
+  ▶ Public Tracking Schemas (UC23)
+    ✔ PublicTrackingQuerySchema: accepts valid tracking codes and rejects invalid ones (1.0754ms)
+  ✔ Public Tracking Schemas (UC23) (1.2791ms)
+  ▶ Result Pattern Helpers & Interfaces
+    ✔ success() & failure(): construct correct tagged union results (1.1925ms)
+  ✔ Result Pattern Helpers & Interfaces (1.3928ms)
+  ▶ Security Hardening & Penetration Testing Suite (SEC-01 - SEC-06)
+    ✔ [SEC-02] ProofImageUrlSchema: rejects SSRF attacks and accepts whitelisted storage domains (0.7602ms)
+    ✔ [SEC-03] CreateOrderInputSchema: enforces COD max ceiling (50M VND) to prevent numeric overflow (0.6284ms)
+    ✔ [SEC-04] Batch Schemas: prevents Unbounded Array DoS attacks (1.1463ms)
+    ✔ [SEC-04] Pagination & Identifier: restricts search string and identifier lengths against DB DoS (1.6211ms)
+    ✔ [SEC-06] Stored XSS: rejects HTML tags and script injections in free-text fields (0.7259ms)
+  ✔ Security Hardening & Penetration Testing Suite (SEC-01 - SEC-06) (5.3836ms)
+✔ Application Layer: Zod Schemas & DTO Validation Suite (41.4968ms)
+▶ Application Layer: Hub & Zone Management Use Cases (UC24 - UC28)
+  ▶ UC24: GetHubListUseCase
+    ✔ [TC-07.01.01] returns filtered hubs for Admin by status and search keyword (2.7467ms)
+    ✔ [TC-07.01.02] rejects unauthenticated request (Fail-Closed) and isolates non-Admin hub (2.1097ms)
+  ✔ UC24: GetHubListUseCase (6.0476ms)
+  ▶ UC25: CreateHubUseCase
+    ✔ [TC-07.02.01] allows Admin to create new hub with normalized uppercase code (1.0227ms)
+    ✔ [TC-07.02.02] rejects duplicate hub code and blocks Hub Manager from creating hub (0.5693ms)
+  ✔ UC25: CreateHubUseCase (1.9575ms)
+  ▶ UC26: UpdateHubUseCase
+    ✔ [TC-07.03.01] allows Admin to update hub details while keeping code immutable (1.9542ms)
+  ✔ UC26: UpdateHubUseCase (2.1842ms)
+  ▶ UC27: ToggleHubStatusUseCase & Inactive Hub Guard
+    ✔ [TC-07.04.01] toggles clean hub between INACTIVE and ACTIVE (1.0945ms)
+    ✔ [TC-07.04.02] blocks deactivating hub with active orders or pending COD settlements (1.5322ms)
+    ✔ [TC-07.04.03] blocks creating staff or order into INACTIVE hub (2.5179ms)
+  ✔ UC27: ToggleHubStatusUseCase & Inactive Hub Guard (6.0455ms)
+  ▶ UC28: DeliveryZone Management per Hub
+    ✔ [TC-07.05.01] creates and lists delivery zones for a Hub (1.113ms)
+    ✔ [TC-07.05.02] blocks Hub Manager from other hub and blocks duplicate zone code or staff role (0.5229ms)
+  ✔ UC28: DeliveryZone Management per Hub (1.8686ms)
+✔ Application Layer: Hub & Zone Management Use Cases (UC24 - UC28) (19.177ms)
+▶ Application Layer: Order & Tracking Use Cases (UC09 - UC14, UC23)
+  ▶ UC09: CreateOrderUseCase
+    ✔ creates order with auto-generated tracking code and auto-calculated shipping fee (4.9838ms)
+    ✔ uses a supplied shipping fee through the fixed-fee strategy (4.5375ms)
+    ✔ [SEC-P05] prevents unauthenticated order creation (Fail-Closed) (0.7483ms)
+  ✔ UC09: CreateOrderUseCase (24.4521ms)
+  ▶ UC10: GetOrderListUseCase
+    ✔ searches and filters orders with pagination (2.39ms)
+    ✔ [SEC-P06] forces Hub Isolation when non-admin staff queries orders (Anti-BOLA) (0.8958ms)
+  ✔ UC10: GetOrderListUseCase (3.8324ms)
+  ▶ UC11: GetOrderDetailUseCase
+    ✔ retrieves order details along with audit logs (1.295ms)
+    ✔ [SEC-P07] rejects viewing order belonging to another hub (Anti-BOLA) (1.9169ms)
+  ✔ UC11: GetOrderDetailUseCase (3.8182ms)
+  ▶ UC12: UpdateOrderUseCase
+    ✔ updates receiver address and notes when order is AT_HUB (1.4736ms)
+    ✔ [SEC-P08] blocks Delivery Hijacking: rejects unauthenticated or unauthorized update (8.482ms)
+  ✔ UC12: UpdateOrderUseCase (10.8082ms)
+  ▶ UC13: CancelOrderUseCase
+    ✔ cancels order when at hub and creates audit log (1.2ms)
+    ✔ [SEC-P09] blocks Shipper or other Hub from cancelling order (5.053ms)
+  ✔ UC13: CancelOrderUseCase (6.5499ms)
+  ▶ UC14: ImportOrdersUseCase
+    ✔ imports batch of orders successfully (0.8443ms)
+  ✔ UC14: ImportOrdersUseCase (0.9984ms)
+  ▶ UC23: GetPublicTrackingUseCase
+    ✔ returns tracking details with masked receiver phone and masked receiver name for privacy (1.3028ms)
+  ✔ UC23: GetPublicTrackingUseCase (1.4319ms)
+✔ Application Layer: Order & Tracking Use Cases (UC09 - UC14, UC23) (53.4452ms)
+▶ Application Layer: Shipment & Dispatching Use Cases (UC15 - UC20)
+  ▶ UC15: CheckInHubUseCase
+    ✔ checks in order to hub and updates status to AT_HUB (4.4919ms)
+    ✔ [SEC-P12] blocks Shipper from check-in (RBAC) (1.9107ms)
+  ✔ UC15: CheckInHubUseCase (7.4516ms)
+  ▶ UC16: AssignOrdersToShipperUseCase
+    ✔ assigns order to active shipper at the same hub (1.346ms)
+  ✔ UC16: AssignOrdersToShipperUseCase (1.5679ms)
+  ▶ UC17 & UC18: MarkDeliveredUseCase
+    ✔ marks order delivered with correct COD collected and POD image (1.4552ms)
+    ✔ [SEC-P13] blocks another shipper from marking order delivered (Anti-BOLA) (3.7467ms)
+    ✔ rejects if COD collected does not match order COD amount (37.4139ms)
+  ✔ UC17 & UC18: MarkDeliveredUseCase (43.2266ms)
+  ▶ UC19: MarkFailedAttemptUseCase
+    ✔ marks failed attempt and increments deliveryAttempts counter (1.0918ms)
+    ✔ automatically transitions to RETURN_PENDING when customer rejects permanently (0.5324ms)
+  ✔ UC19: MarkFailedAttemptUseCase (1.8695ms)
+  ▶ UC20: ProcessReturnOrderUseCase
+    ✔ transitions return lifecycle: RETURN_PENDING -> RETURNED (9.7303ms)
+    ✔ [SEC-P14] blocks Shipper from processing returns (RBAC) (0.715ms)
+  ✔ UC20: ProcessReturnOrderUseCase (10.7052ms)
+✔ Application Layer: Shipment & Dispatching Use Cases (UC15 - UC20) (65.766ms)
+▶ Application Layer: Staff Use Cases (UC04 - UC08)
+  ▶ UC04: GetStaffListUseCase
+    ✔ returns paginated staff list with enriched hub names (4.991ms)
+    ✔ enforces RBAC: Hub Manager only sees staff from their hub (1.9815ms)
+  ✔ UC04: GetStaffListUseCase (8.1754ms)
+  ▶ UC05: CreateStaffUseCase
+    ✔ successfully creates new staff with hashed password (2.3867ms)
+    ✔ rejects duplicate username (0.8939ms)
+    ✔ [SEC-P10] rejects creating staff without securityContext (Fail-Closed) (2.0008ms)
+    ✔ [SEC-P11] prevents Hub Manager from creating Admin account (0.6995ms)
+  ✔ UC05: CreateStaffUseCase (7.5095ms)
+  ▶ UC06: UpdateStaffUseCase
+    ✔ updates staff profile and transfers hub (0.7919ms)
+  ✔ UC06: UpdateStaffUseCase (0.9955ms)
+  ▶ UC07: ToggleStaffStatusUseCase
+    ✔ deactivates and activates staff account (0.4068ms)
+    ✔ prevents user from locking their own account (0.2325ms)
+  ✔ UC07: ToggleStaffStatusUseCase (0.8162ms)
+  ▶ UC08: AssignShipperZoneUseCase
+    ✔ assigns zone to shipper matching hub (0.628ms)
+  ✔ UC08: AssignShipperZoneUseCase (0.8289ms)
+✔ Application Layer: Staff Use Cases (UC04 - UC08) (19.3126ms)
+▶ Domain Layer: Value Objects Test Suite
+  ✔ TrackingCode: validates format and generates correctly (2.2541ms)
+  ✔ PhoneNumber: validates VN phone numbers and masks correctly for UC23 (0.6929ms)
+  ✔ Money: arithmetic, non-negative validation, and formatting (17.3501ms)
+  ✔ Address: builds full address correctly (0.3068ms)
+  ✔ PackageDimensions: volumetric weight calculation (0.2687ms)
+  ✔ Coordinates: distance calculation via Haversine (0.232ms)
+✔ Domain Layer: Value Objects Test Suite (22.5414ms)
+▶ Domain Layer: Order State Machine & Business Invariants
+  ✔ Order lifecycle: CREATED -> AT_HUB -> OUT_FOR_DELIVERY -> DELIVERED (0.821ms)
+  ✔ Order: blocks invalid status transition (0.802ms)
+  ✔ Order: 3 failed delivery attempts triggers RETURN_PENDING (0.4609ms)
+✔ Domain Layer: Order State Machine & Business Invariants (2.4673ms)
+▶ Domain Layer: User, Hub & COD Settlement Entities
+  ✔ User: role checking, login recording, and deactivation (0.4762ms)
+  ✔ CODSettlement: confirm and reject flow (0.4464ms)
+✔ Domain Layer: User, Hub & COD Settlement Entities (1.1286ms)
+▶ Shipping fee strategies
+  ✔ charges the base fee through the included weight and rounds excess up by tariff step (3.9736ms)
+  ✔ calculates extra fee steps from billable weight, including volumetric weight (0.3581ms)
+  ✔ uses the supplied fixed fee instead of the standard weight tariff (0.4092ms)
+✔ Shipping fee strategies (17.0675ms)
+▶ Infrastructure Layer: Data Mappers & Type Helpers Test Suite
+  ▶ Mapper Helpers: toBigInt, fromBigInt, fromDecimal
+    ✔ toBigInt: converts numbers and strings to bigint safely (0.9841ms)
+    ✔ fromBigInt: converts bigint to string safely without overflow (0.3688ms)
+    ✔ fromDecimal: handles numbers, string decimals, and decimal-like objects (0.2293ms)
+  ✔ Mapper Helpers: toBigInt, fromBigInt, fromDecimal (2.7537ms)
+  ▶ OrderMapper
+    ✔ toDomain: correctly reconstructs rich Order entity with Value Objects (2.2512ms)
+    ✔ toPersistenceCreate: converts Domain Order to Prisma Create Input (0.8286ms)
+  ✔ OrderMapper (3.4715ms)
+  ▶ UserMapper
+    ✔ toDomain & toPersistenceCreate: converts User entity two-way (0.773ms)
+  ✔ UserMapper (1.0702ms)
+  ▶ HubMapper
+    ✔ toDomain & toPersistenceCreate: converts Hub entity two-way (0.6033ms)
+  ✔ HubMapper (1.0551ms)
+  ▶ DeliveryZoneMapper
+    ✔ toDomain & toPersistenceCreate: converts DeliveryZone entity two-way (0.5313ms)
+  ✔ DeliveryZoneMapper (0.7261ms)
+  ▶ OrderStatusLogMapper
+    ✔ toDomain & toPersistenceCreate: converts OrderStatusLog entity with Coordinates (0.6609ms)
+  ✔ OrderStatusLogMapper (0.7874ms)
+  ▶ CODSettlementMapper
+    ✔ toDomain & toPersistenceCreate: converts CODSettlement with details (0.9284ms)
+  ✔ CODSettlementMapper (1.0759ms)
+✔ Infrastructure Layer: Data Mappers & Type Helpers Test Suite (12.2541ms)
+▶ Infrastructure Layer: Prisma Schema & Indexing Integrity Test Suite
+  ✔ Prisma Schema: File exists and uses PostgreSQL provider (1.5556ms)
+  ✔ Prisma Schema: Contains all 8 core models from database_design.md (0.265ms)
+  ✔ Prisma Schema: Contains all 7 Enums matching Domain Constants (0.1753ms)
+  ✔ Prisma Indexing: All 12 indexes for 23 Use Cases are present (0.1783ms)
+  ✔ Prisma Client: client.ts exports singleton instance properly (1.3291ms)
+✔ Infrastructure Layer: Prisma Schema & Indexing Integrity Test Suite (5.3378ms)
+prisma:query SELECT 1
+prisma:query SELECT "public"."hubs"."id", "public"."hubs"."code", "public"."hubs"."name", "public"."hubs"."address", "public"."hubs"."province", "public"."hubs"."district", "public"."hubs"."ward", "public"."hubs"."phone", "public"."hubs"."status"::text, "public"."hubs"."created_at", "public"."hubs"."updated_at" FROM "public"."hubs" WHERE ("public"."hubs"."code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."username" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."username" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."hubs"."id", "public"."hubs"."code", "public"."hubs"."name", "public"."hubs"."address", "public"."hubs"."province", "public"."hubs"."district", "public"."hubs"."ward", "public"."hubs"."phone", "public"."hubs"."status"::text, "public"."hubs"."created_at", "public"."hubs"."updated_at" FROM "public"."hubs" WHERE ("public"."hubs"."code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."hubs"."id", "public"."hubs"."code", "public"."hubs"."name", "public"."hubs"."address", "public"."hubs"."province", "public"."hubs"."district", "public"."hubs"."ward", "public"."hubs"."phone", "public"."hubs"."status"::text, "public"."hubs"."created_at", "public"."hubs"."updated_at" FROM "public"."hubs" WHERE ("public"."hubs"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+▶ Infrastructure Layer: Prisma Repositories Integration Test Suite
+  ▶ PrismaHubRepository
+    ✔ findByCode & findById: returns rich Hub domain entity (7.749ms)
+prisma:query SELECT "public"."hubs"."id", "public"."hubs"."code", "public"."hubs"."name", "public"."hubs"."address", "public"."hubs"."province", "public"."hubs"."district", "public"."hubs"."ward", "public"."hubs"."phone", "public"."hubs"."status"::text, "public"."hubs"."created_at", "public"."hubs"."updated_at" FROM "public"."hubs" WHERE "public"."hubs"."status" = CAST($1::text AS "public"."HubStatus") ORDER BY "public"."hubs"."code" ASC OFFSET $2
+    ✔ findAll: filters by status correctly (3.8777ms)
+  ✔ PrismaHubRepository (12.8769ms)
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."username" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+  ▶ PrismaUserRepository
+    ✔ findByUsername & findByEmail: authenticates user properly (8.3553ms)
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."hub_id" = $1 AND "public"."users"."role" = CAST($2::text AS "public"."UserRole") AND "public"."users"."status" = CAST($3::text AS "public"."UserStatus")) ORDER BY "public"."users"."full_name" ASC OFFSET $4
+    ✔ findActiveShippersByHub: retrieves available shippers at hub (UC16) (3.7426ms)
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."users"."id" FROM "public"."users" WHERE ("public"."users"."hub_id" = $1 AND "public"."users"."role" = CAST($2::text AS "public"."UserRole")) OFFSET $3) AS "sub"
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."hub_id" = $1 AND "public"."users"."role" = CAST($2::text AS "public"."UserRole")) ORDER BY "public"."users"."created_at" DESC LIMIT $3 OFFSET $4
+    ✔ search: supports pagination and multi-field keyword filtering (UC04) (52.7006ms)
+  ✔ PrismaUserRepository (65.5354ms)
+prisma:query SELECT "public"."delivery_zones"."id", "public"."delivery_zones"."hub_id", "public"."delivery_zones"."code", "public"."delivery_zones"."name", "public"."delivery_zones"."district", "public"."delivery_zones"."ward", "public"."delivery_zones"."description" FROM "public"."delivery_zones" WHERE ("public"."delivery_zones"."code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."shipper_zones"."id", "public"."shipper_zones"."shipper_id", "public"."shipper_zones"."zone_id", "public"."shipper_zones"."assigned_date", "public"."shipper_zones"."status" FROM "public"."shipper_zones" WHERE ("public"."shipper_zones"."shipper_id" = $1 AND "public"."shipper_zones"."status" = $2) OFFSET $3
+prisma:query SELECT "public"."delivery_zones"."id", "public"."delivery_zones"."hub_id", "public"."delivery_zones"."code", "public"."delivery_zones"."name", "public"."delivery_zones"."district", "public"."delivery_zones"."ward", "public"."delivery_zones"."description" FROM "public"."delivery_zones" WHERE "public"."delivery_zones"."id" IN ($1) OFFSET $2
+  ▶ PrismaDeliveryZoneRepository
+    ✔ findByCode & findAssignedZonesByShipper: manages zones & shipper assignments (UC08) (14.4421ms)
+  ✔ PrismaDeliveryZoneRepository (15.4377ms)
+prisma:query SELECT "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at" FROM "public"."orders" WHERE ("public"."orders"."tracking_code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at" FROM "public"."orders" WHERE ("public"."orders"."tracking_code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+  ▶ PrismaOrderRepository
+    ✔ findByTrackingCode: retrieves seed orders accurately (UC15, UC23) (17.0148ms)
+prisma:query SELECT "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at" FROM "public"."orders" WHERE ("public"."orders"."current_hub_id" = $1 AND "public"."orders"."current_status" = CAST($2::text AS "public"."OrderStatus")) ORDER BY "public"."orders"."created_at" DESC OFFSET $3
+    ✔ findByHubAndStatus: filters hub inventory (UC10, UC16) (4.9863ms)
+prisma:query SELECT COUNT("public"."orders"."id"), "public"."orders"."current_status"::text FROM "public"."orders" WHERE "public"."orders"."current_hub_id" = $1 GROUP BY "public"."orders"."current_status" OFFSET $2
+    ✔ countByStatus: generates KPI dashboard metrics correctly (UC21) (4.1098ms)
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."orders"."id" FROM "public"."orders" WHERE "public"."orders"."receiver_phone"::text LIKE $1 OFFSET $2) AS "sub"
+prisma:query SELECT "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at" FROM "public"."orders" WHERE "public"."orders"."receiver_phone"::text LIKE $1 ORDER BY "public"."orders"."created_at" DESC LIMIT $2 OFFSET $3
+    ✔ search: paginates and filters by receiver phone and status (UC10) (13.6442ms)
+prisma:query BEGIN
+prisma:query INSERT INTO "public"."orders" ("tracking_code","current_hub_id","assigned_shipper_id","sender_name","sender_phone","sender_address","receiver_name","receiver_phone","receiver_address","receiver_province","receiver_district","receiver_ward","weight_gram","length_cm","width_cm","height_cm","cod_amount","shipping_fee","payment_by","payment_status","current_status","delivery_attempts","max_attempts","notes","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,CAST($19::text AS "public"."PaymentBy"),CAST($20::text AS "public"."PaymentStatus"),CAST($21::text AS "public"."OrderStatus"),$22,$23,$24,$25,$26) RETURNING "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at"
+prisma:query INSERT INTO "public"."order_status_logs" ("order_id","hub_id","actor_id","previous_status","new_status","failure_reason","proof_image_url","location_lat","location_lng","note","created_at") VALUES ($1,$2,$3,$4,CAST($5::text AS "public"."OrderStatus"),$6,$7,$8,$9,$10,$11) RETURNING "public"."order_status_logs"."id", "public"."order_status_logs"."order_id", "public"."order_status_logs"."hub_id", "public"."order_status_logs"."actor_id", "public"."order_status_logs"."previous_status"::text, "public"."order_status_logs"."new_status"::text, "public"."order_status_logs"."failure_reason", "public"."order_status_logs"."proof_image_url", "public"."order_status_logs"."location_lat", "public"."order_status_logs"."location_lng", "public"."order_status_logs"."note", "public"."order_status_logs"."created_at"
+prisma:query COMMIT
+prisma:query SELECT "public"."order_status_logs"."id", "public"."order_status_logs"."order_id", "public"."order_status_logs"."hub_id", "public"."order_status_logs"."actor_id", "public"."order_status_logs"."previous_status"::text, "public"."order_status_logs"."new_status"::text, "public"."order_status_logs"."failure_reason", "public"."order_status_logs"."proof_image_url", "public"."order_status_logs"."location_lat", "public"."order_status_logs"."location_lng", "public"."order_status_logs"."note", "public"."order_status_logs"."created_at" FROM "public"."order_status_logs" WHERE "public"."order_status_logs"."order_id" = $1 ORDER BY "public"."order_status_logs"."created_at" DESC OFFSET $2
+    ✔ saveWithAuditLog: ACID transaction creates order and audit log atomically (22.128ms)
+prisma:query INSERT INTO "public"."orders" ("tracking_code","current_hub_id","assigned_shipper_id","sender_name","sender_phone","sender_address","receiver_name","receiver_phone","receiver_address","receiver_province","receiver_district","receiver_ward","weight_gram","length_cm","width_cm","height_cm","cod_amount","shipping_fee","payment_by","payment_status","current_status","delivery_attempts","max_attempts","notes","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,CAST($19::text AS "public"."PaymentBy"),CAST($20::text AS "public"."PaymentStatus"),CAST($21::text AS "public"."OrderStatus"),$22,$23,$24,$25,$26) RETURNING "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at"
+prisma:query BEGIN
+prisma:query UPDATE "public"."orders" SET "assigned_shipper_id" = $1, "current_status" = CAST($2::text AS "public"."OrderStatus"), "updated_at" = $3 WHERE ("public"."orders"."id" IN ($4) AND "public"."orders"."current_status" IN (CAST($5::text AS "public"."OrderStatus"),CAST($6::text AS "public"."OrderStatus")))
+prisma:query INSERT INTO "public"."order_status_logs" ("previous_status","new_status","order_id","note","created_at","actor_id") VALUES (CAST($1::text AS "public"."OrderStatus"),CAST($2::text AS "public"."OrderStatus"),$3,$4,$5,$6)
+prisma:query COMMIT
+prisma:query SELECT "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at" FROM "public"."orders" WHERE ("public"."orders"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."order_status_logs"."id", "public"."order_status_logs"."order_id", "public"."order_status_logs"."hub_id", "public"."order_status_logs"."actor_id", "public"."order_status_logs"."previous_status"::text, "public"."order_status_logs"."new_status"::text, "public"."order_status_logs"."failure_reason", "public"."order_status_logs"."proof_image_url", "public"."order_status_logs"."location_lat", "public"."order_status_logs"."location_lng", "public"."order_status_logs"."note", "public"."order_status_logs"."created_at" FROM "public"."order_status_logs" WHERE "public"."order_status_logs"."order_id" = $1 ORDER BY "public"."order_status_logs"."created_at" DESC OFFSET $2
+    ✔ assignOrdersBatch: assigns multiple orders to shipper atomically (UC16) (12.877ms)
+  ✔ PrismaOrderRepository (75.7301ms)
+prisma:query BEGIN
+prisma:query INSERT INTO "public"."cod_settlements" ("settlement_code","hub_id","shipper_id","manager_id","total_cod_amount","total_orders_count","status","notes","settled_at","created_at") VALUES ($1,$2,$3,$4,$5,$6,CAST($7::text AS "public"."CODSettlementStatus"),$8,$9,$10) RETURNING "public"."cod_settlements"."id", "public"."cod_settlements"."settlement_code", "public"."cod_settlements"."hub_id", "public"."cod_settlements"."shipper_id", "public"."cod_settlements"."manager_id", "public"."cod_settlements"."total_cod_amount", "public"."cod_settlements"."total_orders_count", "public"."cod_settlements"."status"::text, "public"."cod_settlements"."notes", "public"."cod_settlements"."settled_at", "public"."cod_settlements"."created_at"
+prisma:query SELECT "public"."cod_settlements"."id", "public"."cod_settlements"."settlement_code", "public"."cod_settlements"."hub_id", "public"."cod_settlements"."shipper_id", "public"."cod_settlements"."manager_id", "public"."cod_settlements"."total_cod_amount", "public"."cod_settlements"."total_orders_count", "public"."cod_settlements"."status"::text, "public"."cod_settlements"."notes", "public"."cod_settlements"."settled_at", "public"."cod_settlements"."created_at" FROM "public"."cod_settlements" WHERE ("public"."cod_settlements"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."cod_settlement_details"."id", "public"."cod_settlement_details"."settlement_id", "public"."cod_settlement_details"."order_id", "public"."cod_settlement_details"."cod_collected" FROM "public"."cod_settlement_details" WHERE "public"."cod_settlement_details"."settlement_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."cod_settlements"."id", "public"."cod_settlements"."settlement_code", "public"."cod_settlements"."hub_id", "public"."cod_settlements"."shipper_id", "public"."cod_settlements"."manager_id", "public"."cod_settlements"."total_cod_amount", "public"."cod_settlements"."total_orders_count", "public"."cod_settlements"."status"::text, "public"."cod_settlements"."notes", "public"."cod_settlements"."settled_at", "public"."cod_settlements"."created_at" FROM "public"."cod_settlements" WHERE ("public"."cod_settlements"."settlement_code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."cod_settlement_details"."id", "public"."cod_settlement_details"."settlement_id", "public"."cod_settlement_details"."order_id", "public"."cod_settlement_details"."cod_collected" FROM "public"."cod_settlement_details" WHERE "public"."cod_settlement_details"."settlement_id" IN ($1) OFFSET $2
+  ▶ PrismaCODSettlementRepository
+    ✔ save & findByCode: creates and retrieves settlement with detail lines (UC22) (19.4195ms)
+prisma:query INSERT INTO "public"."orders" ("tracking_code","current_hub_id","assigned_shipper_id","sender_name","sender_phone","sender_address","receiver_name","receiver_phone","receiver_address","receiver_province","receiver_district","receiver_ward","weight_gram","length_cm","width_cm","height_cm","cod_amount","shipping_fee","payment_by","payment_status","current_status","delivery_attempts","max_attempts","notes","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,CAST($19::text AS "public"."PaymentBy"),CAST($20::text AS "public"."PaymentStatus"),CAST($21::text AS "public"."OrderStatus"),$22,$23,$24,$25,$26) RETURNING "public"."orders"."id", "public"."orders"."tracking_code", "public"."orders"."current_hub_id", "public"."orders"."assigned_shipper_id", "public"."orders"."sender_name", "public"."orders"."sender_phone", "public"."orders"."sender_address", "public"."orders"."receiver_name", "public"."orders"."receiver_phone", "public"."orders"."receiver_address", "public"."orders"."receiver_province", "public"."orders"."receiver_district", "public"."orders"."receiver_ward", "public"."orders"."weight_gram", "public"."orders"."length_cm", "public"."orders"."width_cm", "public"."orders"."height_cm", "public"."orders"."cod_amount", "public"."orders"."shipping_fee", "public"."orders"."payment_by"::text, "public"."orders"."payment_status"::text, "public"."orders"."current_status"::text, "public"."orders"."delivery_attempts", "public"."orders"."max_attempts", "public"."orders"."notes", "public"."orders"."created_at", "public"."orders"."updated_at"
+prisma:query BEGIN
+prisma:query INSERT INTO "public"."cod_settlements" ("settlement_code","hub_id","shipper_id","manager_id","total_cod_amount","total_orders_count","status","notes","settled_at","created_at") VALUES ($1,$2,$3,$4,$5,$6,CAST($7::text AS "public"."CODSettlementStatus"),$8,$9,$10) RETURNING "public"."cod_settlements"."id", "public"."cod_settlements"."settlement_code", "public"."cod_settlements"."hub_id", "public"."cod_settlements"."shipper_id", "public"."cod_settlements"."manager_id", "public"."cod_settlements"."total_cod_amount", "public"."cod_settlements"."total_orders_count", "public"."cod_settlements"."status"::text, "public"."cod_settlements"."notes", "public"."cod_settlements"."settled_at", "public"."cod_settlements"."created_at"
+prisma:query INSERT INTO "public"."cod_settlement_details" ("cod_collected","settlement_id","order_id") VALUES ($1,$2,$3)
+prisma:query SELECT "public"."cod_settlements"."id", "public"."cod_settlements"."settlement_code", "public"."cod_settlements"."hub_id", "public"."cod_settlements"."shipper_id", "public"."cod_settlements"."manager_id", "public"."cod_settlements"."total_cod_amount", "public"."cod_settlements"."total_orders_count", "public"."cod_settlements"."status"::text, "public"."cod_settlements"."notes", "public"."cod_settlements"."settled_at", "public"."cod_settlements"."created_at" FROM "public"."cod_settlements" WHERE ("public"."cod_settlements"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."cod_settlement_details"."id", "public"."cod_settlement_details"."settlement_id", "public"."cod_settlement_details"."order_id", "public"."cod_settlement_details"."cod_collected" FROM "public"."cod_settlement_details" WHERE "public"."cod_settlement_details"."settlement_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."cod_settlement_details"."id", "public"."cod_settlement_details"."order_id" FROM "public"."cod_settlement_details" LEFT JOIN "public"."cod_settlements" AS "j1" ON ("j1"."id") = ("public"."cod_settlement_details"."settlement_id") WHERE ("public"."cod_settlement_details"."order_id" IN ($1,$2) AND ("j1"."status" <> CAST($3::text AS "public"."CODSettlementStatus") AND ("j1"."id" IS NOT NULL))) OFFSET $4
+    ✔ hasOrdersInActiveSettlement: detects orders already in pending/confirmed settlements (17.8433ms)
+  ✔ PrismaCODSettlementRepository (37.6832ms)
+prisma:query SELECT "public"."hubs"."id", "public"."hubs"."code", "public"."hubs"."name", "public"."hubs"."address", "public"."hubs"."province", "public"."hubs"."district", "public"."hubs"."ward", "public"."hubs"."phone", "public"."hubs"."status"::text, "public"."hubs"."created_at", "public"."hubs"."updated_at" FROM "public"."hubs" WHERE "public"."hubs"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."users"."id", "public"."users"."hub_id", "public"."users"."username", "public"."users"."password_hash", "public"."users"."full_name", "public"."users"."email", "public"."users"."phone", "public"."users"."role"::text, "public"."users"."status"::text, "public"."users"."last_login_at", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE "public"."users"."id" IN ($1,$2) OFFSET $3
+  ▶ Batch Loading & Aggregation Performance Repositories
+    ✔ findByIds: batch loads hubs and users in a single query (5.0723ms)
+prisma:query SELECT COUNT("public"."orders"."id"), SUM("public"."orders"."cod_amount"), "public"."orders"."assigned_shipper_id", "public"."orders"."current_status"::text FROM "public"."orders" WHERE ("public"."orders"."current_hub_id" = $1 AND "public"."orders"."assigned_shipper_id" IS NOT NULL) GROUP BY "public"."orders"."assigned_shipper_id", "public"."orders"."current_status" OFFSET $2
+    ✔ getShipperPerformanceStats: aggregates shipper performance in 1 groupBy query (3.0836ms)
+  ✔ Batch Loading & Aggregation Performance Repositories (8.5687ms)
+✔ Infrastructure Layer: Prisma Repositories Integration Test Suite (317.3221ms)
+▶ Infrastructure Layer: Security & Configuration Integrity Suite
+  ▶ Config Module (env.ts)
+    ✔ env: successfully validates and loads environment variables (0.4599ms)
+  ✔ Config Module (env.ts) (1.0473ms)
+  ▶ JwtAuthTokenService (Token Lifecycle & Revocation)
+    ✔ generateToken: automatically injects a unique jti identifier (4.5956ms)
+    ✔ revokeToken: revokes token by jti and prevents further verification (0.6036ms)
+  ✔ JwtAuthTokenService (Token Lifecycle & Revocation) (5.3916ms)
+  ▶ JwtAuthTokenService (Brute-Force & Lockout Protection)
+    ✔ recordFailedLogin & checkLoginLockout: temporarily locks account after 5 failed attempts (0.8923ms)
+  ✔ JwtAuthTokenService (Brute-Force & Lockout Protection) (1.0345ms)
+✔ Infrastructure Layer: Security & Configuration Integrity Suite (8.1171ms)
+▶ Presentation Layer: Server Actions Test Suite (UC01 - UC23)
+  ▶ Presentation Helpers: Form Parser & Session
+    ✔ parseActionInput: passes plain objects and parses FormData (253.9332ms)
+    ✔ sessionHelper: manages cookies and validates requireAuth (69.2624ms)
+  ✔ Presentation Helpers: Form Parser & Session (324.3276ms)
+  ▶ Auth Actions (UC01 - UC03)
+    ✔ loginAction: validates Zod input and rejects invalid login (131.3154ms)
+    ✔ loginAction & getCurrentUserAction & logoutAction: complete auth lifecycle (324.6083ms)
+  ✔ Auth Actions (UC01 - UC03) (456.3761ms)
+  ▶ Staff Actions (UC04 - UC08)
+    ✔ manages staff lifecycle: list, create, update, toggle and assign zone (134.1017ms)
+  ✔ Staff Actions (UC04 - UC08) (134.2966ms)
+  ▶ Order Actions (UC09 - UC14)
+    ✔ creates, lists, gets detail, updates and cancels orders (69.8381ms)
+  ✔ Order Actions (UC09 - UC14) (70.1348ms)
+  ▶ Shipment Actions (UC15 - UC20)
+    ✔ executes full shipment lifecycle: check-in, assign, deliver with COD & POD (68.2012ms)
+    ✔ handles failed delivery attempt and returns lifecycle (UC19, UC20) (68.3206ms)
+  ✔ Shipment Actions (UC15 - UC20) (136.868ms)
+  ▶ COD & KPI Actions (UC21, UC22)
+    ✔ generates statistics and handles settlement lifecycle (75.5104ms)
+  ✔ COD & KPI Actions (UC21, UC22) (75.8801ms)
+  ▶ Public Tracking Action (UC23)
+    ✔ trackOrderPublicAction: allows public access and masks phone number (66.9832ms)
+  ✔ Public Tracking Action (UC23) (67.2213ms)
+✔ Presentation Layer: Server Actions Test Suite (UC01 - UC23) (1266.37ms)
+▶ Presentation Layer: Hooks & Components Module Integrity Test
+  ✔ PresentationModule correctly exports hooks, components and actions (34.25ms)
+  ✔ maskReceiverName: masks recipient full name safely against PII scraping (0.3185ms)
+  ✔ domain constants are rigorously exposed for UI badge mapping (0.1314ms)
+✔ Presentation Layer: Hooks & Components Module Integrity Test (35.6133ms)
+▶ Order status Observer
+  ✔ notifies subscribers and stops notifying after unsubscribe (1.4269ms)
+  ✔ refreshes each route and propagates observer failures (0.8741ms)
+✔ Order status Observer (3.9712ms)
+ℹ tests 144
+ℹ suites 76
+ℹ pass 144
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8252.9078

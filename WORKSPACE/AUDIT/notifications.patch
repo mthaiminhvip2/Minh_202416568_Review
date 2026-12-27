@@ -1,0 +1,139 @@
+diff --git a/frontend/js/components/header.js b/frontend/js/components/header.js
+index 81b2544..31e34e3 100644
+--- a/frontend/js/components/header.js
++++ b/frontend/js/components/header.js
+@@ -93,7 +93,12 @@ function createNotificationBell() {
+     }
+   };
+ 
++  let page = 1;
++  let isRead = null;
++  let sequence = 0;
+   const loadDropdownList = async () => {
++    const requestId = ++sequence;
++    dropdown.scrollTop = 0;
+     dropdown.replaceChildren();
+     const headerRow = el('div', {
+       style: 'display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #f3f4f6;font-weight:600;',
+@@ -105,17 +110,61 @@ function createNotificationBell() {
+       style: 'background:none;border:none;color:#2563eb;font-size:12px;cursor:pointer;',
+     }, 'Đánh dấu tất cả đã đọc');
+ 
+-    readAllBtn.addEventListener('click', async (e) => {
+-      e.stopPropagation();
+-      await markAllNotificationsRead();
+-      updateBadge(0);
+-      await loadDropdownList();
++    const errorBox = el('div', { role: 'alert', style: 'color:#b91c1c;font-size:13px;' });
++    const filter = el('select', { 'aria-label': 'Trạng thái đọc' });
++    for (const [value, label] of [['', 'Tất cả'], ['false', 'Chưa đọc'], ['true', 'Đã đọc']]) {
++      filter.append(el('option', { value }, label));
++    }
++    filter.value = isRead === null ? '' : String(isRead);
++    filter.addEventListener('change', () => {
++      isRead = filter.value === '' ? null : filter.value === 'true';
++      page = 1;
++      loadDropdownList();
+     });
+     headerRow.append(readAllBtn);
+-    dropdown.append(headerRow);
++    const controls = el('div', { style: 'padding:8px 14px;display:flex;justify-content:space-between;align-items:center;' });
++    controls.append(filter);
++    dropdown.append(headerRow, controls, errorBox);
++
++    let saving = false;
++    const save = async (action, onSuccess) => {
++      if (saving || requestId !== sequence) return;
++      saving = true;
++      errorBox.textContent = '';
++      try {
++        await action();
++        if (requestId === sequence) await onSuccess();
++      } catch {
++        if (requestId !== sequence) return;
++        errorBox.textContent = 'Chưa thể đánh dấu đã đọc. Hãy thử lại.';
++        errorBox.scrollIntoView({ block: 'nearest' });
++      } finally {
++        saving = false;
++      }
++    };
++    readAllBtn.addEventListener('click', () => save(markAllNotificationsRead, () => {
++      page = 1;
++      return loadDropdownList();
++    }));
+ 
+     try {
+-      const res = await fetchNotifications({ page: 1, limit: 12 });
++      const res = await fetchNotifications({ page, limit: 12, isRead });
++      if (requestId !== sequence) return;
++      const last = Math.max(1, res.pagination.totalPages);
++      if (page > last) {
++        page = last;
++        return loadDropdownList();
++      }
++      const pageButton = (label, target) => {
++        const button = el('button', { type: 'button' }, label);
++        button.disabled = target < 1 || target > last;
++        button.addEventListener('click', () => {
++          page = target;
++          loadDropdownList();
++        });
++        return button;
++      };
++      controls.append(pageButton('Trước', page - 1), el('span', {}, page + '/' + last), pageButton('Sau', page + 1));
+       updateBadge(res.unreadCount || 0);
+ 
+       if (!res.data || res.data.length === 0) {
+@@ -132,21 +181,20 @@ function createNotificationBell() {
+           el('div', { style: 'font-size:11.5px;color:#6b7280;margin-top:4px;' }, formatTimeAgo(item.createdAt)),
+         );
+ 
+-        row.addEventListener('click', async () => {
+-          if (!item.isRead) {
+-            await markNotificationRead(item.id).catch(() => {});
+-          }
++        const openTarget = () => {
+           const url = getTargetUrl(item);
+-          if (url) {
+-            window.location.href = url;
+-          } else {
+-            await loadDropdownList();
+-          }
++          if (url) window.location.href = url;
++          else return loadDropdownList();
++        };
++        row.addEventListener('click', () => {
++          if (item.isRead) return openTarget();
++          return save(() => markNotificationRead(item.id), openTarget);
+         });
+ 
+         dropdown.append(row);
+       }
+     } catch (err) {
++      if (requestId !== sequence) return;
+       dropdown.append(el('div', { style: 'padding:16px;color:#dc2626;font-size:13px;' }, err.message));
+     }
+   };
+@@ -155,11 +203,20 @@ function createNotificationBell() {
+     e.stopPropagation();
+     const isOpen = dropdown.style.display === 'block';
+     dropdown.style.display = isOpen ? 'none' : 'block';
+-    if (!isOpen) await loadDropdownList();
++    if (!isOpen) {
++      page = 1;
++      isRead = null;
++      await loadDropdownList();
++    } else {
++      sequence++;
++    }
+   });
+ 
+   document.addEventListener('click', (e) => {
+-    if (!wrapper.contains(e.target)) dropdown.style.display = 'none';
++    if (!e.composedPath().includes(wrapper) && dropdown.style.display === 'block') {
++      sequence++;
++      dropdown.style.display = 'none';
++    }
+   });
+ 
+   refreshCount();

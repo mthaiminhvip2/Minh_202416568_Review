@@ -1,0 +1,9 @@
+seeded15 26 ℹ duration_ms 8252.9078
+e2e15 9 ℹ duration_ms 1915.3251
+frontend-icu 21   ✓ Form validation follows field limits and rejects unsafe image URLs
+pytest-icu 88 ================= 87 passed, 2 warnings in 100.24s (0:01:40) ==================
+system-icu 156 155/155 test case đạt. Kết quả: ..\AUDIT\icu-02-system-test-results.md
+frontend-fixicu 21   ✓ Form validation follows field limits and rejects unsafe image URLs
+pytest-fixicu 88 ================== 87 passed, 2 warnings in 87.49s (0:01:27) ==================
+system-fixicu 156 155/155 test case đạt. Kết quả: ..\AUDIT\fixicu-02-system-test-results.md
+Staged 60 screenshots, restricted 8 70 files

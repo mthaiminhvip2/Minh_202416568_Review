@@ -1,0 +1,55 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+{"kind":"sheet","id":"ws/5wn5zq","name":"Định danh","index":0,"range":"A1:A158","address":"A1:A158"}
+{"kind":"sheet","id":"ws/kynp7z","name":"UR - Review Record","index":1,"range":"A1:G30","address":"A1:G30"}
+{"kind":"sheet","id":"ws/x6ai1r","name":"UR - Findings","index":2,"range":"A1:L9","address":"A1:L9"}
+{"kind":"sheet","id":"ws/zx033q","name":"UR - Checklist","index":3,"range":"A1:Q55","address":"A1:Q55"}
+{"kind":"notice","message":"Truncated: omitted 3 lines. Increase maxChars, narrow range, or use tableMaxRows/tableMaxCols/tableMaxCellChars."}
+Input SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08
+3 A7:B9 [
+  [
+    '=IFERROR(__xludf.DUMMYFUNCTION("ARRAYFORMULA(IF(C7:C999="""","""",IF($B$2="""","""",IFERROR(REGEXEXTRACT(TO_TEXT($B$2),""^\\s*(?:SE_[A-Za-z0-9]+\\s+)?([0-9]{6,12})\\s+"")&""-""&C7:C999&""-""&TEXT(ROW(C7:C999)-ROW(C7)+1,""00""),""KIỂM TRA MSSV""))))"),"")',
+    '=IF(C7:C999="","",LEFT(C7:C999,4))'
+  ],
+  [ '=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"")', '' ],
+  [ '=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"")', '' ]
+]
+7 O7:P9 [
+  [
+    '=IF(OR(M7="",N7=""),"",IF(OR(N7<0,M7<0,N7>M7),"SAI",M7-N7))',
+    '=IF(OR(M7="",N7="",M7<=0,N7<0,N7>M7),"",N7/M7)'
+  ],
+  [
+    '=IF(OR(M8="",N8=""),"",IF(OR(N8<0,M8<0,N8>M8),"SAI",M8-N8))',
+    '=IF(OR(M8="",N8="",M8<=0,N8<0,N8>M8),"",N8/M8)'
+  ],
+  [
+    '=IF(OR(M9="",N9=""),"",IF(OR(N9<0,M9<0,N9>M9),"SAI",M9-N9))',
+    '=IF(OR(M9="",N9="",M9<=0,N9<0,N9>M9),"",N9/M9)'
+  ]
+]
+{"kind":"formula","name":"fx.HYPERLINK","summary":"Creates a shortcut or jump that opens a document stored on your hard drive, a network server, or on the Internet","category":"lookup-reference","examples":["=HYPERLINK(\"https://example.com\",\"Example\")"],"notes":["linkLocation (value|range, required): Is the text giving the path and file name to the document to be opened, a hard drive location, UNC address, or URL path","friendlyName (value|range, optional): Is text or a number that is displayed in the cell. If omitted, the cell displays the Link_location text"]}
+calculation {}
+import data shape [
+  'id',                     'sheetId',
+  'index',                  'name',
+  'innerXml',               'outerXml',
+  'defaultRowHeight',       'customDefaultRowHeight',
+  'defaultColWidth',        'baseColWidth',
+  'showGridLines',          'rows',
+  'columns',                'mergedCells',
+  'conditionalFormattings', 'dataValidations',
+  'sharedFormulas',         'tables',
+  'pivotTables',            'slicers',
+  'timelines',              'autoFilter',
+  'sortState',              'drawings',
+  'sparklineGroups',        'pane',
+  'tabColor',               'visibility'
+]
+file:///C:/Projects/Tr%E1%BA%A7n%20Th%C3%A1i%20Minh/WORKSPACE/rr_202416568/build.mjs:21
+ console.log('sample',JSON.stringify(data.sheets[2].rows.find(r=>r.rowIndex===6)?.cells?.slice(0,2)).slice(0,720));
+                                                                                                    ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at file:///C:/Projects/Tr%E1%BA%A7n%20Th%C3%A1i%20Minh/WORKSPACE/rr_202416568/build.mjs:21:101
+
+Node.js v24.24.0

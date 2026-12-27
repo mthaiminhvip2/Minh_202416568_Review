@@ -1,0 +1,593 @@
+[
+ {
+  "1": {
+   "A1": "STT",
+   "B1": "Đầu mục phải giao nộp / trình bày",
+   "C1": "Số lượng yêu cầu",
+   "D1": "Đã hoàn thành",
+   "E1": "Tỷ lệ hoàn thành",
+   "F1": "Nguyễn Việt Dũng",
+   "G1": "Lê Khánh Ngọc",
+   "H1": "Phạm Quang Duy",
+   "I1": "Nguyễn Vi Thái Sơn",
+   "J1": "Trần Khánh Huyền",
+   "K1": "Ngô Quang Bình",
+   "L1": "Nguyễn Hoàng Huy",
+   "M1": "Phạm Minh Tuấn",
+   "N1": "Ghi chú",
+   "O1": "Link sản phẩm"
+  },
+  "2": {
+   "A2": "1.0",
+   "B2": "Product Vision",
+   "C2": "1.0",
+   "D2": "1.0",
+   "E2": "1",
+   "J2": "1.0",
+   "N2": "Tầm nhìn: kết nối người có đồ dư với người cần trong cùng khu vực, miễn phí, trao nhận minh bạch và an toàn. Gồm vấn đề cần giải quyết, 3 nhóm người dùng (người cho, người nhận, quản trị viên), 4 giá trị cốt lõi (minh bạch, công bằng, riêng tư, đáng tin), 7 nhóm tính năng, so sánh với rao tặng trên mạng xã hội và lộ trình 52 US trong 3 sprint.",
+   "O2": "https://docs.google.com/document/d/1XSuAznfPJUfdfYmYs39lQhrEvuxPIY0oW3ZP2LHQGwQ/edit?usp=sharing"
+  },
+  "3": {
+   "A3": "2.0",
+   "B3": "Product Backlog",
+   "C3": "1.0",
+   "D3": "1.0",
+   "E3": "1",
+   "J3": "1.0",
+   "N3": "14 feature (F1–F3 là hạng mục kỹ thuật: thiết kế UI, database, kết nối hệ thống), 55 US kèm tiêu chí chấp nhận, độ ưu tiên và story points, chia 3 sprint (27/10–15/12/2026). 52 US Done; Feature 13 Dashboard (US13.1–13.3) còn To Do. Xong 128/136 story points (94%).",
+   "O3": "https://docs.google.com/spreadsheets/d/1om9H5-n4ej3u9YbRDGf1C-hcABfVa9bC/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true"
+  },
+  "4": {
+   "A4": "3.0",
+   "B4": "Sprint Backlogs",
+   "C4": "3.0",
+   "D4": "3.0",
+   "E4": "1",
+   "J4": "3.0",
+   "N4": "3 sprint backlog, mỗi story chia task theo loại (thiết kế, frontend, backend, database, kiểm thử, tài liệu) kèm giờ ước lượng. Sprint 1 (27/10–11/11): 29/29 điểm, 36 task, 79 giờ, xong 100%. Sprint 2 (12/11–01/12): 44/44 điểm, 55 task, 87 giờ, xong 100%. Sprint 3 (02/12–15/12): 55/63 điểm, 61 task, còn 19/113 giờ (83%) do Feature 13 Dashboard chưa làm và sprint review, retrospective chưa xong.",
+   "O4": "https://docs.google.com/spreadsheets/d/1iioK575WmnmX-50lwyDLJyjeDtftz6Ya/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true"
+  },
+  "5": {
+   "A5": "4.0",
+   "B5": "User Stories",
+   "C5": "52.0",
+   "D5": "52.0",
+   "E5": "1",
+   "F5": "10.0",
+   "G5": "9.0",
+   "H5": "8.0",
+   "I5": "7.0",
+   "J5": "10.0",
+   "K5": "8.0",
+   "N5": "52 US: Sprint 1 có 9, Sprint 2 có 22, Sprint 3 có 21. Ma trận truy vết nối từng US tới API, trang và test (docs/increment/traceability-matrix.md).",
+   "O5": "https://docs.google.com/document/d/1t_YVwbHfHuaf9hwXUjZ0N-Is505V5H1A1_HzmA3Pjbo/edit?usp=sharing"
+  },
+  "6": {
+   "A6": "5.0",
+   "B6": "Prototype / Wireframe",
+   "C6": "10.0",
+   "D6": "10.0",
+   "E6": "1",
+   "K6": "10.0",
+   "N6": "10 trang giao diện",
+   "O6": "https://docs.google.com/document/d/1gFlsWMSXqJJSj3JOpnHW78OSikk8OksU/edit?usp=drivesdk&ouid=106617631821153232702&rtpof=true&sd=true"
+  },
+  "7": {
+   "A7": "6.0",
+   "B7": "UML Diagrams",
+   "C7": "6.0",
+   "D7": "6.0",
+   "E7": "1",
+   "N7": "6 sơ đồ dạng .drawio kèm ảnh PNG trong docs/UML_diagrams/.",
+   "O7": "docs/UML_diagrams/\nCommit: 84f65a5 (commit trực tiếp)"
+  },
+  "8": {
+   "B8": "Use Case Diagram",
+   "C8": "1.0",
+   "D8": "1.0",
+   "E8": "1",
+   "H8": "1.0",
+   "N8": "22 use case (UC01–UC22) chia 5 nhóm: công khai, chức năng chung, cho đồ, xin nhận đồ, quản trị.",
+   "O8": "docs/UML_diagrams/01-use-case-diagram.drawio; docs/UML_diagrams/images/01-use-case-diagram.png\nCommit: 84f65a5"
+  },
+  "9": {
+   "B9": "Activity Diagram",
+   "C9": "1.0",
+   "D9": "1.0",
+   "E9": "1",
+   "H9": "1.0",
+   "N9": "Luồng đăng bài → xin nhận → xét duyệt → bàn giao → đánh giá 2 chiều, chia 3 làn: chủ bài, hệ thống, người xin nhận.",
+   "O9": "docs/UML_diagrams/02-activity-diagram.drawio; docs/UML_diagrams/images/02-activity-diagram.png\nCommit: 84f65a5"
+  },
+  "10": {
+   "B10": "Class Diagram",
+   "C10": "1.0",
+   "D10": "1.0",
+   "E10": "1",
+   "H10": "1.0",
+   "N10": "Các lớp lõi (Settings, db, security, ApiError, CamelModel), 8 module service và mô hình dữ liệu 7 bảng.",
+   "O10": "docs/UML_diagrams/03-class-diagram.drawio; docs/UML_diagrams/images/03-class-diagram.png\nCommit: 84f65a5"
+  },
+  "11": {
+   "B11": "Sequence Diagram",
+   "C11": "3.0",
+   "D11": "3.0",
+   "E11": "1",
+   "H11": "3.0",
+   "N11": "3 sơ đồ: 4A trao nhận đồ (F8–F10), 4B đánh giá và thông báo, 4C quản trị.",
+   "O11": "docs/UML_diagrams/04-sequence-diagram.drawio; docs/UML_diagrams/images/04A-, 04B-, 04C-sequence-diagram.png\nCommit: 84f65a5"
+  },
+  "12": {
+   "B12": "Component Diagram",
+   "C12": "1.0",
+   "D12": "1.0",
+   "E12": "1",
+   "H12": "1.0",
+   "N12": "Frontend, backend FastAPI với 9 router và database PostgreSQL.",
+   "O12": "docs/UML_diagrams/05-component-diagram.drawio; docs/UML_diagrams/images/05-component-diagram.png\nCommit: 84f65a5"
+  },
+  "13": {
+   "B13": "Deployment Diagram",
+   "C13": "1.0",
+   "D13": "1.0",
+   "E13": "1",
+   "H13": "1.0",
+   "N13": "Trình duyệt, máy chạy ứng dụng (frontend :5500, backend :3000), Supabase PostgreSQL và CI GitHub Actions.",
+   "O13": "docs/UML_diagrams/06-deployment-diagram.drawio; docs/UML_diagrams/images/06-deployment-diagram.png\nCommit: 84f65a5"
+  },
+  "14": {
+   "A14": "7.0",
+   "B14": "Database ERD",
+   "C14": "1.0",
+   "D14": "1.0",
+   "E14": "1",
+   "H14": "1.0",
+   "N14": "ERD Crow's Foot 7 bảng với khóa chính, khóa ngoại, ràng buộc (07-database-erd.drawio, .png); data-design.md mô tả thay đổi schema qua 3 sprint.",
+   "O14": "docs/database_ERD/07-database-erd.drawio; docs/database_ERD/07-database-erd.png; docs/database_ERD/data-design.md\nCommit: 84f65a5"
+  },
+  "15": {
+   "A15": "8.0",
+   "B15": "Test",
+   "C15": "310.0",
+   "D15": "310.0",
+   "E15": "1"
+  },
+  "16": {
+   "B16": "Test plan",
+   "C16": "1.0",
+   "D16": "1.0",
+   "E16": "1",
+   "G16": "1.0",
+   "N16": "Kế hoạch kiểm thử toàn hệ thống Sprint 1–3 (52 user story): phạm vi, cách kiểm thử, môi trường, tiêu chí, rủi ro.",
+   "O16": "tests/README.md"
+  },
+  "17": {
+   "B17": "Functional test case",
+   "C17": "150.0",
+   "D17": "150.0",
+   "E17": "1",
+   "G17": "150.0",
+   "N17": "150 ca chức năng, phân quyền, bảo mật, ràng buộc DB, E2E. Chạy tự động, đạt 150/150.\n",
+   "O17": "tests/cases/02-system-test-cases.md"
+  },
+  "18": {
+   "B18": "UI test case",
+   "C18": "47.0",
+   "D18": "47.0",
+   "E18": "1",
+   "G18": "47.0",
+   "N18": "47 ca giao diện chạy tay trên trình duyệt, đạt 46/47.",
+   "O18": "tests/cases/01-ui-test-cases.md"
+  },
+  "19": {
+   "B19": "Integration test case",
+   "C19": "106.0",
+   "D19": "106.0",
+   "E19": "1",
+   "F19": "17.0",
+   "G19": "19.0",
+   "I19": "50.0",
+   "J19": "20.0",
+   "N19": "78 ca pytest backend, 8 ca ràng buộc database, 20 ca hợp đồng API frontend. Đạt 106/106.",
+   "O19": "tests/cases/03-integration-test-cases.md"
+  },
+  "20": {
+   "B20": "Test scenario",
+   "C20": "5.0",
+   "D20": "5.0",
+   "E20": "1",
+   "F20": "1.0",
+   "G20": "4.0",
+   "N20": "4 kịch bản E2E: trao tặng trọn vẹn, người nhận bỏ cuộc, kiểm duyệt bài, khóa tài khoản. Kịch bản demo 12 bước (docs/increment/demo.md).",
+   "O20": "tests/cases/02-system-test-cases.md"
+  },
+  "21": {
+   "B21": "Test data",
+   "C21": "1.0",
+   "D21": "1.0",
+   "E21": "1",
+   "G21": "1.0",
+   "N21": "Tài khoản và bài đăng mẫu, dữ liệu biên, dữ liệu tự sinh trên schema tạm.",
+   "O21": "tests/data/README.md"
+  },
+  "22": {
+   "A22": "9.0",
+   "B22": "Báo cáo kiểm thử",
+   "C22": "1.0",
+   "D22": "1.0",
+   "E22": "1",
+   "G22": "1.0",
+   "N22": "310 ca (hệ thống, pytest, frontend, giao diện), đạt 310",
+   "O22": "tests/report/README.md"
+  },
+  "23": {
+   "B23": "Test execution report",
+   "C23": "4.0",
+   "D23": "4.0",
+   "E23": "1",
+   "F23": "1.0",
+   "G23": "4.0",
+   "N23": "4 file kết quả thực thi: README.md (tổng hợp, đối chiếu tiêu chí kết thúc, độ phủ 52/52 user story); 02-system-test-results.md test hệ thống 155/155; 03-ui-test-results.md test giao diện 48/48; 04-automated-suites.md pytest 87/87 và hợp đồng API frontend 20/20. Tổng 310/310 ca đạt (100%). Cả 4 file do Le Khanh Ngoc lập ở vòng 1; Thái Sơn cập nhật cả 4 ở vòng 2 (chạy lại toàn bộ sau khi sửa lỗi, 17 ca giao diện chạy tự động bằng Playwright).",
+   "O23": "tests/report/README.md; 02-system-test-results.md; 03-ui-test-results.md; 04-automated-suites.md\n Commit: fae56d7, 14e1364, e8850ee, 27dae16 (PR #16); 6d3fb41, bf9b238 (PR #18)"
+  },
+  "24": {
+   "B24": "Bug report",
+   "C24": "3.0",
+   "D24": "3.0",
+   "E24": "1",
+   "G24": "1.0",
+   "I24": "2.0",
+   "N24": "01-bug-report.md: 3 lỗi mức Trung bình, đều đã sửa, kiểm lại đạt và đã đóng (merge PR #18). BUG-01 số lượt chờ đánh giá trên menu không cập nhật sau khi bàn giao (Le Khanh Ngoc phát hiện, Hoàng Huy sửa); BUG-02 giờ hẹn trong thông báo lệch 7 tiếng khi server chạy giờ UTC; BUG-03 hết phiên đăng nhập có lúc bị đưa về trang chủ, không báo hết phiên (BUG-02, BUG-03 do Thái Sơn phát hiện và sửa). Mỗi lỗi có bước tái hiện, nguyên nhân, cách sửa, bằng chứng trước/sau khi sửa. Kèm 6 ghi nhận OBS-01..06. Số đóng góp tính theo người phát hiện lỗi.",
+   "O24": "tests/report/01-bug-report.md\n Commit: 7fa23bd (PR #16); a93b0ed, 3b33a17, 405671e, 6d3fb41 (PR #18)"
+  },
+  "25": {
+   "B25": "Evidence",
+   "C25": "39.0",
+   "D25": "39.0",
+   "E25": "1",
+   "G25": "20.0",
+   "I25": "19.0",
+   "N25": "39 file bằng chứng trong tests/report/evidence/: 34 ảnh chụp màn hình đặt tên theo mã ca (19 ảnh vòng 1, 15 ảnh vòng 2, có ảnh trước/sau khi sửa từng lỗi) và 5 nhật ký chạy: test hệ thống (1103 lời gọi API), pytest, test frontend, pytest BUG-02 trước/sau khi sửa, 5 lần chạy giao diện bằng Playwright. Kèm 7 file script để chạy lại ca giao diện (evidence/ui-scripts/, không tính vào số lượng).",
+   "O25": "tests/report/evidence/; evidence/ui/; evidence/ui-scripts/\n Commit: fae56d7, 14e1364 (PR #16); 6d3fb41 (PR #18)"
+  },
+  "26": {
+   "B26": "Regression checklist",
+   "C26": "1.0",
+   "D26": "1.0",
+   "E26": "1",
+   "G26": "1.0",
+   "N26": "05-regression-checklist.md: A bộ tự động bắt buộc (CI trên PR, pytest, test frontend, test hệ thống, dựng lại schema), B chọn nhóm chạy lại theo phần code đã sửa, C kiểm nhanh trước demo, D kiểm riêng từng lỗi đã sửa, E không được quên, F nhật ký các lần dùng. Lần 1 (Thái Sơn, 13–14/12/2026, PR #18): A, B, D, E đạt hết; C để dành cho buổi demo.",
+   "O26": "tests/report/05-regression-checklist.md\n Commit: 185079c (PR #16), 19fe293 (PR #17); 6d3fb41, bf9b238 (PR #18)"
+  },
+  "27": {
+   "A27": "10.0",
+   "B27": "Design pattern",
+   "C27": "54",
+   "D27": "54",
+   "E27": "1",
+   "N27": "9 mẫu thiết kế có thật trong code (backend FastAPI, frontend JS thuần, database PostgreSQL). Mỗi mẫu ghi rõ là gì, dùng ở đâu, làm gì, vì sao dùng và hạn chế trong một tài liệu chung. 5 mẫu của file mẫu chỉ là ví dụ: MVC được thay bằng Layered Architecture, Strategy được tính trong Template Method. Cột thành viên tính theo người viết đoạn code đó lần đầu trong git.",
+   "O27": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+  },
+  "28": {
+   "B28": "Layered Architecture",
+   "C28": "9.0",
+   "D28": "9.0",
+   "E28": "1",
+   "F28": "1.0",
+   "G28": "1.0",
+   "I28": "6.0",
+   "K28": "1.0",
+   "N28": "9 module backend (auth, users, categories, posts, receive_requests, handovers, notifications, reviews, admin) đều chia router.py (nhận request) → service.py (luật nghiệp vụ, transaction) → repository.py (SQL), kèm schemas.py (khuôn dữ liệu). Thay cho MVC vì backend chỉ trả JSON. Vì sao dùng: mỗi lần sửa gọn trong một lớp (BUG-02 chỉ sửa service), luật nghiệp vụ nằm một chỗ, cả nhóm cùng một khung nên dễ đọc code của nhau.",
+   "O28": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#1-layered-architecture"
+  },
+  "29": {
+   "B29": "Repository",
+   "C29": "8.0",
+   "D29": "8.0",
+   "E29": "1",
+   "F29": "1.0",
+   "G29": "1.0",
+   "I29": "5.0",
+   "K29": "1.0",
+   "N29": "8 file repository.py gom toàn bộ SQL (psycopg, không dùng ORM); service chỉ gọi hàm như get, lock, set_status. Vì sao dùng: câu SQL dài chỉ viết một lần; tham số luôn truyền qua %s nên chặn SQL injection ở một chỗ; khóa dòng FOR UPDATE gói trong lock(); password_hash chỉ được trả ở get_login_row. Hạn chế: còn 1 câu SELECT trong handovers/service.py chưa chuyển vào repository.",
+   "O29": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#2-repository"
+  },
+  "30": {
+   "B30": "DTO (Data Transfer Object)",
+   "C30": "10.0",
+   "D30": "10.0",
+   "E30": "1",
+   "F30": "1.0",
+   "G30": "1.0",
+   "I30": "7.0",
+   "K30": "1.0",
+   "N30": "Model Pydantic trong 10 file schemas.py: model request kiểm dữ liệu gửi lên, response_model lọc dữ liệu trả về, CamelModel đổi snake_case ↔ camelCase, ListQuery và paged() thống nhất phân trang. Vì sao dùng: dữ liệu sai bị chặn trước khi vào service, lỗi trả đúng format spec 8.3 theo từng ô, không lộ cột không được phép trả.",
+   "O30": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#3-dto-data-transfer-object"
+  },
+  "31": {
+   "B31": "Dependency Injection",
+   "C31": "3.0",
+   "D31": "3.0",
+   "E31": "1",
+   "F31": "1.0",
+   "I31": "2.0",
+   "N31": "FastAPI Depends: get_conn (mượn và trả kết nối DB), get_current_user (đọc JWT, đọc user từ DB, chặn tài khoản bị khóa), require_admin (gắn một lần cho cả /api/admin). Vì sao dùng: kiểm tra đăng nhập viết một lần cho 44 API; kết nối luôn được trả về pool kể cả khi lỗi; quyền và trạng thái khóa đọc từ DB nên có hiệu lực ngay với token cũ.",
+   "O31": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#4-dependency-injection"
+  },
+  "32": {
+   "B32": "Singleton",
+   "C32": "3.0",
+   "D32": "3.0",
+   "E32": "1",
+   "I32": "2.0",
+   "K32": "1.0",
+   "N32": "get_settings() có @lru_cache đọc .env một lần; _pool là một pool kết nối dùng chung cho cả backend (tối đa 5, đồng thời là mẫu Object Pool); pollTimer giữ đúng một bộ hẹn giờ hỏi thông báo mỗi 30 giây. Vì sao dùng: Supabase gói miễn phí giới hạn số kết nối và mở kết nối mới chậm; header vẽ lại nhiều lần không làm tăng số lần gọi API.",
+   "O32": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#5-singleton"
+  },
+  "33": {
+   "B33": "Facade",
+   "C33": "9.0",
+   "D33": "9.0",
+   "E33": "1",
+   "F33": "3.0",
+   "G33": "1.0",
+   "J33": "4.0",
+   "K33": "1.0",
+   "N33": "js/api/client.js request() gộp mọi bước gọi backend: địa chỉ, header, token, fetch, đọc JSON, đổi lỗi thành ApiError theo spec 8.3, xử lý 401 và tài khoản bị khóa; 8 module API bọc tiếp thành hàm nghiệp vụ như completeHandover(id). Vì sao dùng: trang chỉ lo giao diện, quy ước của API xử lý ở một chỗ. Hạn chế: notifications.js chưa đi qua client.js.",
+   "O33": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#6-facade"
+  },
+  "34": {
+   "B34": "Template Method",
+   "C34": "4.0",
+   "D34": "4.0",
+   "E34": "1",
+   "F34": "2.0",
+   "G34": "1.0",
+   "J34": "1.0",
+   "N34": "3 khung danh sách pagedList, localPagedList, filteredList (đang tải, bỏ kết quả cũ, danh sách trống, phân trang, nút Thử lại) và khung thao tác quản trị moderate (xác nhận, lý do, gọi API, báo kết quả, xử lý 409). Chỗ dùng chỉ truyền load, render, action. Vì sao dùng: 10 trang và thành phần có danh sách chạy giống nhau, sửa lỗi ở một chỗ.",
+   "O34": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#7-template-method"
+  },
+  "35": {
+   "B35": "Observer",
+   "C35": "5.0",
+   "D35": "5.0",
+   "E35": "1",
+   "G35": "2.0",
+   "H35": "1.0",
+   "J35": "1.0",
+   "K35": "1.0",
+   "N35": "notify() báo cho người liên quan ở 10 loại sự kiện, chuông trên header hỏi số chưa đọc mỗi 30 giây; trigger update_updated_at_column tự ghi giờ sửa khi UPDATE; callback onDone, onLoaded, onSaved báo cho trang khi hộp thoại, danh sách, form xong việc. Vì sao dùng: bên phát không phụ thuộc bên nghe; thông báo ghi cùng transaction nên không có thông báo ma. Hạn chế: chưa có event bus, frontend hỏi lại mỗi 30 giây chứ chưa dùng WebSocket.",
+   "O35": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#8-observer"
+  },
+  "36": {
+   "B36": "State Machine",
+   "C36": "3.0",
+   "D36": "3.0",
+   "E36": "1",
+   "I36": "3.0",
+   "N36": "Bài đăng available → reserved → given (hủy bàn giao thì về available); yêu cầu pending → accepted, rejected hoặc cancelled; bàn giao pending → completed hoặc cancelled. Giữ đúng bằng 3 lớp: không cho sửa status trực tiếp (409); mỗi bước chuyển là một hàm service có transaction và khóa dòng FOR UPDATE; database chặn lần cuối bằng CHECK, index duy nhất có điều kiện, trigger trg_reviews_rules. Vì sao dùng: hai người bấm cùng lúc cũng không thể hứa một món đồ cho hai người.",
+   "O36": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#9-state-machine"
+  },
+  "37": {
+   "A37": "11.0",
+   "B37": "Increment cuối",
+   "C37": "6.0",
+   "D37": "5.0",
+   "E37": "0.8333333333",
+   "F37": "1.0",
+   "N37": "Hồ sơ Increment cuối trong docs/increment/: 6 tài liệu theo 6 mục con + CI GitHub Actions. Số liệu kiểm tra trên main tại 1a967d3 (78/78 test backend, 20/20 kiểm tra frontend đạt). Chưa có link chạy công khai.",
+   "O37": "docs/increment/README.md; .github/workflows/ci.yml\nCommit: ab9aee7, a6427d3, e530da9, 31c457b (PR #14, merge 2326ba2)"
+  },
+  "38": {
+   "B38": "Traceability matrix",
+   "C38": "1.0",
+   "D38": "1.0",
+   "E38": "1",
+   "F38": "1.0",
+   "N38": "Ma trận 52 US (Sprint 1: 9, Sprint 2: 22, Sprint 3: 21) → API → hàm backend → trang frontend → test tự động. 44/52 US có test tự động; 8 US thông báo (US11.1–11.8) chưa có test riêng.",
+   "O38": "docs/increment/traceability-matrix.md\nCommit: ab9aee7 (PR #14)"
+  },
+  "39": {
+   "B39": "Deployment Guide",
+   "C39": "1.0",
+   "D39": "1.0",
+   "E39": "1",
+   "F39": "1.0",
+   "N39": "Dựng hệ thống từ đầu: database Supabase/PostgreSQL (init.sql hoặc migration Sprint 2–3), backend/.env, start.sh / start.bat, seed_demo, kiểm tra sau triển khai, xử lý lỗi thường gặp, các bước đưa lên Internet.",
+   "O39": "docs/increment/deployment-guide.md; README.md\nCommit: ab9aee7, a6427d3, e530da9 (PR #14)"
+  },
+  "40": {
+   "B40": "Source code + Build",
+   "C40": "1.0",
+   "D40": "1.0",
+   "E40": "1",
+   "F40": "1.0",
+   "N40": "Frontend HTML/CSS/JS thuần + backend FastAPI (44 API) + PostgreSQL. Không có bước biên dịch; build = cài requirements.txt rồi chạy test: 78/78 test backend, 20/20 kiểm tra frontend đạt. CI GitHub Actions chạy cả hai bộ test mỗi lần push và pull request.",
+   "O40": "docs/increment/source-and-build.md; .github/workflows/ci.yml; backend/requirements.txt\nCommit: ab9aee7, a6427d3 (PR #14)"
+  },
+  "41": {
+   "B41": "Môi trường Deploy",
+   "C41": "1.0",
+   "D41": "1.0",
+   "E41": "1",
+   "F41": "1.0",
+   "N41": "Chạy trên máy: frontend cổng 5500, backend cổng 3000, database Supabase (SSL, cổng 5432); test chạy trên schema tạm pytest_…; CI chạy trên PostgreSQL 16 tạm của GitHub. Chưa có môi trường công khai.",
+   "O41": "docs/increment/deploy-environment.md; backend/.env.example\nCommit: ab9aee7, 31c457b (PR #14)"
+  },
+  "42": {
+   "B42": "DB + account",
+   "C42": "1.0",
+   "D42": "1.0",
+   "E42": "1",
+   "F42": "1.0",
+   "N42": "7 bảng PostgreSQL (database/init.sql, migration Sprint 2–3); 4 tài khoản mẫu admin@gmail.com, a@, b@, c@gmail.com (mật khẩu matkhau123) tạo bằng scripts/seed_demo.py; cách tạo thêm tài khoản admin.",
+   "O42": "docs/increment/database-and-accounts.md; database/; backend/scripts/seed_demo.py\nCommit: ab9aee7 (PR #14)"
+  },
+  "43": {
+   "B43": "Link demo + account",
+   "C43": "1.0",
+   "D43": "0.0",
+   "E43": "0",
+   "N43": "Chưa có link chạy công khai. demo.md ghi link khi chạy trên máy (http://localhost:5500, http://localhost:3000/docs), tài khoản demo và kịch bản demo 12 bước.",
+   "O43": "docs/increment/demo.md; https://github.com/DevVoid-echoi/group_8_software_engineering\nCommit: ab9aee7 (PR #14)"
+  },
+  "44": {
+   "A44": "12.0",
+   "B44": "mức độ hoàn thành theo User Story / PBI",
+   "C44": "52.0",
+   "D44": "52.0",
+   "E44": "1"
+  },
+  "45": {
+   "B45": "Sprint 1",
+   "C45": "9.0",
+   "D45": "9.0",
+   "E45": "1",
+   "F45": "3.0",
+   "N45": "9 US (US01–US09): tài khoản và bài đăng.",
+   "O45": "docs/increment/traceability-matrix.md"
+  },
+  "46": {
+   "B46": "Sprint 2",
+   "C46": "22.0",
+   "D46": "22.0",
+   "E46": "1",
+   "N46": "22 US: F6 hồ sơ, F7 tìm kiếm, F8 yêu cầu nhận đồ, F9 xét duyệt, F10 bàn giao.",
+   "O46": "docs/increment/traceability-matrix.md"
+  },
+  "47": {
+   "B47": "Sprint 3",
+   "C47": "21.0",
+   "D47": "21.0",
+   "E47": "1",
+   "F47": "7.0",
+   "N47": "21 US: F11 thông báo (9), F12 đánh giá (5), F14 quản trị (7).",
+   "O47": "docs/increment/traceability-matrix.md"
+  },
+  "48": {
+   "A48": "13.0",
+   "B48": "Tổng hợp nhiệm vụ kỹ thuật",
+   "C48": "105.0",
+   "D48": "104.0",
+   "E48": "0.9904761905"
+  },
+  "49": {
+   "B49": "Xây dựng backend API",
+   "C49": "44.0",
+   "D49": "44.0",
+   "E49": "1",
+   "F49": "12.0",
+   "G49": "5.0",
+   "I49": "23.0",
+   "K49": "4.0",
+   "N49": "44 API trong 9 router, cộng /api/health. Đặc tả ở apispec.md; thử API ở /docs.",
+   "O49": "apispec.md; backend/app/*/router.py\nCommit: 17c3697 (PR #3), e818fdf (PR #9), c31de31 (PR #11), 13869a1 (PR #12), 22e2746 (PR #13)"
+  },
+  "50": {
+   "B50": "Xây dựng giao diện UI",
+   "C50": "14.0",
+   "D50": "14.0",
+   "E50": "1",
+   "F50": "7.0",
+   "G50": "1.0",
+   "J50": "6.0",
+   "N50": "index.html và 13 trang trong frontend/pages/.",
+   "O50": "frontend/index.html; frontend/pages/\nCommit: 570f207 (PR #1), bda0983 (PR #4), 2bd16c6 (PR #7), 12e518e (PR #12), 7f61eb8 (PR #13)"
+  },
+  "51": {
+   "B51": "Thiết kế cơ sở dữ liệu",
+   "C51": "7.0",
+   "D51": "7.0",
+   "E51": "1",
+   "H51": "3.0",
+   "I51": "2.0",
+   "K51": "1.0",
+   "N51": "7 bảng PostgreSQL: users, categories, posts, receive_requests, handovers, notifications, reviews. Dựng bằng database/init.sql hoặc 3 file migration.",
+   "O51": "database/schema.sql; database/init.sql; database/migrations/\nCommit: ea33588 (PR #2), e818fdf (PR #9), c31de31 (PR #11), 54cc9ab (PR #12), 457ce17 (PR #13)"
+  },
+  "52": {
+   "B52": "Viết tài liệu",
+   "C52": "27.0",
+   "D52": "27.0",
+   "E52": "1",
+   "F52": "8.0",
+   "G52": "12.0",
+   "H52": "2.0",
+   "I52": "3.0",
+   "J52": "2.0",
+   "N52": "27 file .md: README, apispec.md, tài liệu trong docs/ (API, thiết kế dữ liệu, Increment cuối) và tests/ (kế hoạch, test case, báo cáo).",
+   "O52": "README.md; apispec.md; docs/; tests/\nCommit: 0aa040e (PR #1), 2bd16c6 (PR #7), e818fdf (PR #9), 235ed5f (PR #13), ab9aee7 (PR #14), 3b768d4 (PR #16), 84f65a5"
+  },
+  "53": {
+   "B53": "Kiểm thử",
+   "C53": "11.0",
+   "D53": "11.0",
+   "E53": "1",
+   "F53": "1.0",
+   "G53": "5.0",
+   "I53": "4.0",
+   "J53": "1.0",
+   "N53": "6 file pytest (backend/tests/), 1 file test frontend (api-contract.test.mjs), 4 file test case hệ thống (tests/system/cases_*.py).",
+   "O53": "backend/tests/; frontend/posts/tests/api-contract.test.mjs; tests/system/\nCommit: 17c3697 (PR #3), bda0983 (PR #4), e818fdf (PR #9), 13869a1 (PR #12), 6e41cb1 (PR #13), 9da83ae (PR #16)"
+  },
+  "54": {
+   "A54": "14.0",
+   "B54": "Slide trình bày",
+   "C54": "1.0",
+   "D54": "1.0",
+   "E54": "1",
+   "I54": "1.0",
+   "M54": "1.0",
+   "O54": "Slides"
+  },
+  "55": {
+   "A55": "15.0",
+   "B55": "Video demo",
+   "C55": "1.0",
+   "D55": "1.0",
+   "E55": "1",
+   "H55": "1.0",
+   "O55": "Video demo"
+  },
+  "56": {
+   "A56": "16.0",
+   "B56": "Update",
+   "N56": "Sửa lại mục Prototype/Wireframe, sửa lại phần đóng góp trong mục sprint backlog",
+   "O56": "Prototype"
+  },
+  "57": {
+   "B57": "Link github",
+   "O57": "https://github.com/DevVoid-echoi/group_8_software_engineering"
+  }
+ },
+ {
+  "E2": "IFERROR(D2/C2,0)",
+  "C27": "SUM(C28:C36)"
+ },
+ {
+  "O2": "https://docs.google.com/document/d/1XSuAznfPJUfdfYmYs39lQhrEvuxPIY0oW3ZP2LHQGwQ/edit?usp=sharing",
+  "O3": "https://docs.google.com/spreadsheets/d/1om9H5-n4ej3u9YbRDGf1C-hcABfVa9bC/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true",
+  "O4": "https://docs.google.com/spreadsheets/d/1iioK575WmnmX-50lwyDLJyjeDtftz6Ya/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true",
+  "O5": "https://docs.google.com/document/d/1t_YVwbHfHuaf9hwXUjZ0N-Is505V5H1A1_HzmA3Pjbo/edit?usp=sharing",
+  "O6": "https://docs.google.com/document/d/1gFlsWMSXqJJSj3JOpnHW78OSikk8OksU/edit?usp=drivesdk&ouid=106617631821153232702&rtpof=true&sd=true",
+  "O22": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/README.md",
+  "O23": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/README.md",
+  "O24": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/01-bug-report.md",
+  "O25": "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/main/tests/report/evidence",
+  "O26": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/05-regression-checklist.md",
+  "O27": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O28": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O29": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O30": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O31": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O32": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O33": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O34": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O35": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O36": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+  "O54": "https://claude.ai/chat/46afcaca-7ab4-4a8f-964e-3e2a5edb4737?artifact=619abfa1-155b-4539-9e2d-4f1bd7a3191e&frame_layout=expanded&frame_chat=away",
+  "O55": "https://drive.google.com/drive/folders/1l1Px6rEYsGlx0Ly0G81ZWSu6H4tLPvh1?usp=sharing",
+  "O56": "https://drive.google.com/drive/folders/1WJPz1NxRJH2YAOg29XGVIWxlezDMiJ5h",
+  "O57": "https://github.com/DevVoid-echoi/group_8_software_engineering"
+ }
+]

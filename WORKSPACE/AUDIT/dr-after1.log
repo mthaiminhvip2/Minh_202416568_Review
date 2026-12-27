@@ -1,0 +1,16 @@
+2026-12-26T21:29:55.250Z 3b9fe637d95f2ae58bb1ad945792b3fffb5094f8 159.0.8154.113
+D01 PASS [1,["Xin nhận để học tập","Xin nhận để học tập"],"accepted","reserved","pending","pending"]
+D02 PASS [403,409,200,"Cổng A",2,2]
+D03 PASS Thông tin bàn giao "Bộ sách Toán • 08" đã thay đổi: nhận trực tiếp - 06:30 12/01/2027 - tại Cổng A
+D04 PASS 0 → 1 → 0
+D05 PASS ["completed","given","rejected","Món đồ đã được trao",1,1,0]
+D06 PASS [200,409,"available","cancelled",200,true]
+D07 PASS [[200,409],"cancelled","available"]
+D08 PASS /pages/login.html?expired=1&next=%2Fpages%2Fmy-posts.html
+D09 PASS [{"page":1,"limit":12,"total":13,"totalPages":2},"Thử nghiệm E muốn nhận \"Sách thực hành 01\"",1,12,true,"12"]
+D10 PASS Trang đầu 12 mục, đầu Sách thực hành 13, cuối Sách thực hành 02, chuyển trang true, tới 01 true
+D11 PASS Đã đọc 1, chưa đọc 12, chuông khi lọc đã đọc 12
+D12 PASS ["/pages/my-posts.html",false,"Chưa thể đánh dấu đã đọc. Hãy thử lại."]
+D13 PASS [true,"/pages/post-requests.html?postId=16",16]
+D14 PASS Còn 0, số hiển thị false
+FINISHED 14 PASS 14 FAIL 0

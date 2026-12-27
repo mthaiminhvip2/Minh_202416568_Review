@@ -1,0 +1,73 @@
+Activity Diagram — Vòng đời xử lý đơn hàng Delivery Hub
+Nhân viên trạm / ADMIN
+Gửi yêu cầu tạo đơn hoặc import đơn
+Người dùng có quyền tạo đơn?
+Có
+Không
+Tạo đơn mới hoặc import đơn
+Đơn được gắn với trạm lúc tạo?
+Có
+Không
+Khởi tạo trạng thái AT_HUB
+Khởi tạo trạng thái CREATED
+Quét mã vận đơn khi hàng đến trạm
+Ghi nhận AT_HUB và audit log
+Từ chối yêu cầu
+Có yêu cầu hủy trước khi xuất giao?
+Có
+Không
+Chuyển trạng thái CANCELLED
+Ghi lý do hủy và audit log
+Đưa đơn vào danh sách chờ điều phối
+Nhân viên trạm / ADMIN
+Chọn đơn AT_HUB hoặc FAILED_ATTEMPT
+Kiểm tra đơn và Shipper cùng trạm
+Đơn và Shipper hợp lệ?
+Có
+Không
+Gán đơn cho Shipper
+Chuyển trạng thái OUT_FOR_DELIVERY
+Ghi audit log
+Từ chối điều phối
+Shipper
+Thực hiện giao hàng
+Giao thành công?
+Có
+Không
+Xác nhận POD và vị trí
+Xác nhận số COD chính xác nếu đơn có COD
+Chuyển trạng thái DELIVERED
+Ghi audit log
+Ghi lý do giao thất bại
+Tăng số lần giao và ghi audit log
+Đã đủ số lần tối đa hoặc khách từ chối?
+Có
+Không
+Chuyển trạng thái RETURN_PENDING
+Chuyển trạng thái FAILED_ATTEMPT
+Có
+Đơn chưa giao thành công và chưa chuyển hoàn?
+Không
+Trạng thái hiện tại là RETURN_PENDING?
+Có
+Đã giao thành công
+Nhân viên trạm / ADMIN
+Xác nhận chuyển hoàn
+Chuyển trạng thái RETURNED
+Ghi audit log
+Có COD cần nộp?
+Có
+Không
+Shipper
+Tạo phiên nộp COD cuối ca
+Phiên đối soát ở trạng thái PENDING
+Quản lý trạm / ADMIN
+Kiểm đếm tiền và xem phiên nộp
+Số tiền khớp?
+Có
+Không
+Xác nhận phiên COD
+Trạng thái CONFIRMED
+Từ chối phiên COD và ghi lý do
+Trạng thái REJECTED
+Không cần tạo phiên đối soát COD

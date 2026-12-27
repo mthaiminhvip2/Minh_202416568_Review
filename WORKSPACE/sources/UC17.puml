@@ -1,0 +1,36 @@
+@startuml UC17_XacNhanGiaoThanhCongPOD
+title UC17: Xác nhận giao thành công kèm bằng chứng ảnh POD (F04)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Shipper|
+start
+:Chụp ảnh bằng chứng giao hàng (POD), lấy tọa độ GPS & chọn xác nhận giao thành công;
+
+|Hệ thống (Application & Domain)|
+if (Có SecurityContext?) then (Không)
+  :Từ chối truy cập (Fail-Closed);
+  stop
+endif
+:Validate URL ảnh POD thuộc whitelist domain (chống SSRF) & kiểm tra tọa độ GPS;
+if (URL ảnh POD hợp lệ?) then (Ngoài whitelist)
+  :Từ chối URL ảnh không an toàn (Anti-SSRF);
+  stop
+endif
+
+|Cơ sở dữ liệu|
+:Truy vấn thông tin đơn hàng;
+
+|Hệ thống (Application & Domain)|
+if (Role == ADMIN hoặc order.assignedShipperId == securityContext.userId?) then (Không)
+  :Từ chối xác nhận giao hộ đơn của người khác (Anti-BOLA);
+  stop
+endif
+if (order.currentStatus == OUT_FOR_DELIVERY?) then (Sai trạng thái)
+  :Từ chối (Đơn chưa ở trạng thái đang giao);
+  stop
+endif
+:Chuyển sang bước đối chiếu tiền thu hộ COD (UC18);
+|Shipper|
+stop
+@enduml

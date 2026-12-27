@@ -1,0 +1,183 @@
+{
+ "at": "2026-12-27T11:15:59+07:00",
+ "file": "rr_202416568\\rr-checked.xlsx",
+ "sha": "36a5d827112b31d7173d1bd66c696564c3e71aeda18f19d96a546cb1163505b4",
+ "length": 207788,
+ "identity": "SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08",
+ "checks": [
+  {
+   "tab": "UR - Review Record",
+   "formulas": 25,
+   "header": "UR | REVIEW RECORD",
+   "findings": 0,
+   "links": 48,
+   "dropdowns": 1,
+   "notes": 8
+  },
+  {
+   "tab": "UR - Findings",
+   "formulas": 996,
+   "header": "UR | FINDING RECORD",
+   "findings": 8,
+   "links": 8,
+   "dropdowns": 2,
+   "notes": 13
+  },
+  {
+   "tab": "UR - Checklist",
+   "formulas": 150,
+   "header": "UR | KIỂM ĐẾM CHECKLIST",
+   "findings": 0,
+   "links": 67,
+   "dropdowns": 0,
+   "notes": 18
+  },
+  {
+   "tab": "DR - Review Record",
+   "formulas": 18,
+   "header": "DR | REVIEW RECORD",
+   "findings": 0,
+   "links": 32,
+   "dropdowns": 0,
+   "notes": 8
+  },
+  {
+   "tab": "DR - Findings",
+   "formulas": 996,
+   "header": "DR | FINDING RECORD",
+   "findings": 2,
+   "links": 12,
+   "dropdowns": 3,
+   "notes": 20
+  },
+  {
+   "tab": "DR - Checklist",
+   "formulas": 150,
+   "header": "DR | KIỂM ĐẾM CHECKLIST",
+   "findings": 0,
+   "links": 88,
+   "dropdowns": 0,
+   "notes": 22
+  }
+ ],
+ "findings": [
+  {
+   "id": "202416568-UR04-B03-01",
+   "idInA": null,
+   "task": "UR04",
+   "row": 7,
+   "record": 23,
+   "inE": "—",
+   "image": "U05-result.png"
+  },
+  {
+   "id": "202416568-UR04-B02-02",
+   "idInA": null,
+   "task": "UR04",
+   "row": 8,
+   "record": 22,
+   "inE": null,
+   "image": "U08-result.png"
+  },
+  {
+   "id": "202416568-UR04-B02-03",
+   "idInA": null,
+   "task": "UR04",
+   "row": 9,
+   "record": 22,
+   "inE": null,
+   "image": "U09-result.png"
+  },
+  {
+   "id": "202416568-UR02-B01-04",
+   "idInA": null,
+   "task": "UR02",
+   "row": 10,
+   "record": 12,
+   "inE": null,
+   "image": "U15-result.png"
+  },
+  {
+   "id": "202416568-UR05-B01-05",
+   "idInA": null,
+   "task": "UR05",
+   "row": 11,
+   "record": 25,
+   "inE": null,
+   "image": "U17-dispatch.png"
+  },
+  {
+   "id": "202416568-UR03-B03-06",
+   "idInA": null,
+   "task": "UR03",
+   "row": 12,
+   "record": 18,
+   "inE": null,
+   "image": "U30-latest.png"
+  },
+  {
+   "id": "202416568-UR05-B02-07",
+   "idInA": null,
+   "task": "UR05",
+   "row": 13,
+   "record": 26,
+   "inE": null,
+   "image": "U49-rescan.png"
+  },
+  {
+   "id": "202416568-UR05-B02-08",
+   "idInA": null,
+   "task": "UR05",
+   "row": 14,
+   "record": 26,
+   "inE": null,
+   "image": "U57-eligible.png"
+  },
+  {
+   "id": "202416568-DR07-01-01",
+   "idInA": null,
+   "task": "DR07",
+   "row": 7,
+   "record": 19,
+   "inE": null,
+   "image": "B-D10-bell.png"
+  },
+  {
+   "id": "202416568-DR03-01-02",
+   "idInA": null,
+   "task": "DR03",
+   "row": 8,
+   "record": 11,
+   "inE": null,
+   "image": "B-D12-write-failed.png"
+  }
+ ],
+ "samples": {
+  "U": {
+   "rows": 49,
+   "quantity_rows": 33,
+   "sample_rows": 26,
+   "all_pass_rows": 25,
+   "fail_rows": 1
+  },
+  "D": {
+   "rows": 49,
+   "quantity_rows": 43,
+   "sample_rows": 39,
+   "all_pass_rows": 35,
+   "fail_rows": 4
+  }
+ },
+ "warnings": [
+  "__xludf.DUMMYFUNCTION in imported template. Calculated IDs blank, E dashes and A1 has generic title. IDs are recorded independently in columns G and reports."
+ ],
+ "counts": {
+  "formulas": 2335,
+  "validations": 6,
+  "merges": 24,
+  "notes": 89,
+  "inputs": 949,
+  "links": 255,
+  "vn_time": 10
+ }
+}

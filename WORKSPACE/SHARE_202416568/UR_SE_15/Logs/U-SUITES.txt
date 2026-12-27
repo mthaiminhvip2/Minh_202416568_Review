@@ -1,0 +1,41 @@
+# UR · Delivery Hub · d6f3af68643c34ee9f697c58c4248b593ebc7238
+Trích xuất các dòng kết quả, đã lược bỏ cấu hình, thông tin phiên và dữ liệu seed.
+
+## seeded15 · SHA-256 log gốc 72cd1280e9bf9c1d63eef284c33a8dbb35b14b4b71183f2ee14b1727bb02c410
+✔ Application Layer: Auth Use Cases (UC01 - UC03) (10.3014ms)
+✔ Application Layer: COD & KPI Use Cases (UC21, UC22) (27.2116ms)
+✔ Application Layer: Zod Schemas & DTO Validation Suite (41.4968ms)
+✔ Application Layer: Hub & Zone Management Use Cases (UC24 - UC28) (19.177ms)
+✔ Application Layer: Order & Tracking Use Cases (UC09 - UC14, UC23) (53.4452ms)
+✔ Application Layer: Shipment & Dispatching Use Cases (UC15 - UC20) (65.766ms)
+✔ Application Layer: Staff Use Cases (UC04 - UC08) (19.3126ms)
+✔ Domain Layer: Value Objects Test Suite (22.5414ms)
+✔ Domain Layer: Order State Machine & Business Invariants (2.4673ms)
+✔ Domain Layer: User, Hub & COD Settlement Entities (1.1286ms)
+✔ Shipping fee strategies (17.0675ms)
+✔ Infrastructure Layer: Data Mappers & Type Helpers Test Suite (12.2541ms)
+✔ Infrastructure Layer: Prisma Schema & Indexing Integrity Test Suite (5.3378ms)
+✔ Infrastructure Layer: Prisma Repositories Integration Test Suite (317.3221ms)
+✔ Infrastructure Layer: Security & Configuration Integrity Suite (8.1171ms)
+✔ Presentation Layer: Server Actions Test Suite (UC01 - UC23) (1266.37ms)
+✔ Presentation Layer: Hooks & Components Module Integrity Test (35.6133ms)
+✔ Order status Observer (3.9712ms)
+ℹ tests 144
+ℹ suites 76
+ℹ pass 144
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8252.9078
+
+## e2e15 · SHA-256 log gốc a0b61d6f0711e64a74e9195e1c4197e5a1e52d90978379c6f79c7596cff2dae6
+✔ Delivery Hub E2E Full Lifecycle Test Suite (Application -> Infra -> Domain -> DB) (951.4622ms)
+ℹ tests 15
+ℹ suites 6
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1915.3251

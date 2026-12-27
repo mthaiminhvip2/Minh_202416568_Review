@@ -1,0 +1,1908 @@
+{
+ "time": "2026-12-27T05:09:08+07:00",
+ "sql": {
+  "columns": "select table_name,column_name,data_type,is_nullable,character_maximum_length from information_schema.columns where table_schema='public' order by table_name,ordinal_position",
+  "keys": "select cl.relname,conname,pg_get_constraintdef(c.oid) from pg_constraint c join pg_class cl on c.conrelid=cl.oid join pg_namespace n on n.oid=cl.relnamespace where n.nspname='public' order by 1,2",
+  "indexes": "select tablename,indexname,indexdef from pg_indexes where schemaname='public' order by 1,2"
+ },
+ "base": {
+  "columns": [
+   [
+    "categories",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "categories",
+    "name",
+    "character varying",
+    "NO",
+    100
+   ],
+   [
+    "handovers",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "request_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "post_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "receive_method",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "handovers",
+    "meeting_time",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "handovers",
+    "meeting_location",
+    "character varying",
+    "YES",
+    255
+   ],
+   [
+    "handovers",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "handovers",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "updated_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "completed_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "notifications",
+    "user_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "notifications",
+    "type",
+    "character varying",
+    "NO",
+    30
+   ],
+   [
+    "notifications",
+    "message",
+    "character varying",
+    "NO",
+    500
+   ],
+   [
+    "notifications",
+    "actor_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "post_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "request_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "handover_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "review_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "is_read",
+    "boolean",
+    "NO",
+    null
+   ],
+   [
+    "notifications",
+    "read_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "owner_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "category_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "title",
+    "character varying",
+    "NO",
+    150
+   ],
+   [
+    "posts",
+    "description",
+    "character varying",
+    "NO",
+    2000
+   ],
+   [
+    "posts",
+    "item_condition",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "posts",
+    "location",
+    "character varying",
+    "NO",
+    255
+   ],
+   [
+    "posts",
+    "image_url",
+    "text",
+    "YES",
+    null
+   ],
+   [
+    "posts",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "posts",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "updated_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "deleted_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "posts",
+    "hidden_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "posts",
+    "hidden_reason",
+    "character varying",
+    "YES",
+    500
+   ],
+   [
+    "posts",
+    "hidden_by",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "receive_requests",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "post_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "requester_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "message",
+    "character varying",
+    "YES",
+    1000
+   ],
+   [
+    "receive_requests",
+    "receive_method",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "receive_requests",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "receive_requests",
+    "rejection_reason",
+    "character varying",
+    "YES",
+    1000
+   ],
+   [
+    "receive_requests",
+    "cancelled_by",
+    "character varying",
+    "YES",
+    20
+   ],
+   [
+    "receive_requests",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "updated_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "handover_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "reviewer_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "reviewee_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "rating",
+    "smallint",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "comment",
+    "character varying",
+    "YES",
+    1000
+   ],
+   [
+    "reviews",
+    "hidden_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "reviews",
+    "hidden_reason",
+    "character varying",
+    "YES",
+    500
+   ],
+   [
+    "reviews",
+    "hidden_by",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "reviews",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "users",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "users",
+    "full_name",
+    "character varying",
+    "NO",
+    100
+   ],
+   [
+    "users",
+    "email",
+    "character varying",
+    "NO",
+    255
+   ],
+   [
+    "users",
+    "password_hash",
+    "character varying",
+    "NO",
+    255
+   ],
+   [
+    "users",
+    "phone",
+    "character varying",
+    "YES",
+    10
+   ],
+   [
+    "users",
+    "address",
+    "text",
+    "YES",
+    null
+   ],
+   [
+    "users",
+    "role",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "users",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "users",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "users",
+    "locked_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "users",
+    "lock_reason",
+    "character varying",
+    "YES",
+    500
+   ]
+  ],
+  "keys": [
+   [
+    "categories",
+    "categories_name_key",
+    "UNIQUE (name)"
+   ],
+   [
+    "categories",
+    "categories_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "categories",
+    "chk_categories_name_not_empty",
+    "CHECK ((char_length(TRIM(BOTH FROM name)) > 0))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_completed_at",
+    "CHECK ((((status)::text = 'completed'::text) = (completed_at IS NOT NULL)))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_location_not_empty",
+    "CHECK (((meeting_location IS NULL) OR (char_length(TRIM(BOTH FROM meeting_location)) > 0)))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_receive_method",
+    "CHECK (((receive_method)::text = ANY ((ARRAY['direct'::character varying, 'shipping'::character varying])::text[])))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_status",
+    "CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'completed'::character varying, 'cancelled'::character varying])::text[])))"
+   ],
+   [
+    "handovers",
+    "fk_handovers_request_post",
+    "FOREIGN KEY (request_id, post_id) REFERENCES receive_requests(id, post_id) ON DELETE RESTRICT"
+   ],
+   [
+    "handovers",
+    "handovers_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "handovers",
+    "handovers_post_id_fkey",
+    "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE RESTRICT"
+   ],
+   [
+    "handovers",
+    "handovers_request_id_key",
+    "UNIQUE (request_id)"
+   ],
+   [
+    "notifications",
+    "chk_notifications_read_at",
+    "CHECK ((is_read = (read_at IS NOT NULL)))"
+   ],
+   [
+    "notifications",
+    "fk_notifications_review",
+    "FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_actor_id_fkey",
+    "FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_handover_id_fkey",
+    "FOREIGN KEY (handover_id) REFERENCES handovers(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "notifications",
+    "notifications_post_id_fkey",
+    "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_request_id_fkey",
+    "FOREIGN KEY (request_id) REFERENCES receive_requests(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_type_check",
+    "CHECK (((type)::text = ANY ((ARRAY['request_received'::character varying, 'request_cancelled'::character varying, 'request_accepted'::character varying, 'request_rejected'::character varying, 'handover_updated'::character varying, 'handover_completed'::character varying, 'handover_cancelled'::character varying, 'review_received'::character varying, 'post_hidden'::character varying, 'post_restored'::character varying])::text[])))"
+   ],
+   [
+    "notifications",
+    "notifications_user_id_fkey",
+    "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+   ],
+   [
+    "posts",
+    "chk_posts_desc_length",
+    "CHECK (((char_length(TRIM(BOTH FROM description)) >= 1) AND (char_length(TRIM(BOTH FROM description)) <= 2000)))"
+   ],
+   [
+    "posts",
+    "chk_posts_hidden_reason",
+    "CHECK (((hidden_reason IS NULL) OR (hidden_at IS NOT NULL)))"
+   ],
+   [
+    "posts",
+    "chk_posts_item_condition",
+    "CHECK (((item_condition)::text = ANY ((ARRAY['new'::character varying, 'like_new'::character varying, 'used'::character varying])::text[])))"
+   ],
+   [
+    "posts",
+    "chk_posts_location_not_empty",
+    "CHECK ((char_length(TRIM(BOTH FROM location)) > 0))"
+   ],
+   [
+    "posts",
+    "chk_posts_status",
+    "CHECK (((status)::text = ANY ((ARRAY['available'::character varying, 'reserved'::character varying, 'given'::character varying])::text[])))"
+   ],
+   [
+    "posts",
+    "chk_posts_title_length",
+    "CHECK (((char_length(TRIM(BOTH FROM title)) >= 5) AND (char_length(TRIM(BOTH FROM title)) <= 150)))"
+   ],
+   [
+    "posts",
+    "posts_category_id_fkey",
+    "FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT"
+   ],
+   [
+    "posts",
+    "posts_hidden_by_fkey",
+    "FOREIGN KEY (hidden_by) REFERENCES users(id) ON DELETE SET NULL"
+   ],
+   [
+    "posts",
+    "posts_owner_id_fkey",
+    "FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE"
+   ],
+   [
+    "posts",
+    "posts_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_cancelled_by",
+    "CHECK (((cancelled_by)::text = ANY ((ARRAY['requester'::character varying, 'owner'::character varying])::text[])))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_cancelled_by_status",
+    "CHECK ((((status)::text = 'cancelled'::text) = (cancelled_by IS NOT NULL)))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_reason_status",
+    "CHECK (((rejection_reason IS NULL) OR ((status)::text = 'rejected'::text)))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_receive_method",
+    "CHECK (((receive_method)::text = ANY ((ARRAY['direct'::character varying, 'shipping'::character varying])::text[])))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_status",
+    "CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'accepted'::character varying, 'rejected'::character varying, 'cancelled'::character varying])::text[])))"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_post_id_fkey",
+    "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE RESTRICT"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_requester_id_fkey",
+    "FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE RESTRICT"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_id_post",
+    "UNIQUE (id, post_id)"
+   ],
+   [
+    "reviews",
+    "chk_reviews_hidden_reason",
+    "CHECK (((hidden_reason IS NULL) OR (hidden_at IS NOT NULL)))"
+   ],
+   [
+    "reviews",
+    "chk_reviews_not_self",
+    "CHECK ((reviewer_id <> reviewee_id))"
+   ],
+   [
+    "reviews",
+    "chk_reviews_rating",
+    "CHECK (((rating >= 1) AND (rating <= 5)))"
+   ],
+   [
+    "reviews",
+    "reviews_handover_id_fkey",
+    "FOREIGN KEY (handover_id) REFERENCES handovers(id) ON DELETE RESTRICT"
+   ],
+   [
+    "reviews",
+    "reviews_hidden_by_fkey",
+    "FOREIGN KEY (hidden_by) REFERENCES users(id) ON DELETE SET NULL"
+   ],
+   [
+    "reviews",
+    "reviews_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "reviews",
+    "reviews_reviewee_id_fkey",
+    "FOREIGN KEY (reviewee_id) REFERENCES users(id) ON DELETE RESTRICT"
+   ],
+   [
+    "reviews",
+    "reviews_reviewer_id_fkey",
+    "FOREIGN KEY (reviewer_id) REFERENCES users(id) ON DELETE RESTRICT"
+   ],
+   [
+    "reviews",
+    "uq_reviews_handover_reviewer",
+    "UNIQUE (handover_id, reviewer_id)"
+   ],
+   [
+    "users",
+    "chk_users_email_format",
+    "CHECK (((email)::text ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'::text))"
+   ],
+   [
+    "users",
+    "chk_users_full_name_length",
+    "CHECK (((char_length(TRIM(BOTH FROM full_name)) >= 2) AND (char_length(TRIM(BOTH FROM full_name)) <= 100)))"
+   ],
+   [
+    "users",
+    "chk_users_locked_at",
+    "CHECK ((((status)::text = 'locked'::text) = (locked_at IS NOT NULL)))"
+   ],
+   [
+    "users",
+    "chk_users_phone_format",
+    "CHECK (((phone IS NULL) OR ((phone)::text ~ '^[0-9]{10}$'::text)))"
+   ],
+   [
+    "users",
+    "chk_users_role",
+    "CHECK (((role)::text = ANY ((ARRAY['user'::character varying, 'admin'::character varying])::text[])))"
+   ],
+   [
+    "users",
+    "chk_users_status",
+    "CHECK (((status)::text = ANY ((ARRAY['active'::character varying, 'locked'::character varying])::text[])))"
+   ],
+   [
+    "users",
+    "users_email_key",
+    "UNIQUE (email)"
+   ],
+   [
+    "users",
+    "users_pkey",
+    "PRIMARY KEY (id)"
+   ]
+  ],
+  "indexes": [
+   [
+    "categories",
+    "categories_name_key",
+    "CREATE UNIQUE INDEX categories_name_key ON public.categories USING btree (name)"
+   ],
+   [
+    "categories",
+    "categories_pkey",
+    "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)"
+   ],
+   [
+    "handovers",
+    "handovers_pkey",
+    "CREATE UNIQUE INDEX handovers_pkey ON public.handovers USING btree (id)"
+   ],
+   [
+    "handovers",
+    "handovers_request_id_key",
+    "CREATE UNIQUE INDEX handovers_request_id_key ON public.handovers USING btree (request_id)"
+   ],
+   [
+    "handovers",
+    "uq_handovers_active_per_post",
+    "CREATE UNIQUE INDEX uq_handovers_active_per_post ON public.handovers USING btree (post_id) WHERE ((status)::text = ANY ((ARRAY['pending'::character varying, 'completed'::character varying])::text[]))"
+   ],
+   [
+    "notifications",
+    "idx_notifications_user_created",
+    "CREATE INDEX idx_notifications_user_created ON public.notifications USING btree (user_id, created_at DESC)"
+   ],
+   [
+    "notifications",
+    "idx_notifications_user_unread",
+    "CREATE INDEX idx_notifications_user_unread ON public.notifications USING btree (user_id) WHERE (is_read = false)"
+   ],
+   [
+    "notifications",
+    "notifications_pkey",
+    "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+   ],
+   [
+    "posts",
+    "idx_posts_category_id",
+    "CREATE INDEX idx_posts_category_id ON public.posts USING btree (category_id)"
+   ],
+   [
+    "posts",
+    "idx_posts_created_at_desc",
+    "CREATE INDEX idx_posts_created_at_desc ON public.posts USING btree (created_at DESC)"
+   ],
+   [
+    "posts",
+    "idx_posts_owner_id",
+    "CREATE INDEX idx_posts_owner_id ON public.posts USING btree (owner_id)"
+   ],
+   [
+    "posts",
+    "idx_posts_status",
+    "CREATE INDEX idx_posts_status ON public.posts USING btree (status)"
+   ],
+   [
+    "posts",
+    "posts_pkey",
+    "CREATE UNIQUE INDEX posts_pkey ON public.posts USING btree (id)"
+   ],
+   [
+    "receive_requests",
+    "idx_requests_post_created",
+    "CREATE INDEX idx_requests_post_created ON public.receive_requests USING btree (post_id, created_at DESC)"
+   ],
+   [
+    "receive_requests",
+    "idx_requests_requester_created",
+    "CREATE INDEX idx_requests_requester_created ON public.receive_requests USING btree (requester_id, created_at DESC)"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_pkey",
+    "CREATE UNIQUE INDEX receive_requests_pkey ON public.receive_requests USING btree (id)"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_active_per_requester",
+    "CREATE UNIQUE INDEX uq_requests_active_per_requester ON public.receive_requests USING btree (post_id, requester_id) WHERE ((status)::text = ANY ((ARRAY['pending'::character varying, 'accepted'::character varying, 'rejected'::character varying])::text[]))"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_id_post",
+    "CREATE UNIQUE INDEX uq_requests_id_post ON public.receive_requests USING btree (id, post_id)"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_one_accepted_per_post",
+    "CREATE UNIQUE INDEX uq_requests_one_accepted_per_post ON public.receive_requests USING btree (post_id) WHERE ((status)::text = 'accepted'::text)"
+   ],
+   [
+    "reviews",
+    "idx_reviews_reviewee_created",
+    "CREATE INDEX idx_reviews_reviewee_created ON public.reviews USING btree (reviewee_id, created_at DESC)"
+   ],
+   [
+    "reviews",
+    "idx_reviews_reviewer_created",
+    "CREATE INDEX idx_reviews_reviewer_created ON public.reviews USING btree (reviewer_id, created_at DESC)"
+   ],
+   [
+    "reviews",
+    "reviews_pkey",
+    "CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (id)"
+   ],
+   [
+    "reviews",
+    "uq_reviews_handover_reviewer",
+    "CREATE UNIQUE INDEX uq_reviews_handover_reviewer ON public.reviews USING btree (handover_id, reviewer_id)"
+   ],
+   [
+    "users",
+    "users_email_key",
+    "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+   ],
+   [
+    "users",
+    "users_pkey",
+    "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+   ]
+  ],
+  "routes": [
+   "POST /api/auth/register",
+   "POST /api/auth/login",
+   "GET /api/users/me",
+   "PATCH /api/users/me",
+   "GET /api/users/me/posts",
+   "GET /api/categories",
+   "GET /api/posts",
+   "POST /api/posts",
+   "GET /api/posts/{post_id}",
+   "PATCH /api/posts/{post_id}",
+   "DELETE /api/posts/{post_id}",
+   "POST /api/posts/{post_id}/requests",
+   "GET /api/posts/{post_id}/requests",
+   "GET /api/users/me/requests",
+   "PATCH /api/requests/{request_id}/cancel",
+   "PATCH /api/requests/{request_id}/accept",
+   "PATCH /api/requests/{request_id}/reject",
+   "GET /api/posts/{post_id}/handover",
+   "GET /api/handovers/{handover_id}/contact",
+   "PATCH /api/handovers/{handover_id}",
+   "PATCH /api/handovers/{handover_id}/complete",
+   "PATCH /api/handovers/{handover_id}/cancel",
+   "GET /api/users/me/handovers",
+   "GET /api/users/me/notifications",
+   "GET /api/users/me/notifications/unread-count",
+   "PATCH /api/notifications/read-all",
+   "PATCH /api/notifications/{notification_id}/read",
+   "GET /api/admin/users",
+   "PATCH /api/admin/users/{user_id}/lock",
+   "PATCH /api/admin/users/{user_id}/unlock",
+   "GET /api/admin/posts",
+   "GET /api/admin/posts/{post_id}",
+   "PATCH /api/admin/posts/{post_id}/hide",
+   "PATCH /api/admin/posts/{post_id}/unhide",
+   "POST /api/admin/categories",
+   "PATCH /api/admin/categories/{category_id}",
+   "GET /api/admin/reviews",
+   "PATCH /api/admin/reviews/{review_id}/hide",
+   "PATCH /api/admin/reviews/{review_id}/unhide",
+   "POST /api/handovers/{handover_id}/reviews",
+   "GET /api/users/me/reviews/pending",
+   "GET /api/users/me/reviews",
+   "GET /api/users/{user_id}",
+   "GET /api/users/{user_id}/reviews",
+   "GET /api/health"
+  ]
+ },
+ "fix": {
+  "columns": [
+   [
+    "categories",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "categories",
+    "name",
+    "character varying",
+    "NO",
+    100
+   ],
+   [
+    "handovers",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "request_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "post_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "receive_method",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "handovers",
+    "meeting_time",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "handovers",
+    "meeting_location",
+    "character varying",
+    "YES",
+    255
+   ],
+   [
+    "handovers",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "handovers",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "updated_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "handovers",
+    "completed_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "notifications",
+    "user_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "notifications",
+    "type",
+    "character varying",
+    "NO",
+    30
+   ],
+   [
+    "notifications",
+    "message",
+    "character varying",
+    "NO",
+    500
+   ],
+   [
+    "notifications",
+    "actor_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "post_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "request_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "handover_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "review_id",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "is_read",
+    "boolean",
+    "NO",
+    null
+   ],
+   [
+    "notifications",
+    "read_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "notifications",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "owner_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "category_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "title",
+    "character varying",
+    "NO",
+    150
+   ],
+   [
+    "posts",
+    "description",
+    "character varying",
+    "NO",
+    2000
+   ],
+   [
+    "posts",
+    "item_condition",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "posts",
+    "location",
+    "character varying",
+    "NO",
+    255
+   ],
+   [
+    "posts",
+    "image_url",
+    "text",
+    "YES",
+    null
+   ],
+   [
+    "posts",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "posts",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "updated_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "posts",
+    "deleted_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "posts",
+    "hidden_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "posts",
+    "hidden_reason",
+    "character varying",
+    "YES",
+    500
+   ],
+   [
+    "posts",
+    "hidden_by",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "receive_requests",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "post_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "requester_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "message",
+    "character varying",
+    "YES",
+    1000
+   ],
+   [
+    "receive_requests",
+    "receive_method",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "receive_requests",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "receive_requests",
+    "rejection_reason",
+    "character varying",
+    "YES",
+    1000
+   ],
+   [
+    "receive_requests",
+    "cancelled_by",
+    "character varying",
+    "YES",
+    20
+   ],
+   [
+    "receive_requests",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "receive_requests",
+    "updated_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "handover_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "reviewer_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "reviewee_id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "rating",
+    "smallint",
+    "NO",
+    null
+   ],
+   [
+    "reviews",
+    "comment",
+    "character varying",
+    "YES",
+    1000
+   ],
+   [
+    "reviews",
+    "hidden_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "reviews",
+    "hidden_reason",
+    "character varying",
+    "YES",
+    500
+   ],
+   [
+    "reviews",
+    "hidden_by",
+    "integer",
+    "YES",
+    null
+   ],
+   [
+    "reviews",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "users",
+    "id",
+    "integer",
+    "NO",
+    null
+   ],
+   [
+    "users",
+    "full_name",
+    "character varying",
+    "NO",
+    100
+   ],
+   [
+    "users",
+    "email",
+    "character varying",
+    "NO",
+    255
+   ],
+   [
+    "users",
+    "password_hash",
+    "character varying",
+    "NO",
+    255
+   ],
+   [
+    "users",
+    "phone",
+    "character varying",
+    "YES",
+    10
+   ],
+   [
+    "users",
+    "address",
+    "text",
+    "YES",
+    null
+   ],
+   [
+    "users",
+    "role",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "users",
+    "created_at",
+    "timestamp with time zone",
+    "NO",
+    null
+   ],
+   [
+    "users",
+    "status",
+    "character varying",
+    "NO",
+    20
+   ],
+   [
+    "users",
+    "locked_at",
+    "timestamp with time zone",
+    "YES",
+    null
+   ],
+   [
+    "users",
+    "lock_reason",
+    "character varying",
+    "YES",
+    500
+   ]
+  ],
+  "keys": [
+   [
+    "categories",
+    "categories_name_key",
+    "UNIQUE (name)"
+   ],
+   [
+    "categories",
+    "categories_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "categories",
+    "chk_categories_name_not_empty",
+    "CHECK ((char_length(TRIM(BOTH FROM name)) > 0))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_completed_at",
+    "CHECK ((((status)::text = 'completed'::text) = (completed_at IS NOT NULL)))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_location_not_empty",
+    "CHECK (((meeting_location IS NULL) OR (char_length(TRIM(BOTH FROM meeting_location)) > 0)))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_receive_method",
+    "CHECK (((receive_method)::text = ANY ((ARRAY['direct'::character varying, 'shipping'::character varying])::text[])))"
+   ],
+   [
+    "handovers",
+    "chk_handovers_status",
+    "CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'completed'::character varying, 'cancelled'::character varying])::text[])))"
+   ],
+   [
+    "handovers",
+    "fk_handovers_request_post",
+    "FOREIGN KEY (request_id, post_id) REFERENCES receive_requests(id, post_id) ON DELETE RESTRICT"
+   ],
+   [
+    "handovers",
+    "handovers_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "handovers",
+    "handovers_post_id_fkey",
+    "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE RESTRICT"
+   ],
+   [
+    "handovers",
+    "handovers_request_id_key",
+    "UNIQUE (request_id)"
+   ],
+   [
+    "notifications",
+    "chk_notifications_read_at",
+    "CHECK ((is_read = (read_at IS NOT NULL)))"
+   ],
+   [
+    "notifications",
+    "fk_notifications_review",
+    "FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_actor_id_fkey",
+    "FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_handover_id_fkey",
+    "FOREIGN KEY (handover_id) REFERENCES handovers(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "notifications",
+    "notifications_post_id_fkey",
+    "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_request_id_fkey",
+    "FOREIGN KEY (request_id) REFERENCES receive_requests(id) ON DELETE SET NULL"
+   ],
+   [
+    "notifications",
+    "notifications_type_check",
+    "CHECK (((type)::text = ANY ((ARRAY['request_received'::character varying, 'request_cancelled'::character varying, 'request_accepted'::character varying, 'request_rejected'::character varying, 'handover_updated'::character varying, 'handover_completed'::character varying, 'handover_cancelled'::character varying, 'review_received'::character varying, 'post_hidden'::character varying, 'post_restored'::character varying])::text[])))"
+   ],
+   [
+    "notifications",
+    "notifications_user_id_fkey",
+    "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+   ],
+   [
+    "posts",
+    "chk_posts_desc_length",
+    "CHECK (((char_length(TRIM(BOTH FROM description)) >= 1) AND (char_length(TRIM(BOTH FROM description)) <= 2000)))"
+   ],
+   [
+    "posts",
+    "chk_posts_hidden_reason",
+    "CHECK (((hidden_reason IS NULL) OR (hidden_at IS NOT NULL)))"
+   ],
+   [
+    "posts",
+    "chk_posts_item_condition",
+    "CHECK (((item_condition)::text = ANY ((ARRAY['new'::character varying, 'like_new'::character varying, 'used'::character varying])::text[])))"
+   ],
+   [
+    "posts",
+    "chk_posts_location_not_empty",
+    "CHECK ((char_length(TRIM(BOTH FROM location)) > 0))"
+   ],
+   [
+    "posts",
+    "chk_posts_status",
+    "CHECK (((status)::text = ANY ((ARRAY['available'::character varying, 'reserved'::character varying, 'given'::character varying])::text[])))"
+   ],
+   [
+    "posts",
+    "chk_posts_title_length",
+    "CHECK (((char_length(TRIM(BOTH FROM title)) >= 5) AND (char_length(TRIM(BOTH FROM title)) <= 150)))"
+   ],
+   [
+    "posts",
+    "posts_category_id_fkey",
+    "FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT"
+   ],
+   [
+    "posts",
+    "posts_hidden_by_fkey",
+    "FOREIGN KEY (hidden_by) REFERENCES users(id) ON DELETE SET NULL"
+   ],
+   [
+    "posts",
+    "posts_owner_id_fkey",
+    "FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE"
+   ],
+   [
+    "posts",
+    "posts_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_cancelled_by",
+    "CHECK (((cancelled_by)::text = ANY ((ARRAY['requester'::character varying, 'owner'::character varying])::text[])))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_cancelled_by_status",
+    "CHECK ((((status)::text = 'cancelled'::text) = (cancelled_by IS NOT NULL)))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_reason_status",
+    "CHECK (((rejection_reason IS NULL) OR ((status)::text = 'rejected'::text)))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_receive_method",
+    "CHECK (((receive_method)::text = ANY ((ARRAY['direct'::character varying, 'shipping'::character varying])::text[])))"
+   ],
+   [
+    "receive_requests",
+    "chk_requests_status",
+    "CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'accepted'::character varying, 'rejected'::character varying, 'cancelled'::character varying])::text[])))"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_post_id_fkey",
+    "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE RESTRICT"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_requester_id_fkey",
+    "FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE RESTRICT"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_id_post",
+    "UNIQUE (id, post_id)"
+   ],
+   [
+    "reviews",
+    "chk_reviews_hidden_reason",
+    "CHECK (((hidden_reason IS NULL) OR (hidden_at IS NOT NULL)))"
+   ],
+   [
+    "reviews",
+    "chk_reviews_not_self",
+    "CHECK ((reviewer_id <> reviewee_id))"
+   ],
+   [
+    "reviews",
+    "chk_reviews_rating",
+    "CHECK (((rating >= 1) AND (rating <= 5)))"
+   ],
+   [
+    "reviews",
+    "reviews_handover_id_fkey",
+    "FOREIGN KEY (handover_id) REFERENCES handovers(id) ON DELETE RESTRICT"
+   ],
+   [
+    "reviews",
+    "reviews_hidden_by_fkey",
+    "FOREIGN KEY (hidden_by) REFERENCES users(id) ON DELETE SET NULL"
+   ],
+   [
+    "reviews",
+    "reviews_pkey",
+    "PRIMARY KEY (id)"
+   ],
+   [
+    "reviews",
+    "reviews_reviewee_id_fkey",
+    "FOREIGN KEY (reviewee_id) REFERENCES users(id) ON DELETE RESTRICT"
+   ],
+   [
+    "reviews",
+    "reviews_reviewer_id_fkey",
+    "FOREIGN KEY (reviewer_id) REFERENCES users(id) ON DELETE RESTRICT"
+   ],
+   [
+    "reviews",
+    "uq_reviews_handover_reviewer",
+    "UNIQUE (handover_id, reviewer_id)"
+   ],
+   [
+    "users",
+    "chk_users_email_format",
+    "CHECK (((email)::text ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'::text))"
+   ],
+   [
+    "users",
+    "chk_users_full_name_length",
+    "CHECK (((char_length(TRIM(BOTH FROM full_name)) >= 2) AND (char_length(TRIM(BOTH FROM full_name)) <= 100)))"
+   ],
+   [
+    "users",
+    "chk_users_locked_at",
+    "CHECK ((((status)::text = 'locked'::text) = (locked_at IS NOT NULL)))"
+   ],
+   [
+    "users",
+    "chk_users_phone_format",
+    "CHECK (((phone IS NULL) OR ((phone)::text ~ '^[0-9]{10}$'::text)))"
+   ],
+   [
+    "users",
+    "chk_users_role",
+    "CHECK (((role)::text = ANY ((ARRAY['user'::character varying, 'admin'::character varying])::text[])))"
+   ],
+   [
+    "users",
+    "chk_users_status",
+    "CHECK (((status)::text = ANY ((ARRAY['active'::character varying, 'locked'::character varying])::text[])))"
+   ],
+   [
+    "users",
+    "users_email_key",
+    "UNIQUE (email)"
+   ],
+   [
+    "users",
+    "users_pkey",
+    "PRIMARY KEY (id)"
+   ]
+  ],
+  "indexes": [
+   [
+    "categories",
+    "categories_name_key",
+    "CREATE UNIQUE INDEX categories_name_key ON public.categories USING btree (name)"
+   ],
+   [
+    "categories",
+    "categories_pkey",
+    "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)"
+   ],
+   [
+    "handovers",
+    "handovers_pkey",
+    "CREATE UNIQUE INDEX handovers_pkey ON public.handovers USING btree (id)"
+   ],
+   [
+    "handovers",
+    "handovers_request_id_key",
+    "CREATE UNIQUE INDEX handovers_request_id_key ON public.handovers USING btree (request_id)"
+   ],
+   [
+    "handovers",
+    "uq_handovers_active_per_post",
+    "CREATE UNIQUE INDEX uq_handovers_active_per_post ON public.handovers USING btree (post_id) WHERE ((status)::text = ANY ((ARRAY['pending'::character varying, 'completed'::character varying])::text[]))"
+   ],
+   [
+    "notifications",
+    "idx_notifications_user_created",
+    "CREATE INDEX idx_notifications_user_created ON public.notifications USING btree (user_id, created_at DESC)"
+   ],
+   [
+    "notifications",
+    "idx_notifications_user_unread",
+    "CREATE INDEX idx_notifications_user_unread ON public.notifications USING btree (user_id) WHERE (is_read = false)"
+   ],
+   [
+    "notifications",
+    "notifications_pkey",
+    "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+   ],
+   [
+    "posts",
+    "idx_posts_category_id",
+    "CREATE INDEX idx_posts_category_id ON public.posts USING btree (category_id)"
+   ],
+   [
+    "posts",
+    "idx_posts_created_at_desc",
+    "CREATE INDEX idx_posts_created_at_desc ON public.posts USING btree (created_at DESC)"
+   ],
+   [
+    "posts",
+    "idx_posts_owner_id",
+    "CREATE INDEX idx_posts_owner_id ON public.posts USING btree (owner_id)"
+   ],
+   [
+    "posts",
+    "idx_posts_status",
+    "CREATE INDEX idx_posts_status ON public.posts USING btree (status)"
+   ],
+   [
+    "posts",
+    "posts_pkey",
+    "CREATE UNIQUE INDEX posts_pkey ON public.posts USING btree (id)"
+   ],
+   [
+    "receive_requests",
+    "idx_requests_post_created",
+    "CREATE INDEX idx_requests_post_created ON public.receive_requests USING btree (post_id, created_at DESC)"
+   ],
+   [
+    "receive_requests",
+    "idx_requests_requester_created",
+    "CREATE INDEX idx_requests_requester_created ON public.receive_requests USING btree (requester_id, created_at DESC)"
+   ],
+   [
+    "receive_requests",
+    "receive_requests_pkey",
+    "CREATE UNIQUE INDEX receive_requests_pkey ON public.receive_requests USING btree (id)"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_active_per_requester",
+    "CREATE UNIQUE INDEX uq_requests_active_per_requester ON public.receive_requests USING btree (post_id, requester_id) WHERE ((status)::text = ANY ((ARRAY['pending'::character varying, 'accepted'::character varying, 'rejected'::character varying])::text[]))"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_id_post",
+    "CREATE UNIQUE INDEX uq_requests_id_post ON public.receive_requests USING btree (id, post_id)"
+   ],
+   [
+    "receive_requests",
+    "uq_requests_one_accepted_per_post",
+    "CREATE UNIQUE INDEX uq_requests_one_accepted_per_post ON public.receive_requests USING btree (post_id) WHERE ((status)::text = 'accepted'::text)"
+   ],
+   [
+    "reviews",
+    "idx_reviews_reviewee_created",
+    "CREATE INDEX idx_reviews_reviewee_created ON public.reviews USING btree (reviewee_id, created_at DESC)"
+   ],
+   [
+    "reviews",
+    "idx_reviews_reviewer_created",
+    "CREATE INDEX idx_reviews_reviewer_created ON public.reviews USING btree (reviewer_id, created_at DESC)"
+   ],
+   [
+    "reviews",
+    "reviews_pkey",
+    "CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (id)"
+   ],
+   [
+    "reviews",
+    "uq_reviews_handover_reviewer",
+    "CREATE UNIQUE INDEX uq_reviews_handover_reviewer ON public.reviews USING btree (handover_id, reviewer_id)"
+   ],
+   [
+    "users",
+    "users_email_key",
+    "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+   ],
+   [
+    "users",
+    "users_pkey",
+    "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+   ]
+  ],
+  "routes": [
+   "POST /api/auth/register",
+   "POST /api/auth/login",
+   "GET /api/users/me",
+   "PATCH /api/users/me",
+   "GET /api/users/me/posts",
+   "GET /api/categories",
+   "GET /api/posts",
+   "POST /api/posts",
+   "GET /api/posts/{post_id}",
+   "PATCH /api/posts/{post_id}",
+   "DELETE /api/posts/{post_id}",
+   "POST /api/posts/{post_id}/requests",
+   "GET /api/posts/{post_id}/requests",
+   "GET /api/users/me/requests",
+   "PATCH /api/requests/{request_id}/cancel",
+   "PATCH /api/requests/{request_id}/accept",
+   "PATCH /api/requests/{request_id}/reject",
+   "GET /api/posts/{post_id}/handover",
+   "GET /api/handovers/{handover_id}/contact",
+   "PATCH /api/handovers/{handover_id}",
+   "PATCH /api/handovers/{handover_id}/complete",
+   "PATCH /api/handovers/{handover_id}/cancel",
+   "GET /api/users/me/handovers",
+   "GET /api/users/me/notifications",
+   "GET /api/users/me/notifications/unread-count",
+   "PATCH /api/notifications/read-all",
+   "PATCH /api/notifications/{notification_id}/read",
+   "GET /api/admin/users",
+   "PATCH /api/admin/users/{user_id}/lock",
+   "PATCH /api/admin/users/{user_id}/unlock",
+   "GET /api/admin/posts",
+   "GET /api/admin/posts/{post_id}",
+   "PATCH /api/admin/posts/{post_id}/hide",
+   "PATCH /api/admin/posts/{post_id}/unhide",
+   "POST /api/admin/categories",
+   "PATCH /api/admin/categories/{category_id}",
+   "GET /api/admin/reviews",
+   "PATCH /api/admin/reviews/{review_id}/hide",
+   "PATCH /api/admin/reviews/{review_id}/unhide",
+   "POST /api/handovers/{handover_id}/reviews",
+   "GET /api/users/me/reviews/pending",
+   "GET /api/users/me/reviews",
+   "GET /api/users/{user_id}",
+   "GET /api/users/{user_id}/reviews",
+   "GET /api/health"
+  ]
+ }
+}

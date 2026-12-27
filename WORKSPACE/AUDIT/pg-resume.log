@@ -1,0 +1,7 @@
+Exception: C:\Projects\Trần Thái Minh\WORKSPACE\tools\startpg.ps1:9
+Line |
+   9 |  … ].Replace('/','\') -ne $pg -or $data[3] -ne '56568'){throw 'foreign'}
+     |                                                         ~~~~~~~~~~~~~~~
+     | foreign
+
+

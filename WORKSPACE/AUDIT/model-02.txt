@@ -1,0 +1,40 @@
+## 2. Activity Diagram
+v_3 | ACTIVITY DIAGRAM — ĐĂNG BÀI, XIN NHẬN, XÉT DUYỆT, BÀN GIAO & ĐÁNH GIÁ 2 CHIỀU
+v_4 | Chủ bài / Người cho (Giver)
+v_5 | Hệ thống (FastAPI + PostgreSQL)
+v_6 | Người xin nhận (Receiver)
+v_8 | Nhập thông tin & đăng bài (POST /api/posts)
+v_9 | Kiểm tra dữ liệu & lưu bài (posts.status = 'available')
+v_10 | Tìm bài, xem chi tiết & gửi yêu cầu (POST /api/posts/:id/requests)
+v_11 | Khóa bài (FOR SHARE), tạo yêu cầu 'pending' & thông báo request_received cho chủ bài
+v_12 | Người xin hủy trước khi duyệt?
+v_13 | Yêu cầu = 'cancelled' (requester) & thông báo request_cancelled
+v_15 | Xem các yêu cầu của bài (GET /api/posts/:id/requests)
+v_16 | Xét duyệt?
+v_17 | Yêu cầu = 'rejected' (kèm lý do) & thông báo request_rejected
+v_18 | Nhận thông báo bị từ chối (không gửi lại được cho bài này)
+v_20 | Transaction (SELECT post FOR UPDATE): • Yêu cầu = 'accepted', bài = 'reserved' • Tạo bàn giao 'pending' & thông báo request_accepted
+v_21 | Ghi / đổi lịch hẹn?
+v_22 | Ghi cách trao, giờ hẹn, địa điểm (PATCH /api/handovers/:id)
+v_23 | Lưu thông tin hẹn & thông báo handover_updated cho người nhận
+v_24 | Hai bên xem liên hệ của nhau (GET /api/handovers/:id/contact) & gặp nhau trao đồ
+v_25 | Kết quả bàn giao?
+v_26 | Chủ bài xác nhận đã bàn giao (PATCH /api/handovers/:id/complete)
+v_27 | Transaction: • Bàn giao = 'completed', bài = 'given' • Từ chối các yêu cầu còn 'pending' • Thông báo handover_completed & request_rejected
+v_28 | Người nhận (hoặc chủ bài) hủy bàn giao (PATCH /api/handovers/:id/cancel)
+v_29 | Transaction: • Bàn giao = 'cancelled', yêu cầu = 'cancelled' • Bài mở lại 'available' (các yêu cầu chờ khác giữ nguyên) • Thông báo handover_cancelled cho bên còn lại
+v_30 | Đánh giá đối tác?
+v_31 | Người cho đánh giá Người nhận (1–5 sao) (POST /api/handovers/:id/reviews)
+v_32 | Người nhận đánh giá Người cho (1–5 sao) (POST /api/handovers/:id/reviews)
+v_33 | Transaction (SELECT handover FOR UPDATE + trg_reviews_rules): • Tự suy ra reviewee_id, lưu Review (mỗi bên tối đa 1 lần) • Sinh thông báo review_received (RatingSummary tính động khi xem hồ sơ)
+e_40 | [Hủy]
+e_42 | [Chờ duyệt]
+e_44 | [Từ chối]
+e_47 | [Chấp nhận]
+e_49 | [Có]
+e_52 | [Giữ nguyên]
+e_54 | [Đã trao đồ]
+e_56 | [Hủy bàn giao]
+e_60 | [Chủ bài đánh giá]
+e_61 | [Người nhận đánh giá]
+e_62 | [Để sau (chờ đánh giá)]

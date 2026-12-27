@@ -1,0 +1,36 @@
+ README.md                                  |  10 +-
+ backend/README.md                          |  68 +++-
+ backend/app/auth/schemas.py                |  44 +--
+ backend/app/auth/service.py                |   3 +-
+ backend/app/core/errors.py                 |  19 +-
+ backend/app/core/schemas.py                |  67 +++-
+ backend/app/handovers/__init__.py          |   0
+ backend/app/handovers/repository.py        | 101 ++++++
+ backend/app/handovers/router.py            |  62 ++++
+ backend/app/handovers/schemas.py           |  97 ++++++
+ backend/app/handovers/service.py           | 133 ++++++++
+ backend/app/main.py                        |   6 +-
+ backend/app/posts/repository.py            |  64 +++-
+ backend/app/posts/schemas.py               |  60 ++--
+ backend/app/posts/service.py               |  67 ++--
+ backend/app/receive_requests/__init__.py   |   0
+ backend/app/receive_requests/repository.py | 144 ++++++++
+ backend/app/receive_requests/router.py     |  64 ++++
+ backend/app/receive_requests/schemas.py    |  82 +++++
+ backend/app/receive_requests/service.py    | 134 ++++++++
+ backend/app/users/repository.py            |  25 +-
+ backend/app/users/router.py                |  26 +-
+ backend/app/users/schemas.py               |  64 +++-
+ backend/app/users/service.py               |  17 +
+ backend/scripts/seed_demo.py               | 148 +++++---
+ backend/tests/conftest.py                  |  68 +++-
+ backend/tests/test_api.py                  |  48 ++-
+ backend/tests/test_docs.py                 |  23 ++
+ backend/tests/test_seed.py                 |  33 ++
+ backend/tests/test_sprint2.py              | 520 +++++++++++++++++++++++++++++
+ database/README.md                         |  39 ++-
+ database/init.sql                          |  88 ++++-
+ database/migrations/sprint2.sql            | 100 ++++++
+ database/schema.sql                        |  88 ++++-
+ docs/api-sprint2.md                        | 266 +++++++++++++++
+ 35 files changed, 2559 insertions(+), 219 deletions(-)

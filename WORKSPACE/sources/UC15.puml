@@ -1,0 +1,40 @@
+@startuml UC15_CheckInNhapTram
+title UC15: Quét mã Check-in Nhập trạm - Inbound Scan (F04)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Nhân viên trạm / Quản lý|
+start
+:Quét hoặc nhập mã vận đơn (trackingCode) khi hàng về trạm;
+
+|Hệ thống (Application & Domain)|
+if (Role là ADMIN, HUB_MANAGER hoặc HUB_STAFF?) then (Không - SHIPPER bị chặn)
+  :Từ chối truy cập (RBAC);
+  stop
+endif
+:Xác định trạm nhập hàng (khóa cứng securityContext.hubId với nhân sự trạm);
+
+|Cơ sở dữ liệu|
+:Tìm đơn hàng theo trackingCode;
+
+|Hệ thống (Application & Domain)|
+if (Đơn hàng tồn tại?) then (Không)
+  :Báo lỗi không tìm thấy mã vận đơn;
+  stop
+endif
+if (order.isFinalState() - DELIVERED/RETURNED/CANCELLED?) then (Đã kết thúc)
+  :Từ chối check-in đơn đã kết thúc vòng đời;
+  |Nhân viên trạm / Quản lý|
+  stop
+else (Chưa kết thúc)
+  |Cơ sở dữ liệu (ACID Transaction)|
+  :Bắt đầu Transaction;
+  :Cập nhật currentStatus = AT_HUB & currentHubId = targetHubId;
+  :Ghi OrderStatusLog xác nhận nhập trạm;
+  :Commit Transaction;
+  |Hệ thống (Application & Domain)|
+  :Thông báo Check-in nhập trạm thành công;
+  |Nhân viên trạm / Quản lý|
+  stop
+endif
+@enduml

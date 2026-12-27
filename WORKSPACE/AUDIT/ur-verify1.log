@@ -1,0 +1,13 @@
+2026-12-26T21:51:30.841Z d6f3af68643c34ee9f697c58c4248b593ebc7238 159.0.8154.113 { db: 'ur202416568', ro: 'on' }
+U37 PASS 12.500
+U38 FAIL [[true,true,false],"/orders"]
+U39 PASS Nút nạp nhanh 0
+U40 PASS {"result":"Đã nhập kho Trạm Giao Nhận Cầu Giấy - Hà Nội thành công (AT_HUB)","status":"AT_HUB","match":true,"before":0,"after":1}
+U41 FAIL {"msg":"","logs":["AT_HUB"]}
+U42 PASS /shipper/deliveries
+U43 FAIL 0 lựa chọn thật
+U44 FAIL {"val":["5000","0"],"code":"TRK-20261227-MC66EW","g":"5000.00","cod":"0.00","fee":"60000.00"}
+U45 FAIL {"val":["600","80.000"],"code":"TRK-20261227-GZF9XN","g":"600.00","cod":"80000.00","fee":"20000.00"}
+U46 FAIL {"val":["600","0"],"code":"TRK-20261227-SBX78K","g":"600.00","cod":"0.00","fee":"16010000.00"}
+U47 FAIL {"val":["600","0"],"code":"TRK-20261227-K04EVH","g":"600.00","cod":"0.00","fee":"20000.00"}
+FINISHED 11 { PASS: 4, FAIL: 7, BLOCKED: 0 }

@@ -1,0 +1,67 @@
+## 3. Class Diagram
+v_3 | CLASS DIAGRAM — BACKEND (CORE, 8 SERVICE MODULES) & MÔ HÌNH DỮ LIỆU (7 BẢNG)
+v_4 | <<config>> Settings (core/config.py)
+v_5 | + postgres_host: str + postgres_port: int = 5432 + postgres_db: str = 'postgres' + postgres_user: str - postgres_password: str + postgres_sslmode: str = 'require' - jwt_secret: str + jwt_expire_days: int = 7 + cors_origins: list[str]
+v_7 | + get_settings(): Settings
+v_8 | <<module>> core/db.py
+v_9 | - _pool: ConnectionPool | None + min_size=1, max_size=5, timeout=10
+v_11 | + open_pool(): None + close_pool(): None + get_conn(): Iterator[Connection]
+v_12 | <<module>> core/security.py
+v_13 | + PASSWORD_MAX_BYTES = 72 - _DUMMY_HASH: str
+v_15 | + hash_password(pw): str + verify_password(pw, hash): bool + create_access_token(uid, role): str + decode_access_token(tok): int | None
+v_16 | <<module>> auth/dependencies.py
+v_17 | + bearer_scheme: HTTPBearer
+v_19 | + get_current_user(creds, conn): dict + require_admin(user): dict
+v_20 | <<pydantic>> CamelModel / ListQuery (core/schemas.py)
+v_21 | + page: int = 1 + limit: int = 12 (tối đa 50) alias_generator = to_camel
+v_23 | + offset: int + paged(items, total, query): dict
+v_24 | <<exception>> ApiError (core/errors.py)
+v_25 | + status_code: int + message: str + errors: dict[str, str] | None
+v_27 | + field_error(field, msg): ApiError + catch_unexpected_errors(req, next)
+v_28 | <<service>> auth/service.py
+v_29 | + register(conn, data): dict + login(conn, data): (token, user)
+v_30 | <<service>> users/service.py
+v_31 | + update_me(conn, user, data): dict
+v_32 | <<service>> posts/service.py
+v_33 | + list_posts(conn, query) + list_my_posts(conn, user, query) + get_post(conn, post_id) + create_post(conn, owner, data) + update_post(conn, user, id, data) + delete_post(conn, user, id)
+v_34 | <<service>> receive_requests/service.py
+v_35 | + create_request(conn, user, pid, data) + list_my_requests(conn, user, q) + cancel_request(conn, user, rid) + list_post_requests(conn, user, pid, q) + accept_request(conn, user, rid) + reject_request(conn, user, rid, data)
+v_36 | <<service>> handovers/service.py
+v_37 | + get_post_handover(conn, user, pid) + get_contact(conn, user, hid) + update_handover(conn, user, hid, data) + complete_handover(conn, user, hid) + cancel_handover(conn, user, hid) + list_history(conn, user, query)
+v_38 | <<service>> reviews/service.py
+v_39 | + create_review(conn, user, hid, data) + list_pending(conn, user, query) + list_my_reviews(conn, user, query) + get_public_profile(conn, uid) + list_user_reviews(conn, uid, query)
+v_40 | <<service>> notifications/service.py
+v_41 | + notify(conn, user_id, notif_type, ...) + list_my_notifications(conn, user, q) + get_unread_count(conn, user) + read_notification(conn, user, nid) + read_all_notifications(conn, user)
+v_42 | <<service>> admin/service.py
+v_43 | + list_users / lock_user / unlock_user + list_posts / get_post + hide_post / unhide_post + create_category / rename_category + list_reviews / hide_review / unhide_review
+v_44 | <<table>> User (users)
+v_45 | + id: int {PK} + full_name: str + email: str {unique} - password_hash: str + phone: str [0..1] + address: str [0..1] + role: UserRole + status: UserStatus + locked_at: datetime [0..1] + lock_reason: str [0..1] + created_at: datetime
+v_46 | <<table>> Post (posts)
+v_47 | + id: int {PK} + owner_id: int {FK} + category_id: int {FK} + title: str + description: str + item_condition: ItemCondition + location: str + image_url: str [0..1] + status: PostStatus + deleted_at: datetime [0..1] + hidden_at: datetime [0..1] + hidden_reason: str [0..1] + hidden_by: int [0..1] {FK} + created_at: datetime + updated_at: datetime
+v_48 | <<table>> ReceiveRequest (receive_requests)
+v_49 | + id: int {PK} + post_id: int {FK} + requester_id: int {FK} + message: str [0..1] + receive_method: ReceiveMethod + status: RequestStatus + rejection_reason: str [0..1] + cancelled_by: 'requester'|'owner' [0..1] + created_at: datetime + updated_at: datetime
+v_50 | <<table>> Handover (handovers)
+v_51 | + id: int {PK} + request_id: int {FK, unique} + post_id: int {FK} + /giver_id: int (= posts.owner_id) + /receiver_id: int (= requester_id) + receive_method: ReceiveMethod + meeting_time: datetime [0..1] + meeting_location: str [0..1] + status: HandoverStatus + completed_at: datetime [0..1] + created_at: datetime + updated_at: datetime
+v_52 | <<table>> Category (categories)
+v_53 | + id: int {PK} + name: str {unique}
+v_54 | <<table>> Notification (notifications)
+v_55 | + id: int {PK} + user_id: int {FK} + type: NotificationType + message: str + actor_id: int [0..1] {FK} + post_id: int [0..1] {FK} + request_id: int [0..1] {FK} + handover_id: int [0..1] {FK} + review_id: int [0..1] {FK} + is_read: bool + read_at: datetime [0..1] + created_at: datetime
+v_56 | <<table>> Review (reviews)
+v_57 | + id: int {PK} + handover_id: int {FK} + reviewer_id: int {FK} + reviewee_id: int {FK} + rating: int [1..5] + comment: str [0..1] + hidden_at: datetime [0..1] + hidden_reason: str [0..1] + hidden_by: int [0..1] {FK} + created_at: datetime
+v_58 | <<enumeration>> Giá trị cố định (CHECK)
+v_59 | UserRole: user | admin UserStatus: active | locked ItemCondition: new | like_new | used PostStatus: available | reserved | given ReceiveMethod: direct | shipping RequestStatus: pending | accepted | rejected | cancelled HandoverStatus: pending | completed | cancelled NotificationType: 10 loại (request_*, handover_*, review_received, post_hidden, post_restored)
+e_61 | <<use>>
+e_62 | <<use>>
+e_63 | <<use>>
+e_72 | admin kiểm duyệt
+e_73 | notify()
+e_75 | notify()
+e_76 | notify()
+e_77 | 1 owner — 0..*
+e_78 | 1 requester — 0..*
+e_79 | 0..* — 1
+e_80 | 1 — 0..*
+e_81 | 1 — 0..1
+e_82 | 1 — 0..2
+e_83 | 1 — 0..*
+e_84 | 1 reviewer / reviewee — 0..*

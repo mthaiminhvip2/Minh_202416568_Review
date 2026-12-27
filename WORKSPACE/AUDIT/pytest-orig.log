@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Scripts\python.exe
+rootdir: C:\Projects\Trần Thái Minh\WORKSPACE\run08\backend
+plugins: anyio-4.16.0
+collecting ... collected 87 items
+
+tests/test_admin.py::test_admin_only PASSED                              [  1%]
+tests/test_admin.py::test_reason_is_required_and_limited[/users/{}/lock] PASSED [  2%]
+tests/test_admin.py::test_reason_is_required_and_limited[/posts/{}/hide] PASSED [  3%]
+tests/test_admin.py::test_reason_is_required_and_limited[/reviews/{}/hide] PASSED [  4%]
+tests/test_admin.py::test_list_users PASSED                              [  5%]

@@ -1,0 +1,56 @@
+1 {'A1': 'DR | KIỂM ĐẾM CHECKLIST'}
+2 {'A2': 'Định danh reviewer'}
+3 {'A3': 'Chép cột C–D và F–K từ checklist nhóm được review. Thay tên ở F–I bằng tên thành viên của nhóm, thêm cột nếu cần. Giữ nguyên STT, đầu mục và thứ tự; không dùng dữ liệu minh họa.'}
+4 {'A4': 'Điền L, M, N, Q bằng kết quả bạn trực tiếp kiểm đếm/kiểm tra và minh chứng. E, O, P được tự động tính. Để trống nếu chưa kiểm tra/không áp dụng; nhập 0 khi đã kiểm tra và không có.'}
+5 {'A5': 'Nguồn: 172880_SE_xx_Checklist_Template.xlsx — giữ nguyên STT, tên và thứ tự 49 dòng; 1 dòng tên trống đúng theo gốc.'}
+6 {'A6': 'STT', 'B6': 'Đầu mục phải giao nộp / trình bày', 'C6': 'Số lượng yêu cầu', 'D6': 'Đã hoàn thành', 'E6': 'Tỷ lệ hoàn thành', 'F6': 'Quảng Văn A', 'G6': 'Bùi Văn B', 'H6': 'Nguyễn Minh C', 'I6': 'Vũ Minh D', 'J6': 'Ghi chú', 'K6': 'Link sản phẩm', 'L6': 'Số xác minh', 'M6': 'Mẫu đã kiểm tra', 'N6': 'Mẫu PASS', 'O6': 'Mẫu FAIL (tự động tính)', 'P6': 'Tỷ lệ PASS (tự động tính)', 'Q6': 'Minh chứng kiểm chứng (link/version)'}
+7 {'A7': '1.0', 'B7': 'Product Vision'}
+8 {'A8': '2.0', 'B8': 'Product Backlog'}
+9 {'A9': '3.0', 'B9': 'Sprint Backlogs'}
+10 {'A10': '4.0', 'B10': 'User Stories'}
+11 {'A11': '5.0', 'B11': 'Prototype / Wireframe'}
+12 {'A12': '6.0', 'B12': 'UML Diagrams'}
+13 {'B13': 'Use Case Diagram'}
+14 {'B14': 'Activity Diagram'}
+15 {'B15': 'Class Diagram'}
+16 {'B16': 'Sequence Diagram'}
+17 {'B17': 'Component Diagram'}
+18 {'B18': 'Deployment Diagram'}
+19 {'A19': '7.0', 'B19': 'Database ERD'}
+20 {'A20': '8.0', 'B20': 'Test'}
+21 {'B21': 'Test plan'}
+22 {'B22': 'Functional test case'}
+23 {'B23': 'UI test case'}
+24 {'B24': 'Integration test case'}
+25 {'B25': 'Test scenario'}
+26 {'B26': 'Test data'}
+27 {'A27': '9.0', 'B27': 'Báo cáo kiểm thử'}
+28 {'B28': 'Test execution report'}
+29 {'B29': 'Bug report'}
+30 {'B30': 'Evidence'}
+31 {'B31': 'Regression checklist'}
+32 {'A32': '10.0', 'B32': 'Design pattern'}
+33 {'B33': 'Singleton'}
+34 {'B34': 'MVC Architecture'}
+36 {'B36': 'Strategy'}
+37 {'B37': 'Observer'}
+38 {'A38': '11.0', 'B38': 'Increment cuối'}
+39 {'B39': 'Traceability matrix'}
+40 {'B40': 'Deployment Guide'}
+41 {'B41': 'Source code + Build'}
+42 {'B42': 'Môi trường Deploy'}
+43 {'B43': 'DB + account'}
+44 {'B44': 'Link demo + account'}
+45 {'A45': '12.0', 'B45': 'mức độ hoàn thành theo User Story / PBI'}
+46 {'B46': 'Sprint 1'}
+47 {'B47': 'Sprint 2'}
+48 {'A48': '13.0', 'B48': 'Tổng hợp nhiệm vụ kỹ thuật'}
+49 {'B49': 'Xây dựng backend API'}
+50 {'B50': 'Xây dựng giao diện UI'}
+51 {'B51': 'Thiết kế cơ sở dữ liệu'}
+52 {'B52': 'Viết tài liệu'}
+53 {'B53': 'Kiểm thử'}
+54 {'A54': '14.0', 'B54': 'Slide trình bày'}
+55 {'A55': '15.0', 'B55': 'Video demo'}
+['A1:Q1', 'A3:Q3', 'A4:Q4', 'A5:Q5']
+{'A1': 'IFERROR(__xludf.DUMMYFUNCTION("""DR | KIỂM ĐẾM CHECKLIST""&IF($B$2="""","""","" — Nhóm được review: ""&IFERROR(REGEXEXTRACT(TO_TEXT($B$2),""(?i)(?:^|\\s)DR\\s+(SE_[A-Za-z0-9]+)""),""KIỂM TRA""))"),"DR | KIỂM ĐẾM CHECKLIST")', 'B2': 'IF(\'UR - Review Record\'!B2="","",\'UR - Review Record\'!B2)', 'A5': 'HYPERLINK("https://docs.google.com/spreadsheets/d/1F4hcdei_tLVD09LTf8XTAbOIuVGcyFPE/edit","Nguồn: 172880_SE_xx_Checklist_Template.xlsx — giữ nguyên STT, tên và thứ tự 49 dòng; 1 dòng tên trống đúng theo gốc.")', 'E7': 'IF(OR(C7="",D7=""),"",IFERROR(D7/C7,""))', 'O7': 'IF(OR(M7="",N7=""),"",IF(OR(N7<0,M7<0,N7>M7),"SAI",M7-N7))', 'P7': 'IF(OR(M7="",N7="",M7<=0,N7<0,N7>M7),"",N7/M7)'}

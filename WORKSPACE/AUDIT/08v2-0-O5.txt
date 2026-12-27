@@ -1,0 +1,194 @@
+
+USER STORY – 3 SPRINT
+Website trao tặng đồ từ thiện
+Sprint
+Phạm vi
+Số US
+Sprint 1
+Nền tảng và quản lý bài đăng
+9
+Sprint 2
+Hồ sơ, tìm kiếm, yêu cầu và bàn giao
+22
+Sprint 3
+Thông báo, đánh giá và quản trị
+21
+Tổng cộng
+52
+Sprint 1 – Nền tảng và quản lý bài đăng
+Mục tiêu: Xây dựng các chức năng cơ bản giúp người dùng đăng ký, đăng nhập, đăng đồ và xem, quản lý bài đăng.
+Mã US
+User Story
+US01
+Đăng ký
+Là khách truy cập, tôi muốn đăng ký tài khoản để tham gia trao và nhận đồ.
+US02
+Đăng nhập
+Là người dùng đã đăng ký, tôi muốn đăng nhập để sử dụng các chức năng dành cho tài khoản của mình.
+US03
+Xem tài khoản
+Là người dùng đã đăng nhập, tôi muốn xem thông tin tài khoản để biết thông tin của mình trên hệ thống.
+US04
+Xem bài đăng
+Là khách truy cập, tôi muốn xem danh sách bài đăng để tìm đồ được trao tặng.
+US05
+Xem chi tiết
+Là khách truy cập, tôi muốn xem chi tiết bài đăng để biết món đồ có phù hợp với nhu cầu của mình không.
+US06
+Đăng bài
+Là người có đồ cần tặng, tôi muốn đăng thông tin món đồ để người cần có thể tìm thấy.
+US07
+Sửa bài
+Là chủ bài đăng, tôi muốn sửa thông tin món đồ để nội dung luôn chính xác.
+US08
+Xóa bài
+Là chủ bài đăng, tôi muốn xóa bài của mình khi không còn nhu cầu trao tặng.
+US09
+Cập nhật trạng thái
+Là chủ bài đăng, tôi muốn cập nhật trạng thái món đồ để người xem biết đồ còn hay đã được trao.
+Sprint 2 – Hồ sơ, tìm kiếm và trao nhận đồ
+Mục tiêu: Hoàn thiện luồng tìm đồ, gửi yêu cầu nhận đồ, xét duyệt và bàn giao giữa người cho và người nhận.
+Mã US
+User Story
+Feature 6 – Tạo hồ sơ cá nhân cho user
+US6.1
+Xem hồ sơ cá nhân
+Là người dùng, tôi muốn xem hồ sơ cá nhân để kiểm tra thông tin của mình.
+US6.2
+Cập nhật thông tin cá nhân
+Là người dùng, tôi muốn cập nhật thông tin cá nhân để thông tin của mình luôn chính xác.
+US6.3
+Xem các bài đăng của mình
+Là người dùng, tôi muốn xem các bài đăng của mình để dễ dàng quản lý đồ đã đăng.
+Feature 7 – Tìm kiếm, tra cứu
+US7.1
+Tìm bài đăng theo từ khóa
+Là người dùng, tôi muốn tìm bài đăng theo từ khóa để nhanh chóng tìm được món đồ cần thiết.
+US7.2
+Lọc bài đăng theo danh mục
+Là người dùng, tôi muốn lọc theo danh mục để tìm đúng loại đồ mình cần.
+US7.3
+Lọc bài đăng theo khu vực
+Là người dùng, tôi muốn lọc bài theo khu vực để tìm đồ ở địa điểm phù hợp.
+US7.4
+Lọc theo trạng thái
+Là người dùng, tôi muốn lọc bài theo trạng thái để biết món đồ nào vẫn có thể nhận.
+US7.5
+Xem chi tiết bài đăng
+Là người dùng, tôi muốn xem chi tiết bài đăng để quyết định có gửi yêu cầu nhận đồ hay không.
+Feature 8 – Quản lý yêu cầu nhận đồ
+US8.1
+Gửi yêu cầu nhận món đồ
+Là người cần đồ, tôi muốn gửi yêu cầu nhận món đồ để người cho xem xét.
+US8.2
+Viết lời nhắn khi gửi yêu cầu
+Là người cần đồ, tôi muốn viết lời nhắn để người cho hiểu nhu cầu của mình.
+US8.3
+Xem yêu cầu đã gửi
+Là người nhận, tôi muốn xem các yêu cầu đã gửi để theo dõi quá trình nhận đồ.
+US8.4
+Hủy yêu cầu đang chờ
+Là người nhận, tôi muốn hủy yêu cầu khi không còn nhu cầu nhận món đồ.
+US8.5
+Xem kết quả xét duyệt
+Là người nhận, tôi muốn xem kết quả xét duyệt để biết mình có được nhận đồ không.
+Feature 9 – Quản lý xét duyệt nhận đồ
+US9.1
+Xem danh sách yêu cầu nhận đồ
+Là chủ bài đăng, tôi muốn xem các yêu cầu nhận đồ đối với bài đăng của mình để lựa chọn người nhận.
+US9.2
+Chấp nhận một yêu cầu
+Là người cho, tôi muốn chấp nhận một yêu cầu để chọn người nhận món đồ.
+US9.3
+Từ chối yêu cầu
+Là người cho, tôi muốn từ chối yêu cầu nhận đồ để thông báo kết quả cho người gửi.
+US9.4
+Hủy việc giữ đồ
+Là người cho, tôi muốn hủy việc giữ đồ nếu không thể tiếp tục trao cho người đã chọn.
+Feature 10 – Quản lý bàn giao nhận đồ
+US10.1
+Xem liên hệ của người nhận
+Là người cho, tôi muốn xem thông tin liên hệ của người nhận để thống nhất việc bàn giao.
+US10.2
+Xem liên hệ của người cho
+Là người nhận được chọn, tôi muốn xem thông tin liên hệ của người cho để sắp xếp nhận đồ.
+US10.3
+Cập nhật thông tin bàn giao
+Là người cho, tôi muốn ghi hoặc cập nhật thời gian, địa điểm bàn giao để hai bên thống nhất việc trao nhận.
+US10.4
+Xác nhận đã bàn giao
+Là người cho, tôi muốn xác nhận đã bàn giao đồ để kết thúc quá trình trao tặng.
+US10.5
+Xem lịch sử trao nhận
+Là người dùng, tôi muốn xem lại các lần trao hoặc nhận đồ đã hoàn thành.
+Sprint 3 – Thông báo, đánh giá và quản trị
+Mục tiêu. Giúp người dùng theo dõi quá trình trao nhận, đánh giá đối phương và hỗ trợ quản trị viên quản lý tài khoản, bài đăng, danh mục và đánh giá.
+Quy tắc chung. Thông báo được tạo tự động khi thao tác thành công và chỉ gửi cho người liên quan. Với thao tác quản trị, thông báo không hiển thị danh tính admin. Các chức năng quản trị chỉ dành cho tài khoản admin.
+Mã US
+User Story
+Feature 11 – Thông báo
+US11.1
+Nhận thông báo khi có yêu cầu mới
+Là người cho, tôi muốn biết khi có người gửi yêu cầu nhận đồ để kịp thời xét duyệt.
+US11.2
+Nhận thông báo kết quả xét duyệt
+Là người gửi yêu cầu, tôi muốn biết yêu cầu đã được chấp nhận hay từ chối để theo dõi kết quả.
+US11.3
+Nhận thông báo thay đổi bàn giao
+Là người nhận được chọn, tôi muốn biết khi thông tin bàn giao thay đổi để sắp xếp việc nhận đồ.
+US11.4
+Xem danh sách thông báo
+Là người dùng, tôi muốn xem thông báo và số lượng chưa đọc để theo dõi các cập nhật liên quan đến mình.
+US11.5
+Đánh dấu thông báo đã đọc
+Là người dùng, tôi muốn đánh dấu một hoặc tất cả thông báo là đã đọc để tập trung vào những cập nhật mới.
+US11.6
+Mở nội dung từ thông báo
+Là người dùng, tôi muốn mở đúng mục liên quan khi bấm vào thông báo để xem chi tiết hoặc làm bước tiếp theo.
+US11.7
+Nhận thông báo khi bàn giao kết thúc
+Là người tham gia bàn giao, tôi muốn biết khi lượt trao nhận hoàn thành hoặc bị hủy để có thể đánh giá đối phương.
+US11.8
+Nhận thông báo khi yêu cầu bị hủy
+Là chủ bài, tôi muốn biết khi người gửi hủy yêu cầu nhận đồ để cập nhật danh sách cần xét duyệt.
+US11.9
+Nhận thông báo khi có đánh giá mới
+Là người cho hoặc người nhận, tôi muốn biết khi đối phương gửi đánh giá về mình để xem phản hồi.
+Feature 12 – Đánh giá người cho, người nhận
+US12.1
+Người nhận đánh giá người cho
+Là người nhận được chọn, tôi muốn đánh giá người cho sau khi lượt bàn giao kết thúc để chia sẻ trải nghiệm.
+US12.2
+Người cho đánh giá người nhận
+Là người cho, tôi muốn đánh giá người nhận được chọn sau khi lượt bàn giao kết thúc để chia sẻ trải nghiệm.
+US12.3
+Xem hồ sơ công khai và đánh giá đã nhận
+Là người dùng đã đăng nhập, tôi muốn xem hồ sơ và đánh giá của một người để tham khảo trước khi trao nhận.
+US12.4
+Xem lại đánh giá đã gửi
+Là người dùng, tôi muốn xem những đánh giá mình đã gửi để theo dõi phản hồi của mình qua các lượt trao nhận.
+US12.5
+Xem lượt trao nhận chờ đánh giá
+Là người cho hoặc người nhận, tôi muốn xem các lượt chờ mình đánh giá để dễ gửi phản hồi.
+Feature 14 – Chức năng của admin
+US14.1
+Xem danh sách người dùng
+Là admin, tôi muốn xem và tra cứu tài khoản để quản lý người dùng trên hệ thống.
+US14.2
+Khóa hoặc mở khóa tài khoản
+Là admin, tôi muốn khóa tài khoản vi phạm và mở khóa khi đã xử lý xong để kiểm soát quyền truy cập.
+US14.3
+Xem danh sách và chi tiết bài đăng
+Là admin, tôi muốn tra cứu bài đăng theo trạng thái và chủ bài để kiểm duyệt nội dung.
+US14.4
+Ẩn hoặc hiển thị lại bài đăng
+Là admin, tôi muốn ẩn bài không phù hợp và hiển thị lại khi cần để quản lý nội dung công khai.
+US14.5
+Thêm hoặc đổi tên danh mục
+Là admin, tôi muốn thêm hoặc đổi tên danh mục để sắp xếp các bài đăng.
+US14.6
+Xem danh sách đánh giá để kiểm duyệt
+Là admin, tôi muốn tra cứu đánh giá để xác định nội dung cần kiểm duyệt.
+US14.7
+Ẩn hoặc hiển thị lại đánh giá
+Là admin, tôi muốn ẩn đánh giá vi phạm và có thể hiển thị lại khi cần để quản lý phản hồi công khai.

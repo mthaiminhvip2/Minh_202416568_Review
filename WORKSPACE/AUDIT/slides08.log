@@ -1,0 +1,24 @@
+Title:           presentation
+CreationDate:    Sun Dec 13 17:36:12 2026 SE Asia Standard Time
+ModDate:         Sun Dec 13 17:36:12 2026 SE Asia Standard Time
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           13
+Encrypted:       no
+Page size:       2560 x 1440 pts
+Page rot:        0
+File size:       0 bytes
+Optimized:       no
+PDF version:     1.4
+&: 
+Line |
+   2 |  … ).FullName; & "$pop/pdfinfo.exe" $pdf; & "$pop/pdftotext.exe" -layout …
+     |                                             ~~~~~~~~~~~~~~~~~~~~
+     | The term 'C:\Users\ADMIN/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftotext.exe' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+

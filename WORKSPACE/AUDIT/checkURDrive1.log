@@ -1,0 +1,9 @@
+2026-12-27T05:18:59+07:00 Trần Thái Minh 2
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\drive_audit.py", line 84, in <module>
+    if __name__=='__main__':main(*sys.argv[1:])
+                            ^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\drive_audit.py", line 52, in main
+    assert top['Evidence_Index']==[idx]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

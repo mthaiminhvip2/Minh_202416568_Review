@@ -1,0 +1,327 @@
+[
+ {
+  "n": 1,
+  "author": "DevVoid-echoi",
+  "sha": "0199d907adaab5ff2589b5b592e48903df35d7f0",
+  "merged": "2026-11-12T09:28:51Z",
+  "included": true,
+  "review_count": 0,
+  "title": "feat(frontend): Quản lý tài khoản – đăng ký, đăng nhập, tài khoản của tôi (Sprint 1)",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng"
+  ],
+  "stat": "19 files changed, 1322 insertions(+)"
+ },
+ {
+  "n": 2,
+  "author": "DevVoid-echoi",
+  "sha": "1859a458dfc34da4804301b6f9d32d9319946c14",
+  "merged": "2026-11-13T05:41:25Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Database",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "Johnluyf"
+  ],
+  "stat": "4 files changed, 376 insertions(+)"
+ },
+ {
+  "n": 3,
+  "author": "tson295",
+  "sha": "4dcee80f2ef576b9532b1190d9a0c2efc56afc01",
+  "merged": "2026-11-15T12:08:28Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Backend Sprint 1 (FastAPI) + start.sh",
+  "merger_name": "Nguyễn Vi Thái Sơn",
+  "authors": [
+   "Thái Sơn",
+   "Thái Sơn",
+   "Thái Sơn"
+  ],
+  "stat": "41 files changed, 1743 insertions(+), 181 deletions(-)"
+ },
+ {
+  "n": 4,
+  "author": "Littlecloud7",
+  "sha": "51a3a1584e3aae6f2d7fe84d4fb84187b6c8f5e6",
+  "merged": "2026-11-15T15:32:24Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Feat/list post",
+  "merger_name": "Littlecloud7",
+  "authors": [
+   "Littlecloud7",
+   "Littlecloud7"
+  ],
+  "stat": "15 files changed, 1011 insertions(+), 184 deletions(-)"
+ },
+ {
+  "n": 5,
+  "author": "DevVoid-echoi",
+  "sha": "c8542c0d41868c2fdcbf8571c7056475a49712de",
+  "merged": "2026-11-16T13:35:08Z",
+  "included": true,
+  "review_count": 0,
+  "title": "docs(frontend): update README to match the FastAPI backend setup",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "Nguyễn Việt Dũng"
+  ],
+  "stat": "1 file changed, 39 insertions(+), 29 deletions(-)"
+ },
+ {
+  "n": 6,
+  "author": "tson295",
+  "sha": "ee610a5541065200ae962f4f9a14f006961ae45d",
+  "merged": "2026-11-29T11:24:39Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Thêm start.bat và hướng dẫn chạy dự án trên Windows",
+  "merger_name": "Nguyễn Vi Thái Sơn",
+  "authors": [
+   "Thái Sơn"
+  ],
+  "stat": "3 files changed, 152 insertions(+), 32 deletions(-)"
+ },
+ {
+  "n": 7,
+  "author": "Littlecloud7",
+  "sha": "8d6493ac47c1a22ebefd64649019ef6406511391",
+  "merged": "2026-11-29T11:43:21Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Feat/sprint2 frontend",
+  "merger_name": "Littlecloud7",
+  "authors": [
+   "Littlecloud7",
+   "Littlecloud7"
+  ],
+  "stat": "34 files changed, 1864 insertions(+), 34 deletions(-)"
+ },
+ {
+  "n": 8,
+  "author": "Littlecloud7",
+  "sha": "22e9f5174e85d126d66135cd51e496514ee54c37",
+  "merged": "2026-11-29T12:15:47Z",
+  "included": true,
+  "review_count": 0,
+  "title": "feat(frontend): hiện bài đã đăng ở trang cá nhân",
+  "merger_name": "Littlecloud7",
+  "authors": [
+   "Littlecloud7",
+   "Littlecloud7"
+  ],
+  "stat": "10 files changed, 207 insertions(+), 29 deletions(-)"
+ },
+ {
+  "n": 9,
+  "author": "tson295",
+  "sha": "03ad3e7edd8a03d802f11e8cd89e8f09902be0b7",
+  "merged": "2026-12-01T01:28:13Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Backend Sprint 2: hồ sơ, yêu cầu nhận đồ, xét duyệt, bàn giao",
+  "merger_name": "Nguyễn Vi Thái Sơn",
+  "authors": [
+   "Thái Sơn"
+  ],
+  "stat": "35 files changed, 2559 insertions(+), 219 deletions(-)"
+ },
+ {
+  "n": 10,
+  "author": "Littlecloud7",
+  "sha": "ac8ea0f6edeea9443b120e819f7c26d489cbbe0c",
+  "merged": "2026-12-08T14:22:58Z",
+  "included": true,
+  "review_count": 0,
+  "title": "thêm API spec Sprint 3 (thông báo, đánh giá, admin)",
+  "merger_name": "Littlecloud7",
+  "authors": [
+   "Littlecloud7"
+  ],
+  "stat": "1 file changed, 904 insertions(+), 431 deletions(-)"
+ },
+ {
+  "n": 11,
+  "author": "DuongTu17",
+  "sha": "12653ce9338af0d3b703cf062359a8975d3e4f95",
+  "merged": "2026-12-08T22:18:19Z",
+  "included": true,
+  "review_count": 0,
+  "title": "feat(notifications): thêm chức năng thông báo (Sprint 3)",
+  "merger_name": "Bình Ngô",
+  "authors": [
+   "Binh Ngo"
+  ],
+  "stat": "12 files changed, 648 insertions(+), 57 deletions(-)"
+ },
+ {
+  "n": 12,
+  "author": "DevVoid-echoi",
+  "sha": "3b47deab7dfd2d5d5e94f5a4cd0a34ffcd63803a",
+  "merged": "2026-12-09T03:27:27Z",
+  "included": true,
+  "review_count": 0,
+  "title": "feat: Feature 14 – quản trị (khóa tài khoản, ẩn bài, danh mục, đánh giá)",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng"
+  ],
+  "stat": "44 files changed, 2019 insertions(+), 46 deletions(-)"
+ },
+ {
+  "n": 13,
+  "author": "kngoc2012",
+  "sha": "1a967d386371d3c49faac2393b1405d83574bbca",
+  "merged": "2026-12-11T12:54:11Z",
+  "included": true,
+  "review_count": 0,
+  "title": "feat(reviews): Feature 12 đánh giá người cho, người nhận (Sprint 3)Feat/reviews",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc"
+  ],
+  "stat": "38 files changed, 1590 insertions(+), 15 deletions(-)"
+ },
+ {
+  "n": 14,
+  "author": "DevVoid-echoi",
+  "sha": "2326ba2768692a3fdc0c0c5ab5f072ad6d9eaa77",
+  "merged": "2026-12-11T13:15:31Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Docs/increment",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng",
+   "Nguyễn Việt Dũng"
+  ],
+  "stat": "9 files changed, 556 insertions(+), 4 deletions(-)"
+ },
+ {
+  "n": 15,
+  "author": "HoanghAohaN53",
+  "sha": "a12da4912e5ce12e5abf3ffd12fb32b8d14e3942",
+  "merged": null,
+  "included": false,
+  "review_count": 0,
+  "title": "Feature12 danh gia"
+ },
+ {
+  "n": 16,
+  "author": "kngoc2012",
+  "sha": "5bbda0199deec192390c9167cf0d4a0c82c91ae7",
+  "merged": "2026-12-13T03:53:37Z",
+  "included": true,
+  "review_count": 0,
+  "title": "Test/system test plan",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc",
+   "Le Khanh Ngoc"
+  ],
+  "stat": "37 files changed, 4582 insertions(+)"
+ },
+ {
+  "n": 17,
+  "author": "kngoc2012",
+  "sha": "db7f9e9e3039b2fc0e14fc7c1779ef6161e79549",
+  "merged": "2026-12-13T06:21:53Z",
+  "included": true,
+  "review_count": 0,
+  "title": "docs(report): sửa checklist hồi quy",
+  "merger_name": "kngoc2012",
+  "authors": [
+   "Le Khanh Ngoc"
+  ],
+  "stat": "1 file changed, 1 insertion(+), 1 deletion(-)"
+ },
+ {
+  "n": 18,
+  "author": "tson295",
+  "sha": "edff6712e8b6f9d1df89767bd6beb425b2ae650b",
+  "merged": "2026-12-14T07:20:43Z",
+  "included": true,
+  "review_count": 0,
+  "title": "fix + test: sửa BUG-01, BUG-02, BUG-03, hoàn thiện báo cáo kiểm thử (checklist 9)",
+  "merger_name": "Nguyễn Vi Thái Sơn",
+  "authors": [
+   "Thái Sơn",
+   "Thái Sơn",
+   "Thái Sơn",
+   "Thái Sơn",
+   "Thái Sơn",
+   "Hoàng Huy"
+  ],
+  "stat": "46 files changed, 1944 insertions(+), 538 deletions(-)"
+ },
+ {
+  "n": 19,
+  "author": "tuanpham8c12-droid",
+  "sha": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0",
+  "merged": "2026-12-14T14:09:15Z",
+  "included": true,
+  "review_count": 0,
+  "title": "add system presentation slide",
+  "merger_name": "DevVoid-echo",
+  "authors": [
+   "tuanpham8c12-droid"
+  ],
+  "stat": "1 file changed, 0 insertions(+), 0 deletions(-)"
+ },
+ {
+  "n": 20,
+  "author": "tson295",
+  "sha": "2e1dd451c139760a5b386424de19e56961e1c139",
+  "merged": "2026-12-14T12:40:22Z",
+  "included": true,
+  "review_count": 0,
+  "title": "docs: đóng lỗi mục 9, thêm tài liệu design pattern mục 10",
+  "merger_name": "Littlecloud7",
+  "authors": [
+   "Thái Sơn",
+   "Thái Sơn"
+  ],
+  "stat": "6 files changed, 352 insertions(+), 18 deletions(-)"
+ }
+]

@@ -1,0 +1,49 @@
+candidates 192 flags 47
+WORKSPACE\tools\additional08.part {'creds': 2}
+WORKSPACE\tools\append_checks_202416568.py {'mail': 1, 'domains': ['soict.hust.edu.vn']}
+WORKSPACE\tools\course_ext_202416568.py {'creds': 5}
+WORKSPACE\tools\db.ps1 {'auth': 1, 'local': 1, 'creds': 3}
+WORKSPACE\tools\drive_audit.py {'creds': 1}
+WORKSPACE\tools\edge08.cjs {'creds': 8}
+WORKSPACE\tools\evidence.py {'local': 1, 'creds': 5}
+WORKSPACE\tools\facts.py {'local': 3}
+WORKSPACE\tools\gui.ps1 {'local': 1}
+WORKSPACE\tools\handover_check_202416568.py {'mail': 1, 'domains': ['soict.hust.edu.vn'], 'creds': 5}
+WORKSPACE\tools\initdbs.py {'creds': 2}
+WORKSPACE\tools\jobs_202416568.py {'creds': 3}
+WORKSPACE\tools\localedb.py {'creds': 2}
+WORKSPACE\tools\payload.py {'mail': 1, 'domains': ['soict.hust.edu.vn']}
+WORKSPACE\tools\review08.cjs {'creds': 9}
+WORKSPACE\tools\rounds_202416568.py {'creds': 4}
+WORKSPACE\tools\startpg.ps1 {'local': 1, 'creds': 2}
+WORKSPACE\tools\stored_review_202416568.py {'creds': 2}
+WORKSPACE\tools\structure08.py {'creds': 2}
+WORKSPACE\tools\sync_preflight_202416568.py {'creds': 1}
+WORKSPACE\tools\urcreate.cjs {'phone': 2}
+WORKSPACE\tools\urfilter.cjs {'phone': 1}
+WORKSPACE\tools\urkit.cjs {'local': 1, 'creds': 4}
+WORKSPACE\tools\urlcheck_202416568.py {'creds': 1}
+WORKSPACE\tools\urship.cjs {'phone': 1}
+WORKSPACE\tools\urverify.cjs {'phone': 2}
+WORKSPACE\rr_202416568\mdcheck.mjs {'creds': 1}
+WORKSPACE\SHARE_202416568\DR_SE_08\Logs\B-SUITES.txt {'creds': 31}
+WORKSPACE\SHARE_202416568\DR_SE_08\Logs\F-SUITES.txt {'creds': 31}
+WORKSPACE\SHARE_202416568\DR_SE_08\SE_08_Developer_Review_Report.md {'creds': 2}
+WORKSPACE\SHARE_202416568\UR_SE_15\SE_15_User_Review_Report.md {'creds': 2}
+FINAL_OUTPUT\IT3180 172880 – RR - 202416568.xlsx {'student': 148, 'creds': 27}
+FINAL_OUTPUT\SE_08_Developer_Review_Report.md {'creds': 8}
+FINAL_OUTPUT\SE_15_User_Review_Report.md {'creds': 4}
+WORKSPACE\AUDIT\checklist-mapping.json {'local': 2, 'creds': 12}
+WORKSPACE\AUDIT\cross-R40.json {'local': 3, 'creds': 21}
+WORKSPACE\AUDIT\recheck-R62.json {'student': 1}
+WORKSPACE\AUDIT\reconcile.json {'creds': 1}
+WORKSPACE\AUDIT\rounds-R41.json {'creds': 1}
+WORKSPACE\AUDIT\structure08.json {'creds': 2}
+WORKSPACE\AUDIT\timeline-M30.json {'local': 1, 'creds': 3}
+WORKSPACE\AUDIT\RR_PENDING_SYNC_202416568.json {'mail': 1, 'domains': ['soict.hust.edu.vn'], 'creds': 2}
+WORKSPACE\AUDIT\INPUT_INVENTORY.md {'creds': 5}
+WORKSPACE\AUDIT\RESOLVED_ASSIGNMENT.md {'mail': 1, 'domains': ['soict.hust.edu.vn']}
+WORKSPACE\AUDIT\url-audit-M32.jsonl {'creds': 4}
+INPUT\REVIEW_TTM_v4.md {'mail': 1, 'domains': ['soict.hust.edu.vn'], 'local': 2, 'creds': 3}
+INPUT\IT3180 172880 - RR - MSSV .xlsx {'student': 148, 'creds': 2}
+snapshot 61 690c72a098ff6ca5e7fedd3fefe3992eeecbe9ed69fd4f7735522c5c1804a5d9

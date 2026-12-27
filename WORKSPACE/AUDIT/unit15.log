@@ -1,0 +1,17 @@
+
+> delivery-hub-management-system@1.0.0 db:push
+> prisma db push --schema=src/infrastructure/database/prisma/schema.prisma --skip-generate
+
+Prisma schema loaded from src\infrastructure\database\prisma\schema.prisma
+Datasource "db": PostgreSQL database "urtest202416568", schema "public" at "127.0.0.1:56568"
+
+Your database is now in sync with your Prisma schema. Done in 1.30s
+
+
+> delivery-hub-management-system@1.0.0 test
+> npm run test:unit
+
+
+> delivery-hub-management-system@1.0.0 test:unit
+> tsx --test tests/domain/*.test.ts tests/application/*.test.ts tests/infrastructure/*.test.ts tests/presentation/*.test.ts
+

@@ -1,0 +1,4 @@
+SE_15 G14–J14, PowerPoint metadata and seven slide references, CI #58 verified.
+SE_08 G18–J18, slide PDF PR #19, timeline and 153 Git paths verified.
+Team report comparison {'first': {'report': '27dae16e62084d8c68ef43b139219534762cb36b', 'system': 150, 'backend': 78, 'frontend': 20, 'ui': 47, 'total': 295, 'passed': 294, 'api_calls': 1072}, 'second': {'report': '6d3fb41cb3f63eee1e9c5d584b9a32c62d99399d', 'system': 155, 'backend': 87, 'frontend': 20, 'ui': 48, 'total': 310, 'passed': 310, 'api_calls': 1103}}
+UI report 48 IDs, 17 matched to team regression log, 31 carried over. No live UI rerun implied.

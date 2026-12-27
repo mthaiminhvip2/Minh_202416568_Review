@@ -1,0 +1,184 @@
+[
+ {
+  "1": {
+   "A1": "PR #",
+   "B1": "Ngày",
+   "C1": "Merge SHA",
+   "D1": "Tiêu đề PR / Nhánh",
+   "E1": "Thành viên tham gia",
+   "F1": "Số commit con",
+   "G1": "Các commit SHA chính",
+   "H1": "Hạng mục / Task liên quan"
+  },
+  "2": {
+   "A2": "N/A",
+   "B2": "2026-10-29",
+   "C2": "—",
+   "D2": "Commit nền (không thuộc PR)",
+   "E2": "Đào Tiến Đạt",
+   "F2": "0.0",
+   "G2": "b61f27a",
+   "H2": "Khởi tạo domain/database/architecture"
+  },
+  "3": {
+   "A3": "PR #1",
+   "B3": "2026-10-29",
+   "C3": "086fb33",
+   "D3": "love2206nm/finish_domain_infra_database",
+   "E3": "Phạm Đức Anh, Đào Tiến Đạt",
+   "F3": "1.0",
+   "G3": "0608999",
+   "H3": "F07 Hub/Zone, Tests"
+  },
+  "4": {
+   "A4": "PR #2",
+   "B4": "2026-10-30",
+   "C4": "60b3418",
+   "D4": "love2206nm/complete_application_fix_security_database",
+   "E4": "Đào Tiến Đạt, Nguyễn Hải Nam",
+   "F4": "1.0",
+   "G4": "806afb5",
+   "H4": "F01 Auth/Profile, F02 Staff/Zone, F03 Orders, F04 Shipment, F05 COD/Reports, F06 Tracking, F07 Hub/Zone, Tests"
+  },
+  "5": {
+   "A5": "PR #3",
+   "B5": "2026-10-30",
+   "C5": "788a4e9",
+   "D5": "love2206nm/finish_all_optimized",
+   "E5": "Nguyễn Hải Nam, Nguyễn Việt Dũng",
+   "F5": "2.0",
+   "G5": "05b801b, 255b8c3",
+   "H5": "Docs, F01 Auth/Profile, F02 Staff/Zone, F03 Orders, F04 Shipment, F05 COD/Reports, F06 Tracking, F07 Hub/Zone, Tests, UI"
+  },
+  "6": {
+   "A6": "PR #4",
+   "B6": "2026-10-30",
+   "C6": "a5d3513",
+   "D6": "love2206nm/finish_all_optimized",
+   "E6": "Nguyễn Hải Nam, Phạm Đức Anh",
+   "F6": "2.0",
+   "G6": "6282f6f, c3669a3",
+   "H6": "Deploy/config, Docs, F01 Auth/Profile, F02 Staff/Zone, F03 Orders, F04 Shipment, F05 COD/Reports, F06 Tracking, F07 Hub/Zone, Tests, UI"
+  },
+  "7": {
+   "A7": "PR #5",
+   "B7": "2026-10-30",
+   "C7": "9116f15",
+   "D7": "love2206nm/finish_all_optimized",
+   "E7": "Nguyễn Hải Nam, Đào Tiến Đạt",
+   "F7": "1.0",
+   "G7": "aef1c99",
+   "H7": "Deploy/config"
+  },
+  "8": {
+   "A8": "PR #6",
+   "B8": "2026-11-12",
+   "C8": "a45b17a",
+   "D8": "love2206nm/change_ui",
+   "E8": "Nguyễn Hải Nam, Hoàng Phú Bình",
+   "F8": "1.0",
+   "G8": "2b5c048",
+   "H8": "F02 Staff/Zone, F03 Orders, F04 Shipment, F05 COD/Reports, F07 Hub/Zone, UI"
+  },
+  "9": {
+   "A9": "PR #7",
+   "B9": "2026-11-15",
+   "C9": "91efc27",
+   "D9": "love2206nm/change_ui",
+   "E9": "Hoàng Phú Bình, Nguyễn Việt Dũng",
+   "F9": "2.0",
+   "G9": "60934bb, b9b6ab0",
+   "H9": "F01 Auth/Profile, F03 Orders, F04 Shipment, F06 Tracking, UI"
+  },
+  "10": {
+   "A10": "PR #8",
+   "B10": "2026-11-17",
+   "C10": "3f8f714",
+   "D10": "love2206nm/change_ui",
+   "E10": "Nguyễn Việt Dũng, Nguyễn Hải Nam",
+   "F10": "1.0",
+   "G10": "ad74a54",
+   "H10": "F01 Auth/Profile, F06 Tracking, UI"
+  },
+  "11": {
+   "A11": "PR #9",
+   "B11": "2026-11-19",
+   "C11": "1f6daa1",
+   "D11": "love2206nm/change_ui",
+   "E11": "Trương Hữu Việt Anh",
+   "F11": "1.0",
+   "G11": "dd137f5",
+   "H11": "Deploy/config, F01 Auth/Profile, F02 Staff/Zone, F03 Orders, F07 Hub/Zone, UI"
+  },
+  "12": {
+   "A12": "PR #10",
+   "B12": "2026-11-21",
+   "C12": "f44c85e",
+   "D12": "love2206nm/change_ui",
+   "E12": "Nguyễn Minh Thái Sơn",
+   "F12": "1.0",
+   "G12": "94a4ba3",
+   "H12": "Deploy/config"
+  },
+  "13": {
+   "A13": "PR #11",
+   "B13": "2026-11-23",
+   "C13": "9e597f8",
+   "D13": "love2206nm/change_ui",
+   "E13": "Đào Tiến Đạt, Nguyễn Minh Thái Sơn",
+   "F13": "1.0",
+   "G13": "67565aa",
+   "H13": "Deploy/config"
+  },
+  "14": {
+   "A14": "PR #12",
+   "B14": "2026-11-27",
+   "C14": "78b26f4",
+   "D14": "love2206nm/change_ui",
+   "E14": "Phạm Đức Anh",
+   "F14": "1.0",
+   "G14": "1c12f17",
+   "H14": "Docs, F01 Auth/Profile, F02 Staff/Zone, F03 Orders, F04 Shipment, F05 COD/Reports, F06 Tracking, F07 Hub/Zone"
+  },
+  "15": {
+   "A15": "PR #13",
+   "B15": "2026-11-30",
+   "C15": "12d9233",
+   "D15": "love2206nm/sprint3/final-submission",
+   "E15": "Đàm Gia Huy, Phạm Đức Anh",
+   "F15": "2.0",
+   "G15": "d8e0ad2, 650d1e8",
+   "H15": "Docs, F01 Auth/Profile, F02 Staff/Zone, F03 Orders, F04 Shipment, F05 COD/Reports, F06 Tracking, F07 Hub/Zone, Tests, UI"
+  }
+ },
+ {},
+ {
+  "G2": "https://github.com/love2206nm/IT3180_Project/commit/b61f27a5e3877b73d9ad3764438cc98619342324",
+  "C3": "https://github.com/love2206nm/IT3180_Project/commit/086fb33784c222b937517efa028b8016c665037d",
+  "G3": "https://github.com/love2206nm/IT3180_Project/commit/0608999fa48b44067b66a87bea2b68fa0d1b6a37",
+  "C4": "https://github.com/love2206nm/IT3180_Project/commit/60b341861291269a106f06b7e7551224c48f866c",
+  "G4": "https://github.com/love2206nm/IT3180_Project/commit/806afb5b19d2d48f7304d545682fc0915d2b807d",
+  "C5": "https://github.com/love2206nm/IT3180_Project/commit/788a4e9e018d89562e81d79bcd80bef68b73d366",
+  "G5": "https://github.com/love2206nm/IT3180_Project/commit/05b801b14151fb530a53aa64e2e2037e2dee72ea",
+  "C6": "https://github.com/love2206nm/IT3180_Project/commit/a5d35133a87e0eb800db5f59a56130503302fa33",
+  "G6": "https://github.com/love2206nm/IT3180_Project/commit/6282f6fb7250ad6c0beb1657ab65e02fecfb82d3",
+  "C7": "https://github.com/love2206nm/IT3180_Project/commit/9116f157aaf1a382e3fbeea624564daf6dc58dc0",
+  "G7": "https://github.com/love2206nm/IT3180_Project/commit/aef1c992ed6acf607ab8fae51388ad925386a332",
+  "C8": "https://github.com/love2206nm/IT3180_Project/commit/a45b17a2135efe593b2032662d7c8c60cb61c2d3",
+  "G8": "https://github.com/love2206nm/IT3180_Project/commit/2b5c0481b67a6bcc72841e37131be4c7c6452b26",
+  "C9": "https://github.com/love2206nm/IT3180_Project/commit/91efc270fef21c063e705a0b4b21fde05ce2baf6",
+  "G9": "https://github.com/love2206nm/IT3180_Project/commit/60934bb0cfc53e2685d0ebe272287415ff9a02ff",
+  "C10": "https://github.com/love2206nm/IT3180_Project/commit/3f8f71448274fad54e9b84f052d2c331c78ec4c1",
+  "G10": "https://github.com/love2206nm/IT3180_Project/commit/ad74a5464527416bf41b5b3927b03788289efa19",
+  "C11": "https://github.com/love2206nm/IT3180_Project/commit/1f6daa1d20babe69f53b3d0ad8bcb9ebb26540b3",
+  "G11": "https://github.com/love2206nm/IT3180_Project/commit/dd137f5f6d4335d1d500b2021105af2dfd8624e4",
+  "C12": "https://github.com/love2206nm/IT3180_Project/commit/f44c85e3227cb50268a5d64ae0db783d5368dc35",
+  "G12": "https://github.com/love2206nm/IT3180_Project/commit/94a4ba3a3aa281377bf16301e4b0c7960f550341",
+  "C13": "https://github.com/love2206nm/IT3180_Project/commit/9e597f8951a591941923593961544e66ad0cd226",
+  "G13": "https://github.com/love2206nm/IT3180_Project/commit/67565aaa55274deea8ccef86687abccab75d53f0",
+  "C14": "https://github.com/love2206nm/IT3180_Project/commit/78b26f4fedc8c32a5acb51cdeea641fd8369a7c4",
+  "G14": "https://github.com/love2206nm/IT3180_Project/commit/1c12f1734fca397d3f6dfc7d66821c8ab3b48128",
+  "C15": "https://github.com/love2206nm/IT3180_Project/commit/12d92332f5b4ca3a81aa4ec738b539dc47972949",
+  "G15": "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+ }
+]

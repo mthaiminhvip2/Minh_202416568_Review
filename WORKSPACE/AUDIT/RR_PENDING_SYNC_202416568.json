@@ -1,0 +1,4315 @@
+{
+ "name": "IT3180 172880 – RR - 202416568",
+ "identity": "SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08",
+ "source": "https://docs.google.com/spreadsheets/d/1dColpzZAImzJr6DfYBqeHf_qmDTK0fMxehGuweaL5bc/edit",
+ "folder": "https://drive.google.com/drive/folders/1yrKlFk491L_zyOX2sF3oCXB8pQPBl3s-",
+ "status": "BLOCKED",
+ "online_id": null,
+ "access": "Không thấy bản RR 202416568. Tạo Google Trang tính và tải tệp ở Nhóm 2 bị vô hiệu hóa. Chưa cấp quyền giảng viên.",
+ "viewer": "giangvth@soict.hust.edu.vn",
+ "manifest": "https://drive.google.com/file/d/1LC3wIHdPyVHfqYS567facYitB3tv3CMI/view",
+ "sheets": {
+  "UR - Review Record": {
+   "B2": "SE_02 202416568 TRẦN THÁI MINH UR SE_15 DR SE_08",
+   "D7": "SE_15, Product Vision 1.0",
+   "F7": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G7": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "DeliveryHub theo dõi từng lần bàn giao, phân công theo trạm và kiểm soát thu hộ. Đã khảo sát trên d6f3af6. Chưa có SHA xác nhận V1 hoặc V2. Các phép thử do tác nhân hỗ trợ thực hiện."
+   },
+   "D8": "7 US trong F03, F04, F05, F06",
+   "F8": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G8": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Chọn US-03.01, 03.02, 04.01, 04.02, 04.03, 05.02 và 06.01 theo cùng hành trình bưu kiện. N2 là đặc tả tính năng. N3 bị từ chối quyền đọc nên chưa đối chiếu được ưu tiên từng Sprint."
+   },
+   "D9": "15 AC của 7 US",
+   "F9": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G9": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Các AC có thể thử bằng đơn, vai và lịch sử. Cần nêu rõ cách làm tròn cân quy đổi, trần cước sau khi tính và điều kiện đơn đã nhập kho. Xem ma trận UR02."
+   },
+   "D10": "BR-03.01.05, UC15 và slide 17",
+   "F10": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G10": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Đơn vừa lập ở quầy đã mang trạng thái AT_HUB. Kịch bản lại yêu cầu quét để nhập kho. Cần chỉ rõ chỉ quét đơn CREATED. Đối chiếu 202416568-UR05-B02-07."
+   },
+   "D11": "Nguồn phiên bản và phạm vi tra cứu",
+   "F11": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G11": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "J14 trống. So nhánh, tag, PR #13, CI #58 và mốc chạy. CI ở 124159d chỉ khác tài liệu Product Vision. V1 NOT PROVIDED, V2 AMBIGUOUS. Không gán website hiện tại cho bản nộp."
+   },
+   "D12": "Nghiệm thu từ quầy tới đối soát",
+   "F12": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G12": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "10/15 AC và 3/7 US đạt trên mẫu. Cước tự tính 16.010.000 đ vượt trần nhưng vẫn lưu ở U15 và U46. 202416568-UR02-B01-04. Xem thêm các ID tại G23, G22, G25, G18 và G26."
+   },
+   "D13": "Checklist và đặc tả F01–F07",
+   "F13": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G13": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Nhóm khai 26/26 US. Đếm được 26 mã và 58 AC. Trong mẫu, US-03.02, 04.03 và 05.02 đạt. Chưa có quyền N3 để đối chiếu từng PBI đã báo xong."
+   },
+   "D14": "Phân quyền xem đơn, U20 và U51",
+   "F14": {
+    "url": "https://drive.google.com/file/d/1HyipSZf2tWmk7pr8VKw_0FIDv9nVfM2W/view",
+    "label": "U-SUPP"
+   },
+   "G14": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Đổi giữa hai người giao cùng trạm. Đơn chỉ xuất hiện ở người được gán. Chưa kiểm hết các cặp trạm."
+   },
+   "D15": "Prototype, UC15, UC16, UC22, UC23",
+   "F15": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G15": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "UC15 thiếu nhánh đã nhập kho. UC16 nêu hai vai điều phối. UC22 cần tách kiểm trùng khi ghi và kiểm điều kiện hiển thị. N9 là sơ đồ lớp, O9 lặp sơ đồ hoạt động N8."
+   },
+   "D16": "4 màn trong HTML mẫu",
+   "F16": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G16": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Danh sách, tạo đơn, nhập trạm và tra cứu có đối ứng. Đã so trạng thái và kết quả, không tính khác biệt bố cục đơn lẻ. Xem U16, U01, U40, U49 và U25."
+   },
+   "D17": "Từ UC15 tới UC23",
+   "F17": {
+    "url": "https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view",
+    "label": "U-CASES"
+   },
+   "G17": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U40 nhập được từ CREATED, U49 bị chặn khi đã AT_HUB. U17 không chọn được người giao, U18 quản lý gán được. Sau U24 có ba mốc và U35 xác nhận đúng tiền."
+   },
+   "D18": "Nhãn thời gian khi tra cứu",
+   "F18": {
+    "url": "https://drive.google.com/file/d/1dKZm0zgLyZyK7mET_wOZjdrwT8ZRKdC8/view",
+    "label": "U30-latest"
+   },
+   "G18": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U30 và U31 gắn MỚI NHẤT vào lúc nhập kho dù đang giao hoặc đã giao. U32 chỉ có một mốc nên nhãn đúng. 202416568-UR03-B03-06."
+   },
+   "D19": "Nguy cơ chọn nhầm khi lập phiên COD",
+   "F19": {
+    "url": "https://drive.google.com/file/d/1nIIi4G_DQmfAUIpGQ2koutOdkIAhWMVl/view",
+    "label": "U57-eligible"
+   },
+   "G19": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Danh sách tính lại hai đơn đã xác nhận, làm tổng hiển thị cao thêm ít nhất 250.000 đ. Chặn ghi trùng vẫn hoạt động. Xem 202416568-UR05-B02-08."
+   },
+   "D20": "58 TC, 159 ca tự động, 5 bộ dữ liệu",
+   "F20": {
+    "url": "https://drive.google.com/file/d/1teZpEmMZ3Mzj9rYDvw9O_azn32cwJg-7/view",
+    "label": "U-SUITES"
+   },
+   "G20": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "57 TC dẫn AC, một TC dẫn BR. Chạy lại 144/144 ca nội bộ và 15/15 E2E đạt. Bổ sung kiểm số thực lưu sau nhập, vai điều phối và thứ tự nhãn tra cứu."
+   },
+   "D21": "Đơn và phiên thu hộ tự tạo",
+   "F21": {
+    "url": "https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view",
+    "label": "U-CASES"
+   },
+   "G21": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U01, U18, U24, U28, U33 và U35 theo cùng đơn. Phiếu 1.000 g có cước 20.000 đ. Quản lý điều phối, người giao thu 240.000 đ, trạm xác nhận đúng một lần."
+   },
+   "D22": "Cân vượt mức, COD âm, nhập sai",
+   "F22": {
+    "url": "https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view",
+    "label": "U-CASES"
+   },
+   "G22": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U08/U44 giữ cân khác 50.001 g. U09/U45 biến tiền âm thành dương. Chặn 0 g và 50.000.001 đ COD. 202416568-UR04-B02-02 và 202416568-UR04-B02-03."
+   },
+   "D23": "Ngưỡng cước 1.000 g",
+   "F23": {
+    "url": "https://drive.google.com/file/d/1Nl_OZ_EF49gFxdbKDPrD4l01CtmUC8yT/view",
+    "label": "U05-result"
+   },
+   "G23": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U05 và U47 quy đổi 1.000,4 g nhưng thu 20.000 đ, thiếu 5.000 đ. U06 đúng 1.000 g là đối chứng. 202416568-UR04-B03-01."
+   },
+   "D24": "Phạm vi 57 lượt độc lập",
+   "F24": {
+    "url": "https://drive.google.com/file/d/1HyipSZf2tWmk7pr8VKw_0FIDv9nVfM2W/view",
+    "label": "U-SUPP"
+   },
+   "G24": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U01–U50 có 35 đạt, 15 trượt thô. U51–U57 thêm 6 đạt, 1 trượt. Loại U38 do sai tiêu chí và dùng U48 để kiểm giữ phiên. Tổng hợp lệ 41 PASS, 15 FAIL trên 56 lượt."
+   },
+   "D25": "Tạo đơn, gán, giao, tra cứu, thu hộ",
+   "F25": {
+    "url": "https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view",
+    "label": "U-CASES"
+   },
+   "G25": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U17/U43 không gán được khi là nhân viên. Đổi sang quản lý tại U18 mới đi tiếp đến giao và duyệt ở U35. Luồng nhân viên chưa đạt trọn vẹn. 202416568-UR05-B01-05."
+   },
+   "D26": "Slide Sprint 3 trang 8, 17 và video",
+   "F26": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G26": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U49 quét đơn đã ở kho bị từ chối. U57 vẫn chọn được hai đơn đã thu. Xem 12 khung video, chưa xác định SHA từ video. 202416568-UR05-B02-07 và 202416568-UR05-B02-08."
+   },
+   "D27": "Từ chối và nộp lại đối soát U06",
+   "F27": {
+    "url": "https://drive.google.com/file/d/1HyipSZf2tWmk7pr8VKw_0FIDv9nVfM2W/view",
+    "label": "U-SUPP"
+   },
+   "G27": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U51–U56 đạt. Hai phiên đều có đúng một dòng 10.000 đ. Phiên đầu REJECTED, phiên sau CONFIRMED. Không suy giao dịch trùng từ danh sách sai ở U57."
+   },
+   "D28": "Ba sửa đổi lịch sử, thiếu Bug ID V1",
+   "F28": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G28": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "U37 kiểm bỏ số 0 dẫn tại 60934bb, U48 kiểm phiên tại ad74a54, U39 kiểm nút đăng nhập nhanh tại b9b6ab0. Cả ba đạt trên mã khảo sát. Chưa đủ căn cứ quy về V1."
+   },
+   "D29": "8 sai lệch trên snapshot, chưa xác nhận lỗi mới V2",
+   "F29": {
+    "url": "https://drive.google.com/file/d/1LC3wIHdPyVHfqYS567facYitB3tv3CMI/view",
+    "label": "Danh mục minh chứng"
+   },
+   "G29": {
+    "url": "https://drive.google.com/file/d/1LC3wIHdPyVHfqYS567facYitB3tv3CMI/view",
+    "label": "Chưa gửi, chưa có phản hồi.\n202416568-UR04-B03-01\n202416568-UR04-B02-02\n202416568-UR04-B02-03\n202416568-UR02-B01-04\n202416568-UR05-B01-05\n202416568-UR03-B03-06\n202416568-UR05-B02-07\n202416568-UR05-B02-08"
+   },
+   "D30": "Tình trạng kiểm chứng và báo lỗi",
+   "F30": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Báo cáo UR"
+   },
+   "G30": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Có bản nháp nội bộ. Chưa liên hệ nhóm. Không có phản hồi để ghi ở L. Tra ID tại G và báo cáo nếu hàm gốc của Sheets không trả ID trong Excel. Sinh viên cần tự xác minh."
+   }
+  },
+  "UR - Findings": {
+   "C7": "UR04-B03",
+   "D7": "POS, cước tự tính. package-dimensions.vo.ts dòng 90",
+   "E7": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7",
+   "F7": {
+    "vn": "27/12/2026 04:52:56"
+   },
+   "G7": "202416568-UR04-B03-01\nBR-03.01.04 và AC-03.01.01. Khối lượng quy đổi 1.000,4 g phải thu 25.000 đ. Cả phiếu và dữ liệu lưu chỉ ghi 20.000 đ.",
+   "H7": "U05 / U47. Tạo phiếu 500 g, 41 × 61 × 2 cm, để trống cước. Phát hành rồi so U06. Lặp ở 600 g, đảo dài rộng.",
+   "I7": "Thiếu 5.000 đ mỗi lần rơi vào khoảng vượt ngưỡng này.",
+   "J7": {
+    "url": "https://drive.google.com/file/d/1Nl_OZ_EF49gFxdbKDPrD4l01CtmUC8yT/view",
+    "label": "U05-result.png"
+   },
+   "K7": "Có",
+   "L7": null,
+   "C8": "UR04-B02",
+   "D8": "POS, ô khối lượng. kiot-numeric-input.tsx dòng 99–101",
+   "E8": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7",
+   "F8": {
+    "vn": "27/12/2026 04:52:42"
+   },
+   "G8": "202416568-UR04-B02-02\nAC-03.01.02 yêu cầu báo sai khi vượt 50.000 g. Dán 50001 giữ lại 500 g. Gõ lần lượt lại lưu 5.000 g. Cả hai phát hành thành công.",
+   "H8": "U08 / U44. Dùng phiếu mới có 500 g. Chèn 50001 một lần rồi phát hành. Với phiếu khác, gõ từng chữ số 50001, rời ô và phát hành.",
+   "I8": "Nhân viên có thể chấp nhận kiện quá nặng và in phiếu sai cước.",
+   "J8": {
+    "url": "https://drive.google.com/file/d/1wNywl8HXTQUSSzx2UDhBWE_EBGqOGryh/view",
+    "label": "U08-result.png"
+   },
+   "K8": "Không",
+   "L8": null,
+   "C9": "UR04-B02",
+   "D9": "POS, ô COD. kiot-numeric-input.tsx dòng 81–85",
+   "E9": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7",
+   "F9": {
+    "vn": "27/12/2026 04:52:47"
+   },
+   "G9": "202416568-UR04-B02-03\nAC-03.01.02 và BR-03.01.03 yêu cầu từ chối COD âm. −125.000 và −80.000 trở thành khoản thu dương tương ứng.",
+   "H9": "U09 / U45. Chèn nguyên chuỗi -125000 vào COD và phát hành. Lặp với -80000. So số trên phiếu và trong dữ liệu thử.",
+   "I9": "Người giao được yêu cầu thu tiền dù phiếu nhập không hợp lệ.",
+   "J9": {
+    "url": "https://drive.google.com/file/d/1pp2V6H27nxw2Pm098xpPbCbB1SefULnk/view",
+    "label": "U09-result.png"
+   },
+   "K9": "Có",
+   "L9": null,
+   "C10": "UR02-B01",
+   "D10": "POS, tạo đơn. create-order.use-case.ts dòng 123–144",
+   "E10": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7",
+   "F10": {
+    "vn": "27/12/2026 04:52:52"
+   },
+   "G10": "202416568-UR02-B01-04\nBR-03.01.03 đặt trần 10.000.000 đ cho shippingFee. Đơn tự tính được lưu với 16.010.000 đ, không cảnh báo.",
+   "H10": "U15 / U46. Đặt mỗi chiều 200 cm và khối lượng 500 g. Bỏ trống cước, phát hành. Lặp với 600 g. Đọc giá trị đã lưu.",
+   "I10": "Có thể phát hành phiếu vượt hạn mức tài chính của trạm.",
+   "J10": {
+    "url": "https://drive.google.com/file/d/10zdFr6Lq2dzm6dXlHGZo4tPPUoh7VQzd/view",
+    "label": "U15-result.png"
+   },
+   "K10": "Có",
+   "C11": "UR05-B01",
+   "D11": "Điều phối, dispatch/page.tsx dòng 52 và staff.actions.ts dòng 35–49",
+   "E11": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7",
+   "F11": {
+    "vn": "27/12/2026 04:52:35"
+   },
+   "G11": "202416568-UR05-B01-05\nUC16 và AC-04.02.01 cho phép nhân viên trạm gán đơn. Có hai người giao hợp lệ, nhưng danh sách chọn trống. Quản lý cùng trạm thấy cả hai.",
+   "H11": "U17 / U43. Nhân viên chọn ba đơn AT_HUB. Kiểm danh sách rồi chuyển sang quản lý để gán. Tải lại vai nhân viên và thử một đơn khác.",
+   "I11": "Phải nhờ quản lý hoàn thành bước bắt buộc. Luồng giao hàng bị gián đoạn.",
+   "J11": {
+    "url": "https://drive.google.com/file/d/1izQlxZJasF5ApXNf17hy6__JjhsP8xLx/view",
+    "label": "U17-dispatch.png"
+   },
+   "K11": "Có",
+   "C12": "UR03-B03",
+   "D12": "Tra cứu công khai. tracking/page.tsx dòng 266 và order-timeline.tsx dòng 95–130",
+   "E12": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7",
+   "F12": {
+    "vn": "27/12/2026 04:46:33"
+   },
+   "G12": "202416568-UR03-B03-06\nAC-06.01.01 và BR-06.01.03 yêu cầu lịch sử đúng trạng thái. Với đơn đang giao và đã giao, nhãn MỚI NHẤT đều chỉ Đã nhập kho.",
+   "H12": "U30 / U31. Tra mã U01 sau khi giao và mã U02 sau điều phối. So nhãn với dòng cuối theo thời gian. Dùng U03 một mốc làm đối chứng.",
+   "I12": "Khách có thể hiểu hàng vẫn ở kho dù đã giao. Lịch sử nhiều mốc mất độ tin cậy.",
+   "J12": {
+    "url": "https://drive.google.com/file/d/1dKZm0zgLyZyK7mET_wOZjdrwT8ZRKdC8/view",
+    "label": "U30-latest.png"
+   },
+   "K12": "Có",
+   "C13": "UR05-B02",
+   "D13": "Nhập kho. Slide Sprint 3 trang 17 bước 3 và order-status.constant.ts dòng 44–48",
+   "E13": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7\nSlide Sprint 3, 650d1e88781126b7ee93a91351348f60f71e9deb, 29/11/2026 18:57:38 UTC+7",
+   "F13": {
+    "vn": "27/12/2026 04:57:11"
+   },
+   "G13": "202416568-UR05-B02-07\nSlide và AC-04.01.01 mô tả quét thành công khi đơn chưa kết thúc. Đơn quầy đã AT_HUB nên quét bị từ chối, vẫn một log.",
+   "H13": "U41 / U49. Nhân viên tạo phiếu có trạm. Sang Nhập kho, gõ mã U13 và Enter. Đợi hiện kết quả. Đối chứng với đơn CREATED tại U40.",
+   "I13": "Hướng dẫn khiến nhân viên tưởng nhận hàng thất bại và lặp bước không hợp lệ.",
+   "J13": {
+    "url": "https://drive.google.com/file/d/1Yl2FGXgN9xjgjoYl2SwzDXgmqJLqAoq0/view",
+    "label": "U49-rescan.png"
+   },
+   "K13": "Không",
+   "C14": "UR05-B02",
+   "D14": "Nộp COD. Slide Sprint 3 trang 8 bước 1 và src/app/shipper/cod-settlement/page.tsx dòng 35–48",
+   "E14": "d6f3af68643c34ee9f697c58c4248b593ebc7238\n15/12/2026 00:08:33 UTC+7\nSlide Sprint 3, 650d1e88781126b7ee93a91351348f60f71e9deb, 29/11/2026 18:57:38 UTC+7",
+   "F14": {
+    "vn": "27/12/2026 10:15:18"
+   },
+   "G14": "202416568-UR05-B02-08\nSlide mô tả danh sách chỉ gồm đơn còn phải nộp. U01 và U06 đều đã CONFIRMED nhưng vẫn chọn được. Hai khoản 240.000 đ và 10.000 đ cùng nằm trong tổng 500.000 đ.",
+   "H14": "U57. Sau khi duyệt U01 và nộp lại rồi duyệt U06, đăng nhập mới bằng vai giao hàng 01. Mở Nộp tiền COD, đối chiếu hai dòng với chi tiết phiên đã thu. Dừng trước khi gửi.",
+   "I14": "Người giao thấy số phải bàn giao cao hơn ít nhất 250.000 đ và phải lọc lại danh sách bằng tay. Không có bằng chứng thu tiền hai lần.",
+   "J14": {
+    "url": "https://drive.google.com/file/d/1nIIi4G_DQmfAUIpGQ2koutOdkIAhWMVl/view",
+    "label": "U57-eligible.png"
+   },
+   "K14": "Có"
+  },
+  "UR - Checklist": {
+   "F6": "Nguyễn Hải Nam",
+   "G6": "Phạm Đức Anh",
+   "H6": "Đào Tiến Đạt",
+   "I6": "Hoàng Phú Bình",
+   "J7": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Phạm vi tạm thời của F–I là 4 người đầu. Xem E–L trong checklist gốc và phụ lục 8 người ở báo cáo UR cục bộ. Cần xác nhận cách trình bày với giảng viên."
+   },
+   "K7": {
+    "url": "https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/product-vision.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "L7": 1,
+   "M7": 1,
+   "N7": 1,
+   "Q7": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 7\nd6f3af6 · Product Vision 1.0"
+   },
+   "C8": 7,
+   "D8": 7,
+   "G8": 1,
+   "J8": "Có 7 đặc tả phân hệ F01-F07. Số hoàn thành là số đặc tả hiện có.",
+   "K8": {
+    "url": "https://github.com/love2206nm/IT3180_Project/tree/main/docs/specs",
+    "label": "GitHub N2"
+   },
+   "L8": 7,
+   "M8": 7,
+   "N8": 7,
+   "Q8": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 8\nd6f3af6 · F01–F07"
+   },
+   "C9": 3,
+   "D9": 3,
+   "I9": 1,
+   "K9": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "N3 trong checklist"
+   },
+   "C10": 26,
+   "D10": 26,
+   "G10": 1,
+   "J10": "26 User Story ID duy nhất; có 58 AC và 58 TC ID trong đặc tả.",
+   "K10": {
+    "url": "https://github.com/love2206nm/IT3180_Project/tree/main/docs/specs",
+    "label": "GitHub N4"
+   },
+   "L10": 26,
+   "M10": 7,
+   "N10": 3,
+   "Q10": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 10\nd6f3af6 · US-03.01, 03.02, 04.01–04.03, 05.02, 06.01"
+   },
+   "C11": 1,
+   "D11": 1,
+   "I11": 1,
+   "J11": "Prototype HTML tĩnh gồm 4 luồng: danh sách đơn, tạo đơn POS, nhập trạm và tra cứu công khai; dữ liệu minh họa, không kết nối backend.",
+   "K11": {
+    "url": "https://github.com/love2206nm/IT3180_Project/blob/main/docs/prototype-wireframe.html",
+    "label": "GitHub N5"
+   },
+   "L11": 1,
+   "M11": 4,
+   "N11": 4,
+   "Q11": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 11\nd6f3af6 · U01, U16, U25, U40"
+   },
+   "C12": 6,
+   "D12": 6,
+   "L12": 6,
+   "Q12": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 12\nd6f3af6 · Sáu loại sơ đồ, N7–N12"
+   },
+   "C13": 1,
+   "D13": 1,
+   "G13": 1,
+   "H13": 1,
+   "J13": "Sơ đồ Use Case dạng Mermaid trong docs/system/use_cases.md.",
+   "K13": {
+    "url": "https://github.com/love2206nm/IT3180_Project/blob/main/docs/system/use_cases.md",
+    "label": "GitHub N7"
+   },
+   "L13": 1,
+   "M13": 1,
+   "N13": 1,
+   "Q13": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 13\nd6f3af6 · UC15, UC16, UC22, UC23"
+   },
+   "C14": 1,
+   "D14": 1,
+   "G14": 1,
+   "K14": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Hoạt động N8 và O8"
+   },
+   "L14": 1,
+   "M14": 1,
+   "N14": 1,
+   "Q14": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 14\nd6f3af6 · N8 và O8, nhập trạm"
+   },
+   "C15": 1,
+   "D15": 1,
+   "K15": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Sơ đồ N9 và O9"
+   },
+   "L15": 1,
+   "M15": 1,
+   "N15": 1,
+   "Q15": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 15\nd6f3af6 · N9. O9 trùng N8"
+   },
+   "C16": 1,
+   "D16": 1,
+   "F16": 1,
+   "J16": "Có Sequence Diagram Mermaid trong docs/system/actions_and_app_interactions.md và architecture_design.md.",
+   "K16": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/05b801b14151fb530a53aa64e2e2037e2dee72ea",
+    "label": "GitHub N10"
+   },
+   "L16": 1,
+   "M16": 1,
+   "N16": 1,
+   "Q16": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 16\nd6f3af6 · Tương tác ứng dụng, N10"
+   },
+   "C17": 1,
+   "D17": 1,
+   "G17": 1,
+   "H17": 1,
+   "J17": "Có Mermaid flowchart kiến trúc trong architecture_design.md; không khẳng định là UML component notation chuẩn.",
+   "K17": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/1c12f1734fca397d3f6dfc7d66821c8ab3b48128",
+    "label": "GitHub N11"
+   },
+   "L17": 1,
+   "Q17": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 17\nd6f3af6 · Kiến trúc, N11"
+   },
+   "C18": 1,
+   "D18": 1,
+   "F18": 1,
+   "J18": "Có sơ đồ triển khai Docker dạng Mermaid flowchart trong deployment_and_cost_estimation.md.",
+   "K18": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/6282f6fb7250ad6c0beb1657ab65e02fecfb82d3",
+    "label": "GitHub N12"
+   },
+   "L18": 1,
+   "Q18": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 18\nd6f3af6 · Docker, N12"
+   },
+   "C19": 1,
+   "D19": 1,
+   "F19": 1,
+   "G19": 1,
+   "H19": 1,
+   "J19": "ERD Mermaid trong database_design.md; Prisma schema có 8 model.",
+   "K19": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/1c12f1734fca397d3f6dfc7d66821c8ab3b48128",
+    "label": "GitHub N13"
+   },
+   "L19": 1,
+   "M19": 1,
+   "N19": 1,
+   "Q19": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 19\nd6f3af6 · ERD N13, Prisma"
+   },
+   "C22": 58,
+   "D22": 58,
+   "F22": 1,
+   "G22": 1,
+   "H22": 1,
+   "J22": "Đếm TC ID duy nhất trong F01-F07; không phải kết quả thực thi test.",
+   "K22": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1",
+    "label": "GitHub N15"
+   },
+   "L22": 58,
+   "M22": 58,
+   "N22": 58,
+   "Q22": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 22\nd6f3af6 · 58 mã TC F01–F07"
+   },
+   "C26": 5,
+   "D26": 5,
+   "F26": 1,
+   "J26": "Đếm fixture *.mock.ts trong tests/mock-data.",
+   "K26": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/806afb5b19d2d48f7304d545682fc0915d2b807d",
+    "label": "GitHub N19"
+   },
+   "L26": 5,
+   "M26": 5,
+   "N26": 5,
+   "Q26": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 26\nd6f3af6 · 5 tệp mock"
+   },
+   "C28": 1,
+   "D28": 1,
+   "I28": 1,
+   "J28": "GitHub Actions run #58 trên main: PASS. Passed guardrails, Prisma validate/generate, PostgreSQL schema push/seed và npm run test:unit. Workflow không chạy E2E.",
+   "K28": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Checklist N21:S21"
+   },
+   "L28": 1,
+   "M28": 1,
+   "N28": 1,
+   "Q28": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 28\n124159d · CI #58"
+   },
+   "C29": 1,
+   "D29": 1,
+   "I29": 1,
+   "J29": "Báo cáo lỗi trong phạm vi CI run #58: không có test thất bại/bug được phát hiện. Kết quả không khẳng định toàn hệ thống không có lỗi; E2E và kiểm thử thủ công chưa chạy.",
+   "K29": {
+    "url": "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125",
+    "label": "GitHub N22"
+   },
+   "L29": 1,
+   "Q29": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 29\n124159d · CI #58, N22"
+   },
+   "C30": 1,
+   "D30": 1,
+   "I30": 1,
+   "J30": "Bằng chứng kiểm thử tự động gồm CI logs và các thư mục test. Health endpoint đã trả database connected; chưa có screenshot/manual UI evidence.",
+   "K30": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Checklist N23:S23"
+   },
+   "L30": 1,
+   "M30": 1,
+   "N30": 1,
+   "Q30": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 30\n124159d · CI #58, N23–S23"
+   },
+   "C33": 1,
+   "D33": 1,
+   "H33": 1,
+   "J33": "Prisma client được quản lý tập trung tại src/infrastructure/database/prisma/client.ts.",
+   "K33": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/b61f27a5e3877b73d9ad3764438cc98619342324",
+    "label": "GitHub N25"
+   },
+   "L33": 1,
+   "M33": 1,
+   "N33": 1,
+   "Q33": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 33\nd6f3af6 · Prisma Client"
+   },
+   "C36": 1,
+   "D36": 1,
+   "I36": 1,
+   "K36": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Checklist N27:S27"
+   },
+   "L36": 1,
+   "M36": 1,
+   "N36": 1,
+   "Q36": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 36\nd6f3af6 · ShippingFeeStrategy"
+   },
+   "C37": 1,
+   "D37": 1,
+   "I37": 1,
+   "K37": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Checklist N28:T28"
+   },
+   "L37": 1,
+   "M37": 1,
+   "N37": 1,
+   "Q37": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 37\nd6f3af6 · Đăng ký và hủy theo dõi"
+   },
+   "C39": 1,
+   "D39": 1,
+   "G39": 1,
+   "J39": "docs/specs/traceability-matrix.md có trong HEAD.",
+   "K39": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1",
+    "label": "GitHub N30"
+   },
+   "L39": 1,
+   "M39": 1,
+   "N39": 1,
+   "Q39": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 39\nd6f3af6 · F03–F06"
+   },
+   "C40": 1,
+   "D40": 1,
+   "F40": 1,
+   "H40": 1,
+   "J40": "Có hướng dẫn trong docs/system/deployment_and_cost_estimation.md và deploy/.",
+   "K40": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/67565aaa55274deea8ccef86687abccab75d53f0",
+    "label": "GitHub N31"
+   },
+   "L40": 1,
+   "M40": 1,
+   "N40": 1,
+   "Q40": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 40\nd6f3af6 · Triển khai cục bộ"
+   },
+   "C41": 1,
+   "D41": 1,
+   "F41": 1,
+   "H41": 1,
+   "I41": 1,
+   "J41": "src/ và package.json có source/build scripts.",
+   "K41": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1",
+    "label": "GitHub N32"
+   },
+   "L41": 1,
+   "M41": 1,
+   "N41": 1,
+   "Q41": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 41\nd6f3af6 · Next.js, Prisma, U01"
+   },
+   "C42": 1,
+   "D42": 1,
+   "F42": 1,
+   "H42": 1,
+   "J42": "Có Dockerfile, deploy/docker-compose.yml và render.yaml.",
+   "K42": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/67565aaa55274deea8ccef86687abccab75d53f0",
+    "label": "GitHub N33"
+   },
+   "L42": 1,
+   "M42": 1,
+   "N42": 1,
+   "Q42": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 42\n27/12/2026 · Render, chỉ kiểm phản hồi"
+   },
+   "C43": 1,
+   "D43": 1,
+   "F43": 1,
+   "H43": 1,
+   "J43": "Có Prisma schema và seed script; tài khoản demo được mô tả trong README.",
+   "K43": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/dd137f5f6d4335d1d500b2021105af2dfd8624e4",
+    "label": "GitHub N34"
+   },
+   "L43": 1,
+   "M43": 1,
+   "N43": 1,
+   "Q43": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 43\nd6f3af6 · U17, U18, U20, U51"
+   },
+   "C44": 1,
+   "D44": 1,
+   "F44": 1,
+   "G44": 1,
+   "H44": 1,
+   "J44": "README có hướng dẫn chạy cục bộ và dữ liệu dùng thử. Đã lược thông tin đăng nhập.",
+   "K44": {
+    "url": "https://drive.google.com/file/d/1IRPuATtamUdS5WxBxqBsI-0sEDcFh0p3/view",
+    "label": "Hướng dẫn N35 và demo O35"
+   },
+   "L44": 1,
+   "Q44": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 44\n27/12/2026 · Địa chỉ O35"
+   },
+   "J45": "Mỗi feature đếm User Story ID trong đặc tả; không phải tỷ lệ hoàn tất triển khai.",
+   "J48": "HEAD có 31 commit: 13 merge, 18 non-merge. Metrics đếm artifact trong repository.",
+   "C49": 1,
+   "D49": 1,
+   "F49": 1,
+   "H49": 1,
+   "J49": "1 route.ts trong src/app/api; không tính Server Actions thành endpoint độc lập.",
+   "K49": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/dd137f5f6d4335d1d500b2021105af2dfd8624e4",
+    "label": "GitHub N45"
+   },
+   "L49": 1,
+   "M49": 1,
+   "N49": 1,
+   "Q49": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 49\nd6f3af6 · API health"
+   },
+   "C50": 17,
+   "D50": 17,
+   "F50": 1,
+   "I50": 1,
+   "J50": "17 file page.tsx trong src/app; không phải số component .tsx.",
+   "K50": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1",
+    "label": "GitHub N46"
+   },
+   "L50": 17,
+   "M50": 4,
+   "N50": 4,
+   "Q50": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 50\nd6f3af6 · U01, U16, U25, U40"
+   },
+   "C51": 8,
+   "D51": 8,
+   "F51": 1,
+   "H51": 1,
+   "J51": "8 model trong schema.prisma: Hub, User, DeliveryZone, ShipperZone, Order, OrderStatusLog, CODSettlement, CODSettlementDetail.",
+   "K51": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/6282f6fb7250ad6c0beb1657ab65e02fecfb82d3",
+    "label": "GitHub N47"
+   },
+   "L51": 8,
+   "Q51": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 51\nd6f3af6 · 8 model Prisma"
+   },
+   "C52": 14,
+   "D52": 14,
+   "F52": 1,
+   "G52": 1,
+   "H52": 1,
+   "J52": "Đếm file Markdown được Git track trong docs/.",
+   "K52": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb",
+    "label": "GitHub N48"
+   },
+   "L52": 16,
+   "Q52": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 52\nd6f3af6 · 16 tệp Markdown"
+   },
+   "C53": 155,
+   "D53": 155,
+   "F53": 1,
+   "G53": 1,
+   "H53": 1,
+   "J53": "Đếm lời gọi test()/it() trong tests/**/*.test.ts; chưa chạy test suite trong bước này.",
+   "K53": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1",
+    "label": "GitHub N49"
+   },
+   "L53": 159,
+   "M53": 159,
+   "N53": 159,
+   "Q53": {
+    "url": "https://drive.google.com/file/d/1teZpEmMZ3Mzj9rYDvw9O_azn32cwJg-7/view",
+    "label": "U-SUITES\nd6f3af6 · 144 ca nội bộ, 15 E2E"
+   },
+   "C54": 2,
+   "D54": 2,
+   "G54": 1,
+   "J54": "Hai file báo cáo Sprint 2 và Sprint 3 trong docs/presentation/.",
+   "K54": {
+    "url": "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb",
+    "label": "GitHub N50"
+   },
+   "L54": 2,
+   "M54": 1,
+   "N54": 1,
+   "Q54": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 54\nd6f3af6 · Sprint 3, trang 17"
+   },
+   "C55": 1,
+   "D55": 1,
+   "K55": {
+    "url": "https://drive.google.com/file/d/15QyKedVqdLAZiwbtxgarkjwiL62JewRI/view?usp=sharing",
+    "label": "Drive N51"
+   },
+   "L55": 1,
+   "M55": 1,
+   "N55": 1,
+   "Q55": {
+    "url": "https://drive.google.com/file/d/1Yrj5wVS9aA3QbgFQ8C5WPduNn_9x7O2c/view",
+    "label": "Phụ lục UR, dòng RR 55\n27/12/2026 · N51, 12 khung video"
+   }
+  },
+  "DR - Review Record": {
+   "D7": "SE_08, FastAPI, HTML/JS và PostgreSQL 16.16",
+   "F7": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G7": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Dựng từ 2f6260b. Chạy hai dịch vụ và luồng trao đồ D01–D05. Mã tĩnh không cần đóng gói riêng. Tác nhân hỗ trợ thực hiện. V1 NOT PROVIDED, V2 AMBIGUOUS."
+   },
+   "D8": "Đối chứng môi trường trước khi chấm",
+   "F8": {
+    "url": "https://drive.google.com/file/d/1O5zdNmey27yVGCr-B9riUxrlH893hF8x/view",
+    "label": "B-SUITES"
+   },
+   "G8": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Locale C gây sai tìm kiếm tiếng Việt, cấu hình CORS lần đầu chưa phù hợp. Đã tách CSDL ICU vi-VN, truyền đúng danh sách origin trong phiên kiểm thử. Không tính lỗi môi trường vào Findings."
+   },
+   "D9": "Sơ đồ 05, 06 và các lớp triển khai",
+   "F9": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G9": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Đối chiếu HTML/JS, router FastAPI, service, repository và PostgreSQL. Còn SQL ở service bàn giao. Hướng dẫn riêng về kiến trúc và mã AI chưa có. Không quy nguồn gốc mã."
+   },
+   "D10": "Dữ liệu qua biên web và API",
+   "F10": {
+    "url": "https://drive.google.com/file/d/1073oGwjDV_MxUP5O3YRarnn4jCgVoUz8/view",
+    "label": "B-HTTP"
+   },
+   "G10": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "D09 kiểm được dữ liệu 12 + 1 và bộ lọc phía API. Thành phần chuông chỉ gọi trang đầu. Nhật ký HTTP chỉ dùng để so thao tác, xem thêm kết quả ở D-BASE."
+   },
+   "D11": "Duyệt, hủy, chốt và điều hướng",
+   "F11": {
+    "url": "https://drive.google.com/file/d/1m9_nvw_C8kreJM68oEHIUciuhtLb10KF/view",
+    "label": "D-BASE"
+   },
+   "G11": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "D06–D07 không tạo hai bàn giao. D12 vẫn chuyển trang sau PATCH 503 giả lập, trạng thái chưa đọc còn nguyên. 202416568-DR03-01-02."
+   },
+   "D12": "Thay đổi nghiệp vụ tại PR #7, #9, #11, #18",
+   "F12": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G12": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "So diff với cha thứ nhất. #7 thêm thao tác, #9 kiểm chủ và khóa, #11 có tham số phân trang nhưng giao diện bỏ qua. #18 sửa giờ, hết phiên và số chờ đánh giá."
+   },
+   "D13": "ERD 07 và lược đồ hai CSDL",
+   "F13": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G13": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Cùng 7 bảng, 70 cột, 56 ràng buộc và 25 chỉ mục mỗi bản. So khóa và quan hệ posts, receive_requests, handovers. Đọc ba migration, chưa diễn tập nâng cấp dữ liệu cũ."
+   },
+   "D14": "Activity 02 và Sequence 04A",
+   "F14": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G14": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Truy vết duyệt, hủy, hẹn và hoàn tất trong D01–D07. Chủ bài xác nhận, người nhận đối chiếu. Yêu cầu còn chờ bị từ chối khi hoàn tất."
+   },
+   "D15": "Kế hoạch và kết quả vòng cuối",
+   "F15": {
+    "url": "https://drive.google.com/file/d/1O5zdNmey27yVGCr-B9riUxrlH893hF8x/view",
+    "label": "B-SUITES"
+   },
+   "G15": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "155 ID khớp đặc tả và báo cáo. 155 hệ thống, 87 pytest và 20 frontend đều đạt trên mỗi bản. Không cộng lại 8 ca DB. Chưa chạy lại toàn bộ 48 UI."
+   },
+   "D16": "BUG-01, BUG-02, BUG-03 và hồi quy",
+   "F16": {
+    "url": "https://drive.google.com/file/d/1QFGGrESlQYwXw79b8lamJezprzMdEiHF/view",
+    "label": "D-FIX"
+   },
+   "G16": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "D04, D03, D08 tương ứng đều đạt trên gốc và sau sửa. D01–D14 từ 11/14 lên 14/14. D15–D18 đạt 4/4 riêng trên bản sửa. Chưa xác nhận Bug Report thuộc V1."
+   },
+   "D17": "Báo cáo 9 mẫu và 54 vị trí",
+   "F17": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G17": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Kiểm Repository và Dependency Injection qua truy vấn, vòng đời kết nối và Depends. So thêm Singleton, Observer và máy trạng thái. Polling đơn thuần chưa chứng minh Observer."
+   },
+   "D18": "Cập nhật số chờ đánh giá",
+   "F18": {
+    "url": "https://drive.google.com/file/d/1Tmim_BqT6nRoA7ARVQbTv2klElyb5mFT/view",
+    "label": "F-D04-rated"
+   },
+   "G18": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Ở D04, bộ đếm đi từ 0 lên 1 rồi về 0 sau đánh giá. Có nơi phát và nơi nhận sự kiện pending-reviews-changed. Kiểm thêm trên bản sửa để phát hiện ảnh hưởng ở header."
+   },
+   "D19": "US9.2, 10.3, 10.4, 11.4, 11.6",
+   "F19": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G19": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Ba US trao đồ đạt. PB56 yêu cầu lọc và xem đủ thông báo. D10–D11 trượt dù API đúng. 202416568-DR07-01-01. US11.6 sai khi ghi lỗi, đối chiếu 202416568-DR03-01-02."
+   },
+   "D20": "Sprint 2, PB42, PB48, PB49",
+   "F20": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G20": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "O3 và O4 có cùng 55 US, trong đó 52 Done. Kiểm sáu nhiệm vụ của ba US Sprint 2 qua mã, dữ liệu, ca nhóm và D01–D07. Đủ bằng chứng ở mẫu này."
+   },
+   "D21": "Tác giả, PR, người duyệt và merge",
+   "F21": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Báo cáo DR"
+   },
+   "G21": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "72 commit không phải merge tại mốc chạy. 20 PR, 19 đã gộp, API không trả bản ghi review chính thức. Đối chiếu 8 cột và 6 dòng tự khai. Thiếu hướng dẫn riêng nên chưa xếp hạng công sức."
+   },
+   "D22": "Lịch sử giới hạn 12 mục và bản vá riêng",
+   "F22": {
+    "url": "https://drive.google.com/file/d/1gM5FYAHR94heikvM5wyDoJr0ADQkyUPy/view",
+    "label": "Bản vá chuông"
+   },
+   "G22": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "4bf6b48 thay đổi phân trang rồi bị hoàn tác ở bb662d0. Cây mã khớp bản thử. Có dấu vết nhóm biết giới hạn. Hai L2 được sửa trên nhánh riêng ở 3b9fe63. Không push."
+   }
+  },
+  "DR - Findings": {
+   "C7": "DR07-01",
+   "D7": "frontend/js/components/header.js dòng 118–134",
+   "E7": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0\n14/12/2026 21:09:15 UTC+7\nPB O3, Last-Modified 14/12/2026 10:38:53 GMT. SHA-256 d0ba56a629714812c13e8955f75bbb41afd7e179e604dc40a6389c0451c16fb2",
+   "F7": {
+    "vn": "27/12/2026 04:27:12"
+   },
+   "G7": "202416568-DR07-01-01\nPB56, US11.4. Phải có phân trang, lọc trạng thái và tổng chưa đọc độc lập. Chỉ thấy 12 mục đầu, thiếu nút và bộ lọc dù API có đủ dữ liệu.",
+   "H7": "D10 / D11. D nhận 13 thông báo từ 13 bài. Đánh dấu riêng số 11. Xem chuông, sang trang 2 tìm số 01, lọc đã đọc rồi chưa đọc và so số trên chuông.",
+   "I7": "Thông báo cũ bị khuất từ mục thứ 13. Người dùng không thể rà toàn bộ yêu cầu chưa xử lý.",
+   "J7": {
+    "url": "https://drive.google.com/file/d/1gPxfMlOPPM2lNXp8VzJXrpmeKe3Vu-rt/view",
+    "label": "B-D10-bell.png"
+   },
+   "K7": "Có",
+   "L7": null,
+   "M7": "L2",
+   "N7": "header.js luôn lấy trang 1 với limit 12, không giữ page hoặc isRead, không dùng totalPages. D09 chứng minh API tách đúng 12 + 1.\nGiữ trang, bộ lọc và số thứ tự truy vấn. Khi đổi lọc đặt lại trang đầu, dùng tổng trang máy chủ, bỏ kết quả cũ và lấy số chưa đọc riêng. Xem dòng 96–126 và 150–174 bản sửa.",
+   "O7": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/frontend/js/components/header.js#L118",
+    "label": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0"
+   },
+   "P7": {
+    "url": "https://drive.google.com/file/d/1gM5FYAHR94heikvM5wyDoJr0ADQkyUPy/view",
+    "label": "3b9fe637d95f2ae58bb1ad945792b3fffb5094f8"
+   },
+   "Q7": {
+    "url": "https://drive.google.com/file/d/1m9_nvw_C8kreJM68oEHIUciuhtLb10KF/view",
+    "label": "D10 / D11. node tools/review08.cjs run08 before2. Cùng bộ ca trên fix08 after1."
+   },
+   "R7": {
+    "url": "https://drive.google.com/file/d/1QFGGrESlQYwXw79b8lamJezprzMdEiHF/view",
+    "label": "D10, D11. Trước thiếu trang và lọc. Sau mở được số 01, lọc 1 đã đọc và 12 chưa đọc. Chuông vẫn 12."
+   },
+   "S7": {
+    "url": "https://drive.google.com/file/d/1LP7IA-ukYVQO0Jaf6eWSFwNlqmqeAjjx/view",
+    "label": "D09, D13, D14 và D01–D08 đạt. Đánh dấu tất cả đưa số chưa đọc về 0. 262/262 mỗi bản. Thêm 4/4 sau sửa, xem F-EXTRA."
+   },
+   "C8": "DR03-01",
+   "D8": "frontend/js/components/header.js dòng 135–144",
+   "E8": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0\n14/12/2026 21:09:15 UTC+7\nPB O3, Last-Modified 14/12/2026 10:38:53 GMT. SHA-256 d0ba56a629714812c13e8955f75bbb41afd7e179e604dc40a6389c0451c16fb2",
+   "F8": {
+    "vn": "27/12/2026 04:27:12"
+   },
+   "G8": "202416568-DR03-01-02\nPB58, US11.6. Phải đánh dấu đã đọc trước khi chuyển. Khi PATCH nhận 503 giả lập, trình duyệt vẫn mở trang yêu cầu, mục vẫn chưa đọc.",
+   "H8": "D12. D bấm mục 13 chưa đọc. Mô phỏng một lần PATCH 503 trong trình duyệt. So URL, thông báo lỗi, trạng thái từ API. Thử lại khi dịch vụ sẵn sàng.",
+   "I8": "Người dùng tưởng thao tác xong nhưng chuông vẫn báo. Mất cơ hội thử lại ngay tại danh sách.",
+   "J8": {
+    "url": "https://drive.google.com/file/d/16bArjDflcNCghrSN-YE5kehhC1BXwDAs/view",
+    "label": "B-D12-write-failed.png"
+   },
+   "K8": "Có",
+   "M8": "L2",
+   "N8": "Nhánh catch rỗng biến lỗi ghi thành kết thúc bình thường. Mã tiếp tục tính URL và chuyển trang dù chưa có xác nhận ghi.\nChỉ mở đích từ nhánh thành công. Khi lỗi hiển thị lời nhắc, giữ trang và cho thử lại. Chặn gửi lặp trong lúc chờ. Xem dòng 130–143 và 184–192 bản sửa.",
+   "O8": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/frontend/js/components/header.js#L135",
+    "label": "2f6260ba6b6f9f1749ac702234a8c35f2227d2f0"
+   },
+   "P8": {
+    "url": "https://drive.google.com/file/d/1gM5FYAHR94heikvM5wyDoJr0ADQkyUPy/view",
+    "label": "3b9fe637d95f2ae58bb1ad945792b3fffb5094f8"
+   },
+   "Q8": {
+    "url": "https://drive.google.com/file/d/1m9_nvw_C8kreJM68oEHIUciuhtLb10KF/view",
+    "label": "D12. node tools/review08.cjs run08 before2. Cùng bộ ca trên fix08 after1."
+   },
+   "R8": {
+    "url": "https://drive.google.com/file/d/1QFGGrESlQYwXw79b8lamJezprzMdEiHF/view",
+    "label": "D12. Trước mở post-requests khi chưa ghi. Sau ở lại my-posts, báo chưa thể đánh dấu. D13 dùng API thật thành công."
+   },
+   "S8": {
+    "url": "https://drive.google.com/file/d/1LP7IA-ukYVQO0Jaf6eWSFwNlqmqeAjjx/view",
+    "label": "D08, D09, D13, D14 đạt. Điều hướng đúng bài sau thử lại và chuông xóa số khi đọc hết. 262/262 mỗi bản. Thêm 4/4 sau sửa, xem F-EXTRA."
+   }
+  },
+  "DR - Checklist": {
+   "F6": "Nguyễn Việt Dũng",
+   "G6": "Lê Khánh Ngọc",
+   "H6": "Phạm Quang Duy",
+   "I6": "Nguyễn Vi Thái Sơn",
+   "J6": "Trần Khánh Huyền",
+   "K6": "Ngô Quang Bình",
+   "L6": "Nguyễn Hoàng Huy",
+   "M6": "Phạm Minh Tuấn",
+   "C7": 1,
+   "D7": 1,
+   "J7": 1,
+   "N7": "Tầm nhìn: kết nối người có đồ dư với người cần trong cùng khu vực, miễn phí, trao nhận minh bạch và an toàn. Gồm vấn đề cần giải quyết, 3 nhóm người dùng (người cho, người nhận, quản trị viên), 4 giá trị cốt lõi (minh bạch, công bằng, riêng tư, đáng tin), 7 nhóm tính năng, so sánh với rao tặng trên mạng xã hội và lộ trình 52 US trong 3 sprint.",
+   "O7": {
+    "url": "https://docs.google.com/document/d/1XSuAznfPJUfdfYmYs39lQhrEvuxPIY0oW3ZP2LHQGwQ/edit?usp=sharing",
+    "label": "Tài liệu O2"
+   },
+   "P7": 1,
+   "Q7": 1,
+   "R7": 1,
+   "U7": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 7\n27/12/2026 · O2, D01–D05"
+   },
+   "C8": 1,
+   "D8": 1,
+   "J8": 1,
+   "N8": "14 feature (F1–F3 là hạng mục kỹ thuật: thiết kế UI, database, kết nối hệ thống), 55 US kèm tiêu chí chấp nhận, độ ưu tiên và story points, chia 3 sprint (27/10–15/12/2026). 52 US Done; Feature 13 Dashboard (US13.1–13.3) còn To Do. Xong 128/136 story points (94%).",
+   "O8": {
+    "url": "https://docs.google.com/spreadsheets/d/1om9H5-n4ej3u9YbRDGf1C-hcABfVa9bC/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true",
+    "label": "Tài liệu O3"
+   },
+   "P8": 1,
+   "Q8": 1,
+   "R8": 1,
+   "U8": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 8\n27/12/2026 · O3, 55 US"
+   },
+   "C9": 3,
+   "D9": 3,
+   "J9": 3,
+   "N9": "3 sprint backlog, mỗi story chia task theo loại (thiết kế, frontend, backend, database, kiểm thử, tài liệu) kèm giờ ước lượng. Sprint 1 (27/10–11/11): 29/29 điểm, 36 task, 79 giờ, xong 100%. Sprint 2 (12/11–01/12): 44/44 điểm, 55 task, 87 giờ, xong 100%. Sprint 3 (02/12–15/12): 55/63 điểm, 61 task, còn 19/113 giờ (83%) do Feature 13 Dashboard chưa làm và sprint review, retrospective chưa xong.",
+   "O9": {
+    "url": "https://docs.google.com/spreadsheets/d/1iioK575WmnmX-50lwyDLJyjeDtftz6Ya/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true",
+    "label": "Tài liệu O4"
+   },
+   "P9": 3,
+   "Q9": 3,
+   "R9": 3,
+   "U9": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 9\n27/12/2026 · O4, Sprint 1–3"
+   },
+   "C10": 52,
+   "D10": 52,
+   "F10": 10,
+   "G10": 9,
+   "H10": 8,
+   "I10": 7,
+   "J10": 10,
+   "K10": 8,
+   "N10": "52 US: Sprint 1 có 9, Sprint 2 có 22, Sprint 3 có 21. Ma trận truy vết nối từng US tới API, trang và test (docs/increment/traceability-matrix.md).",
+   "O10": {
+    "url": "https://docs.google.com/document/d/1t_YVwbHfHuaf9hwXUjZ0N-Is505V5H1A1_HzmA3Pjbo/edit?usp=sharing",
+    "label": "Tài liệu O5"
+   },
+   "P10": 52,
+   "Q10": 5,
+   "R10": 3,
+   "U10": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 10\n2f6260b · US9.2, 10.3, 10.4, 11.4, 11.6"
+   },
+   "C11": 10,
+   "D11": 10,
+   "K11": 10,
+   "N11": "10 trang giao diện",
+   "O11": {
+    "url": "https://docs.google.com/document/d/1gFlsWMSXqJJSj3JOpnHW78OSikk8OksU/edit?usp=drivesdk&ouid=106617631821153232702&rtpof=true&sd=true",
+    "label": "Tài liệu O6"
+   },
+   "P11": 10,
+   "Q11": 10,
+   "R11": 10,
+   "U11": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 11\n27/12/2026 · Hình 5.1–5.10"
+   },
+   "C12": 6,
+   "D12": 6,
+   "N12": "6 sơ đồ dạng .drawio kèm ảnh PNG trong docs/UML_diagrams/.",
+   "O12": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P12": 6,
+   "Q12": 6,
+   "R12": 6,
+   "U12": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 12\n2f6260b · 01–06, sáu tệp UML"
+   },
+   "C13": 1,
+   "D13": 1,
+   "H13": 1,
+   "N13": "22 use case (UC01–UC22) chia 5 nhóm: công khai, chức năng chung, cho đồ, xin nhận đồ, quản trị.",
+   "O13": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/01-use-case-diagram.drawio",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P13": 1,
+   "Q13": 1,
+   "R13": 1,
+   "U13": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 13\n2f6260b · 01, chủ bài và người xin"
+   },
+   "C14": 1,
+   "D14": 1,
+   "H14": 1,
+   "N14": "Luồng đăng bài → xin nhận → xét duyệt → bàn giao → đánh giá 2 chiều, chia 3 làn: chủ bài, hệ thống, người xin nhận.",
+   "O14": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/02-activity-diagram.drawio",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P14": 1,
+   "Q14": 1,
+   "R14": 1,
+   "U14": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 14\n2f6260b · 02, D01–D07"
+   },
+   "C15": 1,
+   "D15": 1,
+   "H15": 1,
+   "N15": "Các lớp lõi (Settings, db, security, ApiError, CamelModel), 8 module service và mô hình dữ liệu 7 bảng.",
+   "O15": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/03-class-diagram.drawio",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P15": 1,
+   "Q15": 1,
+   "R15": 1,
+   "U15": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 15\n2f6260b · 03, các lớp nghiệp vụ"
+   },
+   "C16": 3,
+   "D16": 3,
+   "H16": 3,
+   "N16": "3 sơ đồ: 4A trao nhận đồ (F8–F10), 4B đánh giá và thông báo, 4C quản trị.",
+   "O16": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/04-sequence-diagram.drawio",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P16": 3,
+   "Q16": 1,
+   "R16": 1,
+   "U16": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 16\n2f6260b · 04A, D01–D05"
+   },
+   "C17": 1,
+   "D17": 1,
+   "H17": 1,
+   "N17": "Frontend, backend FastAPI với 9 router và database PostgreSQL.",
+   "O17": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/05-component-diagram.drawio",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P17": 1,
+   "Q17": 1,
+   "R17": 1,
+   "U17": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 17\n2f6260b · 05, ba thành phần"
+   },
+   "C18": 1,
+   "D18": 1,
+   "H18": 1,
+   "N18": "Trình duyệt, máy chạy ứng dụng (frontend :5500, backend :3000), Supabase PostgreSQL và CI GitHub Actions.",
+   "O18": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/06-deployment-diagram.drawio",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P18": 1,
+   "Q18": 1,
+   "R18": 1,
+   "U18": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 18\n2f6260b · 06, web và API"
+   },
+   "C19": 1,
+   "D19": 1,
+   "H19": 1,
+   "N19": "ERD Crow's Foot 7 bảng với khóa chính, khóa ngoại, ràng buộc (07-database-erd.drawio, .png); data-design.md mô tả thay đổi schema qua 3 sprint.",
+   "O19": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/database_ERD/07-database-erd.drawio",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P19": 1,
+   "Q19": 7,
+   "R19": 7,
+   "U19": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 19\n2f6260b · 07, bảy bảng"
+   },
+   "C20": 310,
+   "D20": 310,
+   "P20": 310,
+   "Q20": 262,
+   "R20": 262,
+   "U20": {
+    "url": "https://drive.google.com/file/d/1O5zdNmey27yVGCr-B9riUxrlH893hF8x/view",
+    "label": "B-SUITES\n2f6260b · 155 hệ thống, 87 pytest, 20 frontend"
+   },
+   "C21": 1,
+   "D21": 1,
+   "G21": 1,
+   "N21": "Kế hoạch kiểm thử toàn hệ thống Sprint 1–3 (52 user story): phạm vi, cách kiểm thử, môi trường, tiêu chí, rủi ro.",
+   "O21": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/README.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P21": 1,
+   "Q21": 1,
+   "R21": 1,
+   "U21": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 21\n2f6260b · tests/README.md"
+   },
+   "C22": 150,
+   "D22": 150,
+   "G22": 150,
+   "N22": "150 ca chức năng, phân quyền, bảo mật, ràng buộc DB, E2E. Chạy tự động, đạt 150/150.",
+   "O22": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/02-system-test-cases.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P22": 155,
+   "Q22": 155,
+   "R22": 155,
+   "U22": {
+    "url": "https://drive.google.com/file/d/1O5zdNmey27yVGCr-B9riUxrlH893hF8x/view",
+    "label": "B-SUITES\n2f6260b · 155 mã hệ thống"
+   },
+   "C23": 47,
+   "D23": 47,
+   "G23": 47,
+   "N23": "47 ca giao diện chạy tay trên trình duyệt, đạt 46/47.",
+   "O23": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/01-ui-test-cases.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P23": 48,
+   "U23": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 23\n2f6260b · 48 mã UI, chỉ đếm"
+   },
+   "C24": 106,
+   "D24": 106,
+   "F24": 17,
+   "G24": 19,
+   "I24": 50,
+   "J24": 20,
+   "N24": "78 ca pytest backend, 8 ca ràng buộc database, 20 ca hợp đồng API frontend. Đạt 106/106.",
+   "O24": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/03-integration-test-cases.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P24": 115,
+   "Q24": 115,
+   "R24": 115,
+   "U24": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 24\n2f6260b · 87 pytest, 8 DB, 20 hợp đồng"
+   },
+   "C25": 5,
+   "D25": 5,
+   "F25": 1,
+   "G25": 4,
+   "N25": "4 kịch bản E2E: trao tặng trọn vẹn, người nhận bỏ cuộc, kiểm duyệt bài, khóa tài khoản. Kịch bản demo 12 bước (docs/increment/demo.md).",
+   "O25": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/02-system-test-cases.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P25": 5,
+   "Q25": 4,
+   "R25": 4,
+   "U25": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 25\n2f6260b · 4 E2E"
+   },
+   "C26": 1,
+   "D26": 1,
+   "G26": 1,
+   "N26": "Tài khoản và bài đăng mẫu, dữ liệu biên, dữ liệu tự sinh trên schema tạm.",
+   "O26": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/data/README.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P26": 1,
+   "Q26": 1,
+   "R26": 1,
+   "U26": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 26\n2f6260b · Bộ dữ liệu thử"
+   },
+   "C27": 1,
+   "D27": 1,
+   "G27": 1,
+   "N27": "310 ca (hệ thống, pytest, frontend, giao diện), đạt 310",
+   "O27": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/README.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P27": 1,
+   "Q27": 1,
+   "R27": 1,
+   "U27": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 27\n2f6260b · Báo cáo 310 ca"
+   },
+   "C28": 4,
+   "D28": 4,
+   "F28": 1,
+   "G28": 4,
+   "N28": "4 file kết quả thực thi: README.md (tổng hợp, đối chiếu tiêu chí kết thúc, độ phủ 52/52 user story); 02-system-test-results.md test hệ thống 155/155; 03-ui-test-results.md test giao diện 48/48; 04-automated-suites.md pytest 87/87 và hợp đồng API frontend 20/20. Tổng 310/310 ca đạt (100%). Cả 4 file do Le Khanh Ngoc lập ở vòng 1; Thái Sơn cập nhật cả 4 ở vòng 2 (chạy lại toàn bộ sau khi sửa lỗi, 17 ca giao diện chạy tự động bằng Playwright).",
+   "O28": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/README.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P28": 4,
+   "Q28": 4,
+   "R28": 4,
+   "U28": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 28\n2f6260b · README, kết quả 02–04"
+   },
+   "C29": 3,
+   "D29": 3,
+   "G29": 1,
+   "I29": 2,
+   "N29": "01-bug-report.md: 3 lỗi mức Trung bình, đều đã sửa, kiểm lại đạt và đã đóng (merge PR #18). BUG-01 số lượt chờ đánh giá trên menu không cập nhật sau khi bàn giao (Le Khanh Ngoc phát hiện, Hoàng Huy sửa); BUG-02 giờ hẹn trong thông báo lệch 7 tiếng khi server chạy giờ UTC; BUG-03 hết phiên đăng nhập có lúc bị đưa về trang chủ, không báo hết phiên (BUG-02, BUG-03 do Thái Sơn phát hiện và sửa). Mỗi lỗi có bước tái hiện, nguyên nhân, cách sửa, bằng chứng trước/sau khi sửa. Kèm 6 ghi nhận OBS-01..06. Số đóng góp tính theo người phát hiện lỗi.",
+   "O29": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/01-bug-report.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P29": 3,
+   "Q29": 3,
+   "R29": 3,
+   "U29": {
+    "url": "https://drive.google.com/file/d/1m9_nvw_C8kreJM68oEHIUciuhtLb10KF/view",
+    "label": "D-BASE\n2f6260b · D04, D03, D08"
+   },
+   "C30": 39,
+   "D30": 39,
+   "G30": 20,
+   "I30": 19,
+   "N30": "39 file bằng chứng trong tests/report/evidence/: 34 ảnh chụp màn hình đặt tên theo mã ca (19 ảnh vòng 1, 15 ảnh vòng 2, có ảnh trước/sau khi sửa từng lỗi) và 5 nhật ký chạy: test hệ thống (1103 lời gọi API), pytest, test frontend, pytest BUG-02 trước/sau khi sửa, 5 lần chạy giao diện bằng Playwright. Kèm 7 file script để chạy lại ca giao diện (evidence/ui-scripts/, không tính vào số lượng).",
+   "O30": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/evidence",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P30": 39,
+   "Q30": 39,
+   "R30": 39,
+   "U30": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 30\n2f6260b · 34 ảnh và 5 log"
+   },
+   "C31": 1,
+   "D31": 1,
+   "G31": 1,
+   "N31": "05-regression-checklist.md: A bộ tự động bắt buộc (CI trên PR, pytest, test frontend, test hệ thống, dựng lại schema), B chọn nhóm chạy lại theo phần code đã sửa, C kiểm nhanh trước demo, D kiểm riêng từng lỗi đã sửa, E không được quên, F nhật ký các lần dùng. Lần 1 (Thái Sơn, 13–14/12/2026, PR #18): A, B, D, E đạt hết; C để dành cho buổi demo.",
+   "O31": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/05-regression-checklist.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P31": 1,
+   "Q31": 1,
+   "R31": 1,
+   "U31": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 31\n2f6260b · 05, ca tự động"
+   },
+   "C32": 54,
+   "D32": 54,
+   "N32": "9 mẫu thiết kế có thật trong code (backend FastAPI, frontend JS thuần, database PostgreSQL). Mỗi mẫu ghi rõ là gì, dùng ở đâu, làm gì, vì sao dùng và hạn chế trong một tài liệu chung. 5 mẫu của file mẫu chỉ là ví dụ: MVC được thay bằng Layered Architecture, Strategy được tính trong Template Method. Cột thành viên tính theo người viết đoạn code đó lần đầu trong git.",
+   "O32": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md",
+    "label": "GitHub O27"
+   },
+   "Q32": 2,
+   "R32": 2,
+   "U32": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 32\n2f6260b · Repository, Dependency Injection"
+   },
+   "C33": 3,
+   "D33": 3,
+   "I33": 2,
+   "K33": 1,
+   "N33": "get_settings() có @lru_cache đọc tệp cấu hình một lần; _pool là một pool kết nối dùng chung cho cả backend (tối đa 5, đồng thời là mẫu Object Pool); pollTimer giữ đúng một bộ hẹn giờ hỏi thông báo mỗi 30 giây. Vì sao dùng: Supabase gói miễn phí giới hạn số kết nối và mở kết nối mới chậm; header vẽ lại nhiều lần không làm tăng số lần gọi API.",
+   "O33": {
+    "url": "https://drive.google.com/file/d/1C1IiGQUlYj78OfUwYOe19hLp__B1nqGP/view",
+    "label": "Ô O32, xem cả hai URL"
+   },
+   "P33": 3,
+   "Q33": 3,
+   "R33": 3,
+   "U33": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 33\n2f6260b · Ba trường hợp dùng chung"
+   },
+   "C37": 5,
+   "D37": 5,
+   "G37": 2,
+   "H37": 1,
+   "J37": 1,
+   "K37": 1,
+   "N37": "notify() báo cho người liên quan ở 10 loại sự kiện, chuông trên header hỏi số chưa đọc mỗi 30 giây; trigger update_updated_at_column tự ghi giờ sửa khi UPDATE; callback onDone, onLoaded, onSaved báo cho trang khi hộp thoại, danh sách, form xong việc. Vì sao dùng: bên phát không phụ thuộc bên nghe; thông báo ghi cùng transaction nên không có thông báo ma. Hạn chế: chưa có event bus, frontend hỏi lại mỗi 30 giây chứ chưa dùng WebSocket.",
+   "O37": {
+    "url": "https://drive.google.com/file/d/1C1IiGQUlYj78OfUwYOe19hLp__B1nqGP/view",
+    "label": "Ô O35, xem cả hai URL"
+   },
+   "Q37": 1,
+   "R37": 1,
+   "U37": {
+    "url": "https://drive.google.com/file/d/1xUDti8CuBrgqlmTwbwRYdXbLXykiaC0M/view",
+    "label": "B-D04-rated\n2f6260b · D04, số chờ đánh giá"
+   },
+   "C38": 6,
+   "D38": 5,
+   "F38": 1,
+   "N38": "Hồ sơ Increment cuối trong docs/increment/: 6 tài liệu theo 6 mục con + CI GitHub Actions. Số liệu kiểm tra trên main tại 1a967d3 (78/78 test backend, 20/20 kiểm tra frontend đạt). Chưa có link chạy công khai.",
+   "O38": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/README.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P38": 5,
+   "Q38": 6,
+   "R38": 5,
+   "U38": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 38\n2f6260b · Mục 38–43 của nhóm"
+   },
+   "C39": 1,
+   "D39": 1,
+   "F39": 1,
+   "N39": "Ma trận 52 US (Sprint 1: 9, Sprint 2: 22, Sprint 3: 21) → API → hàm backend → trang frontend → test tự động. 44/52 US có test tự động; 8 US thông báo (US11.1–11.8) chưa có test riêng.",
+   "O39": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P39": 1,
+   "Q39": 52,
+   "R39": 52,
+   "U39": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 39\n2f6260b · 52 mã US"
+   },
+   "C40": 1,
+   "D40": 1,
+   "F40": 1,
+   "N40": "Dựng hệ thống từ đầu: database Supabase/PostgreSQL (init.sql hoặc migration Sprint 2–3), backend/tệp cấu hình, start.sh / start.bat, seed_demo, kiểm tra sau triển khai, xử lý lỗi thường gặp, các bước đưa lên Internet.",
+   "O40": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/deployment-guide.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P40": 1,
+   "Q40": 1,
+   "R40": 1,
+   "U40": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 40\n2f6260b · Dựng máy cục bộ"
+   },
+   "C41": 1,
+   "D41": 1,
+   "F41": 1,
+   "N41": "Frontend HTML/CSS/JS thuần + backend FastAPI (44 API) + PostgreSQL. Không có bước biên dịch; build = cài requirements.txt rồi chạy test: 78/78 test backend, 20/20 kiểm tra frontend đạt. CI GitHub Actions chạy cả hai bộ test mỗi lần push và pull request.",
+   "O41": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/source-and-build.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P41": 1,
+   "Q41": 1,
+   "R41": 1,
+   "U41": {
+    "url": "https://drive.google.com/file/d/1m9_nvw_C8kreJM68oEHIUciuhtLb10KF/view",
+    "label": "D-BASE\n2f6260b · Web, D01–D05"
+   },
+   "C42": 1,
+   "D42": 1,
+   "F42": 1,
+   "N42": "Chạy trên máy: frontend cổng 5500, backend cổng 3000, database Supabase (SSL, cổng 5432); test chạy trên schema tạm pytest_…; CI chạy trên PostgreSQL 16 tạm của GitHub. Chưa có môi trường công khai.",
+   "O42": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/deploy-environment.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P42": 1,
+   "Q42": 1,
+   "R42": 1,
+   "U42": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 42\n2f6260b · API và tệp tĩnh"
+   },
+   "C43": 1,
+   "D43": 1,
+   "F43": 1,
+   "N43": "Bảy bảng trong init.sql và migration. Nhóm mô tả bốn tài khoản mẫu. Đã lược thông tin đăng nhập.",
+   "O43": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/database-and-accounts.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P43": 1,
+   "Q43": 1,
+   "R43": 1,
+   "U43": {
+    "url": "https://drive.google.com/file/d/1m9_nvw_C8kreJM68oEHIUciuhtLb10KF/view",
+    "label": "D-BASE\n2f6260b · D01–D08"
+   },
+   "C44": 1,
+   "D44": 0,
+   "N44": "Nhóm chưa cung cấp địa chỉ chạy công khai. demo.md mô tả hai dịch vụ cục bộ. Đã lược thông tin đăng nhập.",
+   "O44": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/demo.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P44": 0,
+   "Q44": 1,
+   "R44": 0,
+   "U44": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 44\n27/12/2026 · Nguồn 43, chỉ có demo cục bộ"
+   },
+   "C45": 52,
+   "D45": 52,
+   "P45": 52,
+   "Q45": 5,
+   "R45": 3,
+   "U45": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 45\n2f6260b · US9.2, 10.3, 10.4, 11.4, 11.6"
+   },
+   "C46": 9,
+   "D46": 9,
+   "F46": 3,
+   "N46": "9 US (US01–US09): tài khoản và bài đăng.",
+   "O46": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P46": 9,
+   "U46": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 46\n2f6260b · Sprint 1, chỉ đếm"
+   },
+   "C47": 22,
+   "D47": 22,
+   "N47": "22 US: F6 hồ sơ, F7 tìm kiếm, F8 yêu cầu nhận đồ, F9 xét duyệt, F10 bàn giao.",
+   "O47": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P47": 22,
+   "Q47": 3,
+   "R47": 3,
+   "U47": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 47\n2f6260b · PB42, PB48, PB49"
+   },
+   "C48": 105,
+   "D48": 104,
+   "C49": 44,
+   "D49": 44,
+   "F49": 12,
+   "G49": 5,
+   "I49": 23,
+   "K49": 4,
+   "N49": "44 API trong 9 router, cộng /api/health. Đặc tả ở apispec.md; thử API ở /docs.",
+   "O49": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/apispec.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P49": 44,
+   "U49": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 49\n2f6260b · 44 API nghiệp vụ"
+   },
+   "C50": 14,
+   "D50": 14,
+   "F50": 7,
+   "G50": 1,
+   "J50": 6,
+   "N50": "index.html và 13 trang trong frontend/pages/.",
+   "O50": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/frontend/index.html",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P50": 14,
+   "U50": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 50\n2f6260b · 14 trang HTML"
+   },
+   "C51": 7,
+   "D51": 7,
+   "H51": 3,
+   "I51": 2,
+   "K51": 1,
+   "N51": "7 bảng PostgreSQL: users, categories, posts, receive_requests, handovers, notifications, reviews. Dựng bằng database/init.sql hoặc 3 file migration.",
+   "O51": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/database/schema.sql",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P51": 7,
+   "Q51": 7,
+   "R51": 7,
+   "U51": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 51\n2f6260b · 7 bảng, 56 ràng buộc"
+   },
+   "C52": 27,
+   "D52": 27,
+   "F52": 8,
+   "G52": 12,
+   "H52": 2,
+   "I52": 3,
+   "J52": 2,
+   "N52": "27 file .md: README, apispec.md, tài liệu trong docs/ (API, thiết kế dữ liệu, Increment cuối) và tests/ (kế hoạch, test case, báo cáo).",
+   "O52": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/README.md",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P52": 29,
+   "U52": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 52\n2f6260b · 29 tệp Markdown"
+   },
+   "C53": 11,
+   "D53": 11,
+   "F53": 1,
+   "G53": 5,
+   "I53": 4,
+   "J53": 1,
+   "N53": "6 file pytest (backend/tests/), 1 file test frontend (api-contract.test.mjs), 4 file test case hệ thống (tests/system/cases_*.py).",
+   "O53": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/backend/tests",
+    "label": "GitHub tại mốc chạy"
+   },
+   "P53": 13,
+   "U53": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 53\n2f6260b · 13 tệp kiểm thử"
+   },
+   "C54": 1,
+   "D54": 1,
+   "I54": 1,
+   "M54": 1,
+   "O54": {
+    "url": "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0",
+    "label": "Kho có slide PDF"
+   },
+   "P54": 1,
+   "Q54": 1,
+   "R54": 1,
+   "U54": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 54\n2f6260b · PDF 13 trang, PR #19"
+   },
+   "C55": 1,
+   "D55": 1,
+   "H55": 1,
+   "O55": {
+    "url": "https://drive.google.com/drive/folders/1l1Px6rEYsGlx0Ly0G81ZWSu6H4tLPvh1?usp=sharing",
+    "label": "Drive O55"
+   },
+   "P55": 1,
+   "Q55": 4,
+   "R55": 4,
+   "U55": {
+    "url": "https://drive.google.com/file/d/1TWFpNWtrzM0t7QCy7NfhZ-NiOjp_LUJm/view",
+    "label": "Phụ lục DR, dòng RR 55\n27/12/2026 · 4 MP4, 12 khung mỗi tệp"
+   }
+  }
+ },
+ "checks": {
+  "U": [
+   {
+    "r": 7,
+    "id": "202416568-UR04-B03-01",
+    "sub": "UR04-B03",
+    "task": "UR04",
+    "record": 23,
+    "cases": [
+     "U05",
+     "U47"
+    ]
+   },
+   {
+    "r": 8,
+    "id": "202416568-UR04-B02-02",
+    "sub": "UR04-B02",
+    "task": "UR04",
+    "record": 22,
+    "cases": [
+     "U08",
+     "U44"
+    ]
+   },
+   {
+    "r": 9,
+    "id": "202416568-UR04-B02-03",
+    "sub": "UR04-B02",
+    "task": "UR04",
+    "record": 22,
+    "cases": [
+     "U09",
+     "U45"
+    ]
+   },
+   {
+    "r": 10,
+    "id": "202416568-UR02-B01-04",
+    "sub": "UR02-B01",
+    "task": "UR02",
+    "record": 12,
+    "cases": [
+     "U15",
+     "U46"
+    ]
+   },
+   {
+    "r": 11,
+    "id": "202416568-UR05-B01-05",
+    "sub": "UR05-B01",
+    "task": "UR05",
+    "record": 25,
+    "cases": [
+     "U17",
+     "U43"
+    ]
+   },
+   {
+    "r": 12,
+    "id": "202416568-UR03-B03-06",
+    "sub": "UR03-B03",
+    "task": "UR03",
+    "record": 18,
+    "cases": [
+     "U30",
+     "U31"
+    ]
+   },
+   {
+    "r": 13,
+    "id": "202416568-UR05-B02-07",
+    "sub": "UR05-B02",
+    "task": "UR05",
+    "record": 26,
+    "cases": [
+     "U41",
+     "U49"
+    ]
+   },
+   {
+    "r": 14,
+    "id": "202416568-UR05-B02-08",
+    "sub": "UR05-B02",
+    "task": "UR05",
+    "record": 26,
+    "cases": [
+     "U57"
+    ]
+   }
+  ],
+  "D": [
+   {
+    "r": 7,
+    "id": "202416568-DR07-01-01",
+    "sub": "DR07-01",
+    "task": "DR07",
+    "record": 19,
+    "cases": [
+     "D10",
+     "D11"
+    ]
+   },
+   {
+    "r": 8,
+    "id": "202416568-DR03-01-02",
+    "sub": "DR03-01",
+    "task": "DR03",
+    "record": 11,
+    "cases": [
+     "D12"
+    ]
+   }
+  ]
+ },
+ "allLinks": {
+  "U": [
+   {
+    "row": 7,
+    "src": null,
+    "links": [
+     [
+      "Git",
+      "https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/product-vision.md"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 8,
+    "src": 2,
+    "links": [
+     [
+      "N2",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/docs/specs"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 9,
+    "src": 3,
+    "links": [
+     [
+      "N3",
+      "https://husteduvn.sharepoint.com/:x:/r/sites/20261-IT3180-172880-NhpmnCNPM/_layouts/15/doc2.aspx?sourcedoc=%7B12819F4B-BD60-4492-B525-F0EB619C4412%7D&file=Nh%C3%B3m%2015.xlsx&action=default&mobileredirect=true&wdOrigin=TEAMS-ASSIGN-CLIENT.ASSIGN-STUD-VIEW.STUD"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 10,
+    "src": 4,
+    "links": [
+     [
+      "N4",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/docs/specs"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 11,
+    "src": 5,
+    "links": [
+     [
+      "N5",
+      "https://github.com/love2206nm/IT3180_Project/blob/main/docs/prototype-wireframe.html"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 12,
+    "src": 6,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 13,
+    "src": 7,
+    "links": [
+     [
+      "N7",
+      "https://github.com/love2206nm/IT3180_Project/blob/main/docs/system/use_cases.md"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 14,
+    "src": 8,
+    "links": [
+     [
+      "N8",
+      "https://www.plantuml.com/plantuml/uml/bLLFRzn45B_xKpoLItAYY2XKv42TNJiDIJRfngdWj79jnnwjFLwyupGh50dK0mU4H2KkAAh8ia8LHH658Y5sXJXCrEzXFWblx9djnDukpINApipxy_lpdkyEcPknF8aDHbWSWEanSaBO2Dh43JCtWN-_-0uUyDzf25TFYjbJ0gV5x19Y_ZV-VZMc4F4Bl6i7CJa9iX7SonyQnh1FwC0LqSF8zTD715ySk_4mq6vSLUXp0s3JzVfXbkRKRwLnci4xzXtRj5lY9ity89EdwsiVhDtPD40qbwJKRuHPjhrksze3FVhsxVNrbiXvA23Bm_VMpVVNJ3oqg5-lOgUKTTm4ISc86njd24n46WOYGBP8Ik5M9-8_KZWX_3a5bXNJSGBlWjdUs-xSAf5zk8Lq4HZnvpbunVHP3WmVfOgyj9Z-wG591cd6ghCD32B7iD89Nxqe-VRvNqYVnr_2P_cec7r9zGmVhGAB0WehBVvo5IEneAFbJuhPENbJbQhErRVu4mz5jOa7OJ7z5V68E8KdvbElgjciXlLsecBs0waUL24qn6TyJC1qUlUEDgjQ0SeFApiH_uE6RnFRwbgcOxKtrDFxEV-PGS8dsDpqaag0_OX81w8xf_ye3UPHMtXF8n4Wcu4JVW5kxXC6SHhArgXFZerwYvBCsI_WOPTFT0shi25B1uQAbgeXCRhM6FXiX3q9Si-zijlJl9Z-n20aRhf0l5OaD7vCwsIOdPQrkrlH8M694VHJMQA9IhQt21HA_iAL169W2hvB8nZoiHULM9_Y7K6dvJ0eaMyeb6847aKa3fHjl0WpbLY02HamNjGHMUMTfm15ATuZOZASuxt160bgi9TlfEvIJELiszn6RdgcurXx1uxaQ8TWtGIpQL3XC2A3GP219uPALghFWluEQqu641UphnPwVujNirDIaQeeaN2Pclj7Ji_Ux_RQrkxs0wlxgUxMceeD-HgkR4er5r_tzfbndN3PwfnT1yD_yo0Y29MMYbPpzPgShRhA2ndv15sa9kvWlrsIYTlaQwI0NsuiUZN4lg65Jxs8NsBkq_8EXpbNpE9CuVt_iIhPjDetfbER9cdbSaGVOdOoJ-PSFQPXrMoCioqv4l32PXbb9pv133YWUXoJihdAlVsed3psMjGciyk0TotdgDlf7LYTzdPdIpRGGBeyHtE2TFFeDiB_v0fGkGs1rT7JAHinF1FKNjHwbFXklWZgvgcjbwhlvJmfVpJTWTYGCobROwUjQXk-T6if9Yrctm_gS9ODslm3FOWGeqnG9SnBOtZkt787rHDqaBWOfdpC0B-NDLZNT3-hbx-Fdvi95VPUIAUsAQilQ09Cx9Dg2vu6oRK-TNCVObFgRHzTUzwaeJdhCfcQPic73WVlElPsTyzgBpUolWErj78WrJo_iKhN-jXgELYauVIpnT_CweTKdKa56_98P39TzTSeT_5T_94dyNy0"
+     ],
+     [
+      "O8",
+      "https://drive.google.com/drive/folders/1c5qk9Js6V52wkw8dEDt9VGSt9ON2pNhC"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 15,
+    "src": 9,
+    "links": [
+     [
+      "N9",
+      "https://www.plantuml.com/plantuml/svg/hLbVSzis37_tdRy3pqzgqsJT7dsxNbLPRhmbZizsibjVShH4srmaqIEfP5xNxpvG52LIVvoasqj24J-080028FrHICnbdYPeGXBwIFZnCjzCM8ff5YHOY0d5EuxJuK1IcH0RXCwHng42Y2faGhOIIOOutUqbYYadaQGi6mx40yqE633eWAC7l2ChUGIPYewpNK9iHAHa-b9okiabcKKiMz6_2Ne_7EnfJ1193_A8Kf9k21V3mN1GIaIZKgSm0uKf4IFqTJX0MXow5OJhRmJQqtYC12oGxT0_ACkLg6AG90QnppUpPq4v2CrmIWpEp1zWnIV6uqiizatQ5lZd7Jm4T4zQWlOi0-H2_PiN6XWAPmaGrAwMJ9bFpu97PIxq_AeO6meOGLwn7SryEKOJB8cpbJD4XG-kUYJUcp7QC129ivgqsjF3WV0EMhG7zn482IyZJvVAPe1vP3GsWFmGms8BphOq8PxP_3kzimOs9bZf07YlGUcRJrZqOCzzK_5WNAu2zHKUZrZSSagNSt4SSo94orMSFT8iQi5ZghuZsPn_mjnLgTQaxVK6mBWPTcXx-QGN-qpORtJjkbcsPHw5FtrcDddX2sZxtq_OQxtn7UQDYOWuFQZ4r8auGocMqPu8NtlQCskyAwIwfdLCSSFZrsKPoI5t0JqeThkslYexv9oJJ5w-91s12dINaRWyhiyp29A1mbtPI5CMlUb7q_tkem1PdQYGw19iQFsY3Q8INWvgZwSa4-0y82rqwfzKKrRu-2dBCuYBQrZXMEcjJ0FgJ0bfK0xu24BafwEIMWuRj5Lvx1RsPyDH1bE4Wek8ouC2fKtLC02v8P_Yl_f86PD4z0HhX3C87DY-2kWryw2exqYfHrSodz8C9uhSbIKu-JE7gYs2cqa7DSNymUSSTX7xAYIzVKV6rr6uPgPe21ED3PmILkOE4dlWi80b2VG3f0c4W81QEeNog9Oj3EHjuIldP4cmO5c7u2MHESyM4ALWCAyN00itQ63DY2GUxnAi4-AoZCyYCKBMFuY-p6Z509JUr-G5fZXFPCSNTIUGrzaf8GTE7YdBHKV8DYH1RJyHruul-aeQPsmxI-6itlAa1mF57Eka730m08Gf17rJ4pW8FUmH-4og2D7zJSiR4D8h8g6JLMVtDSuG5LVGKPHEbp7HcuhhKv-1LLwGh2MJE0bwybf1B7mZ0arkw56wpp62wyR-76DC4FVsZjP1Q-MRW6LRobDzr9hjewPvbH5QH_yFo0Wr-Hrg7Sn-7q-8XCZyFu-TdQGi1u0AtvoBo1rESe9kDafvznfYb_XQiqU5TmDBMGx4q28pahRbTYGZlCpXxRxX344UnudmcDmJVg9ZiNlCbwbZ6lU6Ff9TO_40lKV1fBHosL-eJrdhQrr02Y6lwkvw6iBk_bmPKaw1tVHwtwjugnEfj_14r6tuCrnjcwSo8TbExeFM_1EDkwRtXQ3clAfPIPGd40ntBCbJehR_MxMcsf4BXnr_eac2DmdfWpbRA-AytWvEknACRd-YOzDyS5kgR6Tbh3CayetgVcKtbOelXBEEZD7l3aNTCWwz-zryulhHpH5MSVbQNu_XpI1NsRtX8PRjEWXdHPYfLW4QBgEB2pWPDz-wtYqWKIgPKY1F7Wz4l2ap1m71rKtVgEnFhcTpFRoy_NH_xS_zp-6odbYj_UbKVwukPuk5ffM6g2IMrTx83DQpkr2FPtFxw-ec-3MSD2LKry_d1DXCTfTHiWNBq5zhyI1ZVG_ww_7DxVf-UhEyduHN86dvkvujlmp3r9zTXPDxVxqEhnThFRSCrxVB-VqYd4zcyy_sdE4A_7aGNbsrDrKr_qQx5GWnbbs6GQZMxc5ojtKxN_YpShbwj0odjo2mjMv7PJQ2d6q4D_FfR7aTLk9-2ODr9QwGMBnrZTvVNBmTeVFp3yNmnr7n7ZBM_Sfme3v6CFdp-Rc1EXTv5wW5M5XzqnqxrrDhuMvmwtuw76ZIg0DVzyrZKvTFAcFZzxOwps3BBhdJ8cxBU59k4ohgFVPOfSbHDJd3WKjIAxtjuIjxd35SBjL0z5YqcwSoQwdZnSK7wqNHcJAjeZAIchDUdlI2QjAv6zJJrdMwDMdGxeuLeBDJBRLIrh0xbx5-CjFg6LE11JenMWU5SfgniVCOOyDSATRBI3_8UUMmOQQ_6JUVEHnPhLvYRBrwsCZHJwEoF1UjFVgXUk10Ms8MhgFTCerT1SVLrQlf2CLWvBltZmQoZ2aRRpVBodFgVW5bK4gM8hOjeaebhUAr_WZcI0eDbFu2OQv-6u0BAbWRsD7cY6OJjAKaYOlx2bHBgAiereKp1OSb26Sny0YMF6e6u6VmAC8u_1HmCHo0suehpd3m4ORmgyTmy2y0"
+     ],
+     [
+      "O9",
+      "https://www.plantuml.com/plantuml/uml/bLLFRzn45B_xKpoLItAYY2XKv42TNJiDIJRfngdWj79jnnwjFLwyupGh50dK0mU4H2KkAAh8ia8LHH658Y5sXJXCrEzXFWblx9djnDukpINApipxy_lpdkyEcPknF8aDHbWSWEanSaBO2Dh43JCtWN-_-0uUyDzf25TFYjbJ0gV5x19Y_ZV-VZMc4F4Bl6i7CJa9iX7SonyQnh1FwC0LqSF8zTD715ySk_4mq6vSLUXp0s3JzVfXbkRKRwLnci4xzXtRj5lY9ity89EdwsiVhDtPD40qbwJKRuHPjhrksze3FVhsxVNrbiXvA23Bm_VMpVVNJ3oqg5-lOgUKTTm4ISc86njd24n46WOYGBP8Ik5M9-8_KZWX_3a5bXNJSGBlWjdUs-xSAf5zk8Lq4HZnvpbunVHP3WmVfOgyj9Z-wG591cd6ghCD32B7iD89Nxqe-VRvNqYVnr_2P_cec7r9zGmVhGAB0WehBVvo5IEneAFbJuhPENbJbQhErRVu4mz5jOa7OJ7z5V68E8KdvbElgjciXlLsecBs0waUL24qn6TyJC1qUlUEDgjQ0SeFApiH_uE6RnFRwbgcOxKtrDFxEV-PGS8dsDpqaag0_OX81w8xf_ye3UPHMtXF8n4Wcu4JVW5kxXC6SHhArgXFZerwYvBCsI_WOPTFT0shi25B1uQAbgeXCRhM6FXiX3q9Si-zijlJl9Z-n20aRhf0l5OaD7vCwsIOdPQrkrlH8M694VHJMQA9IhQt21HA_iAL169W2hvB8nZoiHULM9_Y7K6dvJ0eaMyeb6847aKa3fHjl0WpbLY02HamNjGHMUMTfm15ATuZOZASuxt160bgi9TlfEvIJELiszn6RdgcurXx1uxaQ8TWtGIpQL3XC2A3GP219uPALghFWluEQqu641UphnPwVujNirDIaQeeaN2Pclj7Ji_Ux_RQrkxs0wlxgUxMceeD-HgkR4er5r_tzfbndN3PwfnT1yD_yo0Y29MMYbPpzPgShRhA2ndv15sa9kvWlrsIYTlaQwI0NsuiUZN4lg65Jxs8NsBkq_8EXpbNpE9CuVt_iIhPjDetfbER9cdbSaGVOdOoJ-PSFQPXrMoCioqv4l32PXbb9pv133YWUXoJihdAlVsed3psMjGciyk0TotdgDlf7LYTzdPdIpRGGBeyHtE2TFFeDiB_v0fGkGs1rT7JAHinF1FKNjHwbFXklWZgvgcjbwhlvJmfVpJTWTYGCobROwUjQXk-T6if9Yrctm_gS9ODslm3FOWGeqnG9SnBOtZkt787rHDqaBWOfdpC0B-NDLZNT3-hbx-Fdvi95VPUIAUsAQilQ09Cx9Dg2vu6oRK-TNCVObFgRHzTUzwaeJdhCfcQPic73WVlElPsTyzgBpUolWErj78WrJo_iKhN-jXgELYauVIpnT_CweTKdKa56_98P39TzTSeT_5T_94dyNy0"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1,
+     null
+    ]
+   },
+   {
+    "row": 16,
+    "src": 10,
+    "links": [
+     [
+      "N10",
+      "https://github.com/love2206nm/IT3180_Project/commit/05b801b14151fb530a53aa64e2e2037e2dee72ea"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 17,
+    "src": 11,
+    "links": [
+     [
+      "N11",
+      "https://github.com/love2206nm/IT3180_Project/commit/1c12f1734fca397d3f6dfc7d66821c8ab3b48128"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 18,
+    "src": 12,
+    "links": [
+     [
+      "N12",
+      "https://github.com/love2206nm/IT3180_Project/commit/6282f6fb7250ad6c0beb1657ab65e02fecfb82d3"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 19,
+    "src": 13,
+    "links": [
+     [
+      "N13",
+      "https://github.com/love2206nm/IT3180_Project/commit/1c12f1734fca397d3f6dfc7d66821c8ab3b48128"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 20,
+    "src": 14,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 21,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 22,
+    "src": 15,
+    "links": [
+     [
+      "N15",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 23,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 24,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 25,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 26,
+    "src": 19,
+    "links": [
+     [
+      "N19",
+      "https://github.com/love2206nm/IT3180_Project/commit/806afb5b19d2d48f7304d545682fc0915d2b807d"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 27,
+    "src": 20,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 28,
+    "src": 21,
+    "links": [
+     [
+      "N21",
+      "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125"
+     ],
+     [
+      "O21",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/.github/workflows"
+     ],
+     [
+      "P21",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/domain"
+     ],
+     [
+      "Q21",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/application"
+     ],
+     [
+      "R21",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/infrastructure"
+     ],
+     [
+      "S21",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/presentation"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 29,
+    "src": 22,
+    "links": [
+     [
+      "N22",
+      "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 30,
+    "src": 23,
+    "links": [
+     [
+      "N23",
+      "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125"
+     ],
+     [
+      "O23",
+      "https://it3180-project.onrender.com/api/health"
+     ],
+     [
+      "P23",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/domain"
+     ],
+     [
+      "Q23",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/application"
+     ],
+     [
+      "R23",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/infrastructure"
+     ],
+     [
+      "S23",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/presentation"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 31,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 32,
+    "src": 24,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 33,
+    "src": 25,
+    "links": [
+     [
+      "N25",
+      "https://github.com/love2206nm/IT3180_Project/commit/b61f27a5e3877b73d9ad3764438cc98619342324"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 34,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 35,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 36,
+    "src": 27,
+    "links": [
+     [
+      "N27",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/domain/services"
+     ],
+     [
+      "O27",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/application/use-cases/orders"
+     ],
+     [
+      "P27",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/domain"
+     ],
+     [
+      "Q27",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/application"
+     ],
+     [
+      "R27",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/domain/constants"
+     ],
+     [
+      "S27",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/docs/architecture"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 37,
+    "src": 28,
+    "links": [
+     [
+      "N28",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/observers"
+     ],
+     [
+      "O28",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/observers"
+     ],
+     [
+      "P28",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/actions"
+     ],
+     [
+      "Q28",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/actions"
+     ],
+     [
+      "R28",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/constants"
+     ],
+     [
+      "S28",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/tests/presentation"
+     ],
+     [
+      "T28",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/docs/architecture"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 38,
+    "src": 29,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 39,
+    "src": 30,
+    "links": [
+     [
+      "N30",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 40,
+    "src": 31,
+    "links": [
+     [
+      "N31",
+      "https://github.com/love2206nm/IT3180_Project/commit/67565aaa55274deea8ccef86687abccab75d53f0"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     null,
+     1,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 41,
+    "src": 32,
+    "links": [
+     [
+      "N32",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     1,
+     null,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 42,
+    "src": 33,
+    "links": [
+     [
+      "N33",
+      "https://github.com/love2206nm/IT3180_Project/commit/67565aaa55274deea8ccef86687abccab75d53f0"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     null,
+     1,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 43,
+    "src": 34,
+    "links": [
+     [
+      "N34",
+      "https://github.com/love2206nm/IT3180_Project/commit/dd137f5f6d4335d1d500b2021105af2dfd8624e4"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     null,
+     null,
+     null,
+     1,
+     null
+    ]
+   },
+   {
+    "row": 44,
+    "src": 35,
+    "links": [
+     [
+      "N35",
+      "https://github.com/love2206nm/IT3180_Project/blob/main/README.md"
+     ],
+     [
+      "O35",
+      "https://it3180-project.onrender.com/"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 45,
+    "src": 36,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 46,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 47,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 48,
+    "src": 44,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 49,
+    "src": 45,
+    "links": [
+     [
+      "N45",
+      "https://github.com/love2206nm/IT3180_Project/commit/dd137f5f6d4335d1d500b2021105af2dfd8624e4"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     null,
+     null,
+     null,
+     1,
+     null
+    ]
+   },
+   {
+    "row": 50,
+    "src": 46,
+    "links": [
+     [
+      "N46",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     1,
+     null,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": 51,
+    "src": 47,
+    "links": [
+     [
+      "N47",
+      "https://github.com/love2206nm/IT3180_Project/commit/6282f6fb7250ad6c0beb1657ab65e02fecfb82d3"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 52,
+    "src": 48,
+    "links": [
+     [
+      "N48",
+      "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 53,
+    "src": 49,
+    "links": [
+     [
+      "N49",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 54,
+    "src": 50,
+    "links": [
+     [
+      "N50",
+      "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 55,
+    "src": 51,
+    "links": [
+     [
+      "N51",
+      "https://drive.google.com/file/d/15QyKedVqdLAZiwbtxgarkjwiL62JewRI/view?usp=sharing"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 16,
+    "links": [
+     [
+      "N16",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": null,
+    "src": 17,
+    "links": [
+     [
+      "N17",
+      "https://github.com/love2206nm/IT3180_Project/commit/c3669a3084ed9f3b590546d4dccd03ee6223a362"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 18,
+    "links": [
+     [
+      "N18",
+      "https://github.com/love2206nm/IT3180_Project/commit/806afb5b19d2d48f7304d545682fc0915d2b807d"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 26,
+    "links": [
+     [
+      "N26",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/domain/interface/repositories"
+     ],
+     [
+      "O26",
+      "https://github.com/love2206nm/IT3180_Project/tree/main/src/infrastructure/database/repositories"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 37,
+    "links": [
+     [
+      "N37",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     1,
+     null,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "row": null,
+    "src": 38,
+    "links": [
+     [
+      "N38",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     1,
+     null,
+     null,
+     1,
+     1
+    ]
+   },
+   {
+    "row": null,
+    "src": 39,
+    "links": [
+     [
+      "N39",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     1,
+     null,
+     null,
+     1,
+     1
+    ]
+   },
+   {
+    "row": null,
+    "src": 40,
+    "links": [
+     [
+      "N40",
+      "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": null,
+    "src": 41,
+    "links": [
+     [
+      "N41",
+      "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": null,
+    "src": 42,
+    "links": [
+     [
+      "N42",
+      "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     1,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": null,
+    "src": 43,
+    "links": [
+     [
+      "N43",
+      "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     1,
+     1,
+     null,
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "D": [
+   {
+    "row": 7,
+    "src": 2,
+    "links": [
+     [
+      "O2",
+      "https://docs.google.com/document/d/1XSuAznfPJUfdfYmYs39lQhrEvuxPIY0oW3ZP2LHQGwQ/edit?usp=sharing"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 8,
+    "src": 3,
+    "links": [
+     [
+      "O3",
+      "https://docs.google.com/spreadsheets/d/1om9H5-n4ej3u9YbRDGf1C-hcABfVa9bC/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 9,
+    "src": 4,
+    "links": [
+     [
+      "O4",
+      "https://docs.google.com/spreadsheets/d/1iioK575WmnmX-50lwyDLJyjeDtftz6Ya/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     3,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 10,
+    "src": 5,
+    "links": [
+     [
+      "O5",
+      "https://docs.google.com/document/d/1t_YVwbHfHuaf9hwXUjZ0N-Is505V5H1A1_HzmA3Pjbo/edit?usp=sharing"
+     ]
+    ],
+    "names": [
+     10,
+     9,
+     8,
+     7,
+     10,
+     8,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 11,
+    "src": 6,
+    "links": [
+     [
+      "O6",
+      "https://docs.google.com/document/d/1gFlsWMSXqJJSj3JOpnHW78OSikk8OksU/edit?usp=drivesdk&ouid=106617631821153232702&rtpof=true&sd=true"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     10,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 12,
+    "src": 7,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 13,
+    "src": 8,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/01-use-case-diagram.drawio"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 14,
+    "src": 9,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/02-activity-diagram.drawio"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 15,
+    "src": 10,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/03-class-diagram.drawio"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 16,
+    "src": 11,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/04-sequence-diagram.drawio"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     3,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 17,
+    "src": 12,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/05-component-diagram.drawio"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 18,
+    "src": 13,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/06-deployment-diagram.drawio"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 19,
+    "src": 14,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/database_ERD/07-database-erd.drawio"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 20,
+    "src": 15,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 21,
+    "src": 16,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/README.md"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 22,
+    "src": 17,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/02-system-test-cases.md"
+     ]
+    ],
+    "names": [
+     null,
+     150,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 23,
+    "src": 18,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/01-ui-test-cases.md"
+     ]
+    ],
+    "names": [
+     null,
+     47,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 24,
+    "src": 19,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/03-integration-test-cases.md"
+     ]
+    ],
+    "names": [
+     17,
+     19,
+     null,
+     50,
+     20,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 25,
+    "src": 20,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/02-system-test-cases.md"
+     ]
+    ],
+    "names": [
+     1,
+     4,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 26,
+    "src": 21,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/data/README.md"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 27,
+    "src": 22,
+    "links": [
+     [
+      "O22",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/README.md"
+     ],
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/README.md"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 28,
+    "src": 23,
+    "links": [
+     [
+      "O23",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/README.md"
+     ],
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/README.md"
+     ]
+    ],
+    "names": [
+     1,
+     4,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 29,
+    "src": 24,
+    "links": [
+     [
+      "O24",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/01-bug-report.md"
+     ],
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/01-bug-report.md"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     2,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 30,
+    "src": 25,
+    "links": [
+     [
+      "O25",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/main/tests/report/evidence"
+     ],
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/evidence"
+     ]
+    ],
+    "names": [
+     null,
+     20,
+     null,
+     19,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 31,
+    "src": 26,
+    "links": [
+     [
+      "O26",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/05-regression-checklist.md"
+     ],
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/05-regression-checklist.md"
+     ]
+    ],
+    "names": [
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 32,
+    "src": 27,
+    "links": [
+     [
+      "O27",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 33,
+    "src": 32,
+    "links": [
+     [
+      "O32",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O32 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#5-singleton"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     2,
+     null,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 34,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 35,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 36,
+    "src": null,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 37,
+    "src": 35,
+    "links": [
+     [
+      "O35",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O35 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#8-observer"
+     ]
+    ],
+    "names": [
+     null,
+     2,
+     1,
+     null,
+     1,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 38,
+    "src": 37,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/README.md"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 39,
+    "src": 38,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 40,
+    "src": 39,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/deployment-guide.md"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 41,
+    "src": 40,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/source-and-build.md"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 42,
+    "src": 41,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/deploy-environment.md"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 43,
+    "src": 42,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/database-and-accounts.md"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 44,
+    "src": 43,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/demo.md"
+     ],
+     [
+      "Kho",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 45,
+    "src": 44,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 46,
+    "src": 45,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+     ]
+    ],
+    "names": [
+     3,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 47,
+    "src": 46,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 48,
+    "src": 48,
+    "links": [],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 49,
+    "src": 49,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/apispec.md"
+     ]
+    ],
+    "names": [
+     12,
+     5,
+     null,
+     23,
+     null,
+     4,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 50,
+    "src": 50,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/frontend/index.html"
+     ]
+    ],
+    "names": [
+     7,
+     1,
+     null,
+     null,
+     6,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 51,
+    "src": 51,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/database/schema.sql"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     3,
+     2,
+     null,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 52,
+    "src": 52,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/README.md"
+     ]
+    ],
+    "names": [
+     8,
+     12,
+     2,
+     3,
+     2,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 53,
+    "src": 53,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/backend/tests"
+     ]
+    ],
+    "names": [
+     1,
+     5,
+     null,
+     4,
+     1,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": 54,
+    "src": 54,
+    "links": [
+     [
+      "O54",
+      "https://claude.ai/chat/46afcaca-7ab4-4a8f-964e-3e2a5edb4737?artifact=619abfa1-155b-4539-9e2d-4f1bd7a3191e&frame_layout=expanded&frame_chat=away"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     1
+    ]
+   },
+   {
+    "row": 55,
+    "src": 55,
+    "links": [
+     [
+      "O55",
+      "https://drive.google.com/drive/folders/1l1Px6rEYsGlx0Ly0G81ZWSu6H4tLPvh1?usp=sharing"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 28,
+    "links": [
+     [
+      "O28",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O28 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#1-layered-architecture"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     null,
+     6,
+     null,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 29,
+    "links": [
+     [
+      "O29",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O29 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#2-repository"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     null,
+     5,
+     null,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 30,
+    "links": [
+     [
+      "O30",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O30 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#3-dto-data-transfer-object"
+     ]
+    ],
+    "names": [
+     1,
+     1,
+     null,
+     7,
+     null,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 31,
+    "links": [
+     [
+      "O31",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O31 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#4-dependency-injection"
+     ]
+    ],
+    "names": [
+     1,
+     null,
+     null,
+     2,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 33,
+    "links": [
+     [
+      "O33",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O33 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#6-facade"
+     ]
+    ],
+    "names": [
+     3,
+     1,
+     null,
+     null,
+     4,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 34,
+    "links": [
+     [
+      "O34",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O34 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#7-template-method"
+     ]
+    ],
+    "names": [
+     2,
+     1,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 36,
+    "links": [
+     [
+      "O36",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+     ],
+     [
+      "O36 hiển thị",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#9-state-machine"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     3,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 47,
+    "links": [
+     [
+      "Git",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+     ]
+    ],
+    "names": [
+     7,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 56,
+    "links": [
+     [
+      "O56",
+      "https://drive.google.com/drive/folders/1WJPz1NxRJH2YAOg29XGVIWxlezDMiJ5h"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": null,
+    "src": 57,
+    "links": [
+     [
+      "O57",
+      "https://github.com/DevVoid-echoi/group_8_software_engineering"
+     ]
+    ],
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  ]
+ },
+ "instructions": [
+  "Tạo bản sao mẫu Google gốc vào Nhóm 2 chỉ sau khi có quyền, kiểm tra lại MSSV và tên. Nếu có bản tương ứng phải xác minh chính chủ và dữ liệu trước khi đồng bộ.",
+  "Trước khi ghi, nếu DR - Checklist vẫn có J6 là Ghi chú, thêm 4 cột trước J và sao định dạng từ I. Sau khi chèn, xác nhận N6 là Ghi chú và S,T vẫn là cột công thức.",
+  "Chỉ ghi addresses được chỉ định sau khi so ví dụ. Null chỉ biểu thị ô nhập không có dữ liệu trên bản mẫu mới. Không xóa phản hồi hoặc dữ liệu thật trên Sheets đã có. Ngày giờ theo UTC+7.",
+  "Các đối tượng url,label là liên kết văn bản. Với các nguồn nhiều đường dẫn, lấy danh sách đầy đủ từ allLinks để gắn từng phần văn bản. Giữ nguyên công thức, xác minh ID, tỷ lệ, quyền và xuất lại Excel."
+ ]
+}

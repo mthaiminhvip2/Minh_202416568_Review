@@ -1,0 +1,188 @@
+## 7. Database ERD
+v_3 | DATABASE ERD (CROW'S FOOT) — POSTGRESQL SCHEMA (SPRINT 1 + 2 + 3)
+v_4 | categories
+v_6 | PK
+v_7 | id
+v_8 | SERIAL NOT NULL
+v_10 | UK
+v_11 | name
+v_12 | VARCHAR(100) NOT NULL
+v_13 | posts
+v_15 | PK
+v_16 | id
+v_17 | SERIAL NOT NULL
+v_19 | FK
+v_20 | owner_id
+v_21 | INT NOT NULL (CASCADE)
+v_23 | FK
+v_24 | category_id
+v_25 | INT NOT NULL (RESTRICT)
+v_28 | title
+v_29 | VARCHAR(150) NOT NULL
+v_32 | description
+v_33 | VARCHAR(2000) NOT NULL
+v_36 | item_condition
+v_37 | VARCHAR(20) NOT NULL
+v_40 | location
+v_41 | VARCHAR(255) NOT NULL
+v_44 | image_url
+v_45 | TEXT NULL
+v_48 | status
+v_49 | VARCHAR(20) DEFAULT 'available'
+v_52 | created_at
+v_53 | TIMESTAMPTZ NOT NULL
+v_56 | updated_at
+v_57 | TIMESTAMPTZ NOT NULL
+v_60 | deleted_at
+v_61 | TIMESTAMPTZ NULL
+v_64 | hidden_at
+v_65 | TIMESTAMPTZ NULL
+v_68 | hidden_reason
+v_69 | VARCHAR(500) NULL
+v_71 | FK
+v_72 | hidden_by
+v_73 | INT NULL (SET NULL)
+v_74 | receive_requests
+v_76 | PK,UK
+v_77 | id
+v_78 | SERIAL NOT NULL
+v_80 | FK,UK
+v_81 | post_id
+v_82 | INT NOT NULL (RESTRICT)
+v_84 | FK
+v_85 | requester_id
+v_86 | INT NOT NULL (RESTRICT)
+v_89 | message
+v_90 | VARCHAR(1000) NULL
+v_93 | receive_method
+v_94 | VARCHAR(20) NOT NULL
+v_97 | status
+v_98 | VARCHAR(20) DEFAULT 'pending'
+v_101 | rejection_reason
+v_102 | VARCHAR(1000) NULL
+v_105 | cancelled_by
+v_106 | VARCHAR(20) NULL
+v_109 | created_at
+v_110 | TIMESTAMPTZ NOT NULL
+v_113 | updated_at
+v_114 | TIMESTAMPTZ NOT NULL
+v_115 | handovers
+v_117 | PK
+v_118 | id
+v_119 | SERIAL NOT NULL
+v_121 | FK,UK
+v_122 | request_id
+v_123 | INT NOT NULL UNIQUE
+v_125 | FK
+v_126 | post_id
+v_127 | INT NOT NULL (RESTRICT)
+v_130 | receive_method
+v_131 | VARCHAR(20) NOT NULL
+v_134 | meeting_time
+v_135 | TIMESTAMPTZ NULL
+v_138 | meeting_location
+v_139 | VARCHAR(255) NULL
+v_142 | status
+v_143 | VARCHAR(20) DEFAULT 'pending'
+v_146 | created_at
+v_147 | TIMESTAMPTZ NOT NULL
+v_150 | updated_at
+v_151 | TIMESTAMPTZ NOT NULL
+v_154 | completed_at
+v_155 | TIMESTAMPTZ NULL
+v_156 | users
+v_158 | PK
+v_159 | id
+v_160 | SERIAL NOT NULL
+v_163 | full_name
+v_164 | VARCHAR(100) NOT NULL
+v_166 | UK
+v_167 | email
+v_168 | VARCHAR(255) NOT NULL
+v_171 | password_hash
+v_172 | VARCHAR(255) NOT NULL
+v_175 | phone
+v_176 | VARCHAR(10) NULL
+v_179 | address
+v_180 | TEXT NULL
+v_183 | role
+v_184 | VARCHAR(20) DEFAULT 'user'
+v_187 | created_at
+v_188 | TIMESTAMPTZ NOT NULL
+v_191 | status
+v_192 | VARCHAR(20) DEFAULT 'active'
+v_195 | locked_at
+v_196 | TIMESTAMPTZ NULL
+v_199 | lock_reason
+v_200 | VARCHAR(500) NULL
+v_201 | notifications
+v_203 | PK
+v_204 | id
+v_205 | SERIAL NOT NULL
+v_207 | FK
+v_208 | user_id
+v_209 | INT NOT NULL (CASCADE)
+v_212 | type
+v_213 | VARCHAR(30) NOT NULL
+v_216 | message
+v_217 | VARCHAR(500) NOT NULL
+v_219 | FK
+v_220 | actor_id
+v_221 | INT NULL (SET NULL)
+v_223 | FK
+v_224 | post_id
+v_225 | INT NULL (SET NULL)
+v_227 | FK
+v_228 | request_id
+v_229 | INT NULL (SET NULL)
+v_231 | FK
+v_232 | handover_id
+v_233 | INT NULL (SET NULL)
+v_235 | FK
+v_236 | review_id
+v_237 | INT NULL (SET NULL)
+v_240 | is_read
+v_241 | BOOLEAN DEFAULT FALSE
+v_244 | read_at
+v_245 | TIMESTAMPTZ NULL
+v_248 | created_at
+v_249 | TIMESTAMPTZ NOT NULL
+v_250 | reviews
+v_252 | PK
+v_253 | id
+v_254 | SERIAL NOT NULL
+v_256 | FK,UK
+v_257 | handover_id
+v_258 | INT NOT NULL (RESTRICT)
+v_260 | FK,UK
+v_261 | reviewer_id
+v_262 | INT NOT NULL (RESTRICT)
+v_264 | FK
+v_265 | reviewee_id
+v_266 | INT NOT NULL (RESTRICT)
+v_269 | rating
+v_270 | SMALLINT NOT NULL [1..5]
+v_273 | comment
+v_274 | VARCHAR(1000) NULL
+v_277 | hidden_at
+v_278 | TIMESTAMPTZ NULL
+v_281 | hidden_reason
+v_282 | VARCHAR(500) NULL
+v_284 | FK
+v_285 | hidden_by
+v_286 | INT NULL (SET NULL)
+v_289 | created_at
+v_290 | TIMESTAMPTZ NOT NULL
+e_292 | phân loại
+e_293 | có yêu cầu
+e_294 | 1 : 0..1 bàn giao
+e_295 | post_id
+e_296 | owner
+e_297 | admin ẩn
+e_298 | requester
+e_299 | nhận TB
+e_300 | actor
+e_301 | reviewer
+e_302 | reviewee
+e_303 | admin ẩn
+e_304 | 0..2 đánh giá

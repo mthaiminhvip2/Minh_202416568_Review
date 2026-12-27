@@ -1,0 +1,14 @@
+node_modules/
+.next/
+__pycache__/
+venv08/
+pg202416568/
+tmp202416568/
+*.private
+*.partial
+*.pyc
+.env
+.env.local
+/WORKSPACE/AUDIT/commands.txt
+/WORKSPACE/sources/git08/
+/WORKSPACE/sources/git15/

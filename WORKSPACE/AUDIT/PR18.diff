@@ -1,0 +1,145 @@
+diff --git a/backend/app/handovers/service.py b/backend/app/handovers/service.py
+index 4c48de9..52c78e6 100644
+--- a/backend/app/handovers/service.py
++++ b/backend/app/handovers/service.py
+@@ -1,5 +1,5 @@
+ """Nghiệp vụ bàn giao (doc 8.15)."""
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
+ 
+ from psycopg import Connection
+ 
+@@ -23,6 +23,11 @@ NOT_PENDING = "Lượt bàn giao không còn ở trạng thái chờ bàn giao"
+ PAST_TIME = "Thời gian không được ở trong quá khứ"
+ GIVEN_REASON = "Món đồ đã được trao"
+ 
++# Giờ Việt Nam (UTC+7, không đổi giờ theo mùa) để ghi giờ hẹn vào câu thông báo (doc 8.21, mẫu "08:00 25/11/2026").
++# Không dùng giờ của máy chạy server: máy chủ cloud, Docker, CI thường đặt UTC, sẽ ghi lệch 7 tiếng (BUG-02).
++# Không dùng ZoneInfo("Asia/Ho_Chi_Minh") vì Windows cần cài thêm gói tzdata.
++VN_TZ = timezone(timedelta(hours=7))
++
+ 
+ def _is_party(handover: dict, user: dict) -> bool:
+     return user["id"] in (handover["giver_id"], handover["receiver_id"])
+@@ -38,7 +43,7 @@ def _get(conn: Connection, handover_id: int) -> dict:
+ def _format_handover_detail(method: str, m_time: datetime | None, m_loc: str | None) -> str:
+     parts = ["nhận trực tiếp" if method == "direct" else "giao hàng"]
+     if m_time is not None:
+-        parts.append(m_time.astimezone().strftime("%H:%M %d/%m/%Y"))
++        parts.append(m_time.astimezone(VN_TZ).strftime("%H:%M %d/%m/%Y"))
+     if m_loc:
+         parts.append(f"tại {m_loc}")
+     return " - ".join(parts)
+diff --git a/frontend/js/api/notifications.js b/frontend/js/api/notifications.js
+index 73db5a0..68a8ded 100644
+--- a/frontend/js/api/notifications.js
++++ b/frontend/js/api/notifications.js
+@@ -1,6 +1,6 @@
+ import { API_BASE } from '../config.js';
+ import { getToken } from '../utils/storage.js';
+-import { logout, isLockedError, redirectToLoginLocked } from '../utils/auth-guard.js';
++import { redirectToLoginExpired, isLockedError, redirectToLoginLocked } from '../utils/auth-guard.js';
+ 
+ async function request(path, options = {}) {
+   const token = getToken();
+@@ -15,7 +15,8 @@ async function request(path, options = {}) {
+ 
+   if (res.status === 401 || res.status === 403) {
+     const data = await res.json().catch(() => ({}));
+-    if (res.status === 401) logout();
++    // Hết phiên: như mọi trang khác, về đăng nhập kèm ?expired=1&next=… (không về trang chủ, BUG-03).
++    if (res.status === 401) redirectToLoginExpired();
+     else if (isLockedError(res.status, data?.message)) redirectToLoginLocked();
+     throw new Error(data?.message || 'Không có quyền truy cập');
+   }
+diff --git a/frontend/js/components/header.js b/frontend/js/components/header.js
+index f6c9322..81b2544 100644
+--- a/frontend/js/components/header.js
++++ b/frontend/js/components/header.js
+@@ -212,16 +212,37 @@ function activityNav(here) {
+   for (const [href, label] of links) {
+     const link = el('a', { href }, label);
+     if (here === href || (href === ROUTES.adminUsers && /\/admin-[a-z]+\.html$/.test(here))) link.setAttribute('aria-current', 'page');
+-    if (href === ROUTES.history) addPendingReviewCount(link);
++    if (href === ROUTES.history) trackPendingReviewCount(link);
+     bar.append(link);
+   }
+   return bar;
+ }
+ 
+-/** Số lượt chờ đánh giá cạnh "Lịch sử trao nhận" (US12.5), để người dùng biết còn lượt cần đánh giá. */
+-async function addPendingReviewCount(link) {
++// ---------- Số lượt chờ đánh giá cạnh "Lịch sử trao nhận" (US12.5) ----------
++
++const PENDING_REVIEWS_CHANGED = 'pending-reviews-changed';
++let pendingReviewLink = null;  // link "Lịch sử trao nhận" của header đang hiển thị
++
++/**
++ * Gọi sau thao tác làm đổi số lượt chờ đánh giá (vừa gửi đánh giá, vừa hoàn thành hoặc hủy bàn giao),
++ * để số trên menu cập nhật ngay mà không phải tải lại trang.
++ */
++export function refreshPendingReviewCount() {
++  window.dispatchEvent(new Event(PENDING_REVIEWS_CHANGED));
++}
++
++function trackPendingReviewCount(link) {
++  if (!pendingReviewLink) {  // chỉ đăng ký một lần, kể cả khi trang vẽ lại header
++    window.addEventListener(PENDING_REVIEWS_CHANGED, () => showPendingReviewCount(pendingReviewLink));
++  }
++  pendingReviewLink = link;
++  showPendingReviewCount(link);
++}
++
++async function showPendingReviewCount(link) {
+   try {
+     const { pagination } = await listPendingReviews({ page: 1, limit: 1 });
++    link.querySelector('.nav-count')?.remove();
+     if (!pagination.total) return;
+     const count = el('span', { class: 'nav-count', 'aria-label': `${pagination.total} lượt chờ đánh giá`,
+       title: `${pagination.total} lượt chờ đánh giá` }, String(pagination.total));
+diff --git a/frontend/js/components/review-dialog.js b/frontend/js/components/review-dialog.js
+index b77d5e6..87a270e 100644
+--- a/frontend/js/components/review-dialog.js
++++ b/frontend/js/components/review-dialog.js
+@@ -1,5 +1,6 @@
+ // Hộp thoại chấm sao và viết nhận xét cho một lượt trao nhận (US12.1, US12.2).
+ import { createReview } from '../api/reviews.api.js';
++import { refreshPendingReviewCount } from './header.js';
+ import { el, button, handledAuthError } from '../utils/ui.js';
+ 
+ const STAR_LABELS = { 1: 'Rất tệ', 2: 'Chưa tốt', 3: 'Bình thường', 4: 'Tốt', 5: 'Rất tốt' };
+@@ -54,6 +55,7 @@ export function openReviewDialog({ item, onDone }) {
+         comment: comment.value.trim() || null,
+       });
+       dialog.close();
++      refreshPendingReviewCount();  // lượt vừa đánh giá rời danh sách chờ: giảm số trên menu
+       onDone?.(review);
+     } catch (err) {
+       if (handledAuthError(err)) return;
+diff --git a/frontend/js/pages/handover.js b/frontend/js/pages/handover.js
+index 66d81c7..97020a5 100644
+--- a/frontend/js/pages/handover.js
++++ b/frontend/js/pages/handover.js
+@@ -1,5 +1,5 @@
+ // Bàn giao đồ (US9.4, US10.1–10.4).
+-import { renderHeader } from '../components/header.js';
++import { renderHeader, refreshPendingReviewCount } from '../components/header.js';
+ import { requireAuth } from '../utils/auth-guard.js';
+ import { getMe } from '../api/auth.api.js';
+ import { getPost } from '../../posts/posts.api.js';
+@@ -179,6 +179,7 @@ function resultPanel(handover, isOwner) {
+     message: 'Chỉ xác nhận khi đã trao trực tiếp hoặc người nhận đã nhận hàng. Bài chuyển sang Đã trao, các yêu cầu còn chờ sẽ bị từ chối. Không thể hoàn tác.',
+     confirmText: 'Xác nhận đã bàn giao',
+     onConfirm: () => finish(completeHandover, async () => {
++      refreshPendingReviewCount();  // lượt vừa kết thúc vào danh sách chờ đánh giá của cả hai bên
+       await load();
+       notice(flash, 'Bàn giao thành công. Cảm ơn bạn đã sẻ chia!');
+     }),
+@@ -189,6 +190,7 @@ function resultPanel(handover, isOwner) {
+     message: 'Lượt bàn giao và yêu cầu được chọn chuyển sang Đã hủy. Món đồ trở lại trạng thái Còn đồ.',
+     confirmText: 'Hủy bàn giao', danger: true,
+     onConfirm: () => finish(cancelHandover, () => {
++      refreshPendingReviewCount();  // lượt đã hủy cũng được đánh giá (doc 8.22)
+       notice(flash, 'Đã hủy bàn giao. Món đồ đã mở lại để nhận yêu cầu.');
+       // Lượt đã hủy không còn đọc được qua GET /posts/:id/handover (spec 8.15).
+       root.replaceChildren(stateBox('Lượt bàn giao đã hủy',

@@ -1,0 +1,71 @@
+GitHub tnam107 mthaiminhvip2/Minh_202416568_Review public write True
+dest heads 2917e9249fa804192ad9221951ae6e34b2cb0199	HEAD
+2917e9249fa804192ad9221951ae6e34b2cb0199	refs/heads/main
+
+sources/git08 https://github.com/DevVoid-echoi/group_8_software_engineering bb662d04e9b9673e8765afcc195c103a25efaf49 main
+status D  .gitattributes
+D  .github/workflows/ci.yml
+D  .gitignore
+D  .vscode/tasks.json
+D  README.md
+D  "Slide Hệ Thống Chia Sẻ & Trao Tặng Đồ Cũ - SE Nhóm 8.pdf"
+D  apispec.md
+D  backend/.env.example
+D  backend/README.md
+D  backend/app/__init__.py
+D  backend/app/admin/__init__.py
+D  backend/app/admin/repository.py
+D  backend/app/admin/router.py
+D  backend/app/admin/schemas.py
+D  backend/app/admin/service.py
+D  backend/app/auth/__init__.py
+D  backend/app/auth/dependencies.py
+D  backend/app/auth/router.py
+D  backend/app/auth/schemas.py
+D  backend/app/auth/service.py
+D  backend/app/categories/__init__.py
+D  backend/app/categories/repository.py
+D  backend/app/categories/router.py
+D  backend/app/categories/schemas.py
+D  backend/app/core/__init__.py
+D  backend/app/core/config.py
+D  backend/app/core/db.py
+D  backend/app/core/errors.py
+D  backend/app/core/schemas.py
+D  backend/app/core/security.py
+D  backend/app/handovers/__init__.py
+D  backend/app/handovers/repository.py
+D  backend/app/handovers/r
+DevVoid-echoi/group_8_software_engineering public None
+commit on GitHub bb662d04e9b9673e8765afcc195c103a25efaf49
+sources/git15 https://github.com/love2206nm/IT3180_Project d6f3af68643c34ee9f697c58c4248b593ebc7238 main
+status D  .agents/rules/clean_architecture_guardrails.md
+D  .agents/rules/nextjs_guidelines.md
+D  .agents/rules/vibe_coding_safety.md
+D  .agents/skills/banner-design/SKILL.md
+D  .agents/skills/banner-design/references/banner-sizes-and-styles.md
+D  .agents/skills/brand/SKILL.md
+D  .agents/skills/brand/references/approval-checklist.md
+D  .agents/skills/brand/references/asset-organization.md
+D  .agents/skills/brand/references/brand-guideline-template.md
+D  .agents/skills/brand/references/color-palette-management.md
+D  .agents/skills/brand/references/consistency-checklist.md
+D  .agents/skills/brand/references/logo-usage-rules.md
+D  .agents/skills/brand/references/messaging-framework.md
+D  .agents/skills/brand/references/typography-specifications.md
+D  .agents/skills/brand/references/update.md
+D  .agents/skills/brand/references/visual-identity.md
+D  .agents/skills/brand/references/voice-framework.md
+D  .agents/skills/brand/scripts/extract-colors.cjs
+D  .agents/skills/brand/scripts/inject-brand-con
+love2206nm/IT3180_Project public None
+commit on GitHub d6f3af68643c34ee9f697c58c4248b593ebc7238
+run08 https://github.com/DevVoid-echoi/group_8_software_engineering 2f6260ba6b6f9f1749ac702234a8c35f2227d2f0 
+status 
+run15 https://github.com/love2206nm/IT3180_Project d6f3af68643c34ee9f697c58c4248b593ebc7238 
+status 
+fix08 https://github.com/DevVoid-echoi/group_8_software_engineering 3b9fe637d95f2ae58bb1ad945792b3fffb5094f8 review/202416568-notifications
+status 
+sources 08-0.json 08-1.json 08-2.json 08-3.json 08v2-0.json 15-0-N51-frames.json 15-0.json 15-1.json 15-2.json PR-checked.json RR-artifact-check.json RR-boundaries.json RR_PENDING_SYNC_202416568.json acceptance-R63.json cases-extension.json cases-master.json checklist-mapping.json counts-final.json course-GitLab28.json cross-R40.json demo08-0-frames.json demo08-1-frames.json demo08-2-frames.json demo08-3-frames.json demo08-index.json deploy-R48.json drive-Final14.json drive-Proof31.json drive-Proof52.json drive-all75a.json drive-dr1.json drive-drReport1.json drive-f18.json drive-m57.json drive-manifest1.json drive-ur2.json drive-urReport1.json drive.json findings-final.json ghCommit76.json ghPush77.json ghVerify78.json history-urls-R51.json jobs-R50.json manifest-rows.json markdown-check.json persisted-R38.json preflight-R60.json quality-verify27.json quality-verify37.json quality-verify46.json quality-verify58.json recheck-R47.json recheck-R62.json recheck-T1.json recheck-T2.json recheck-T29.json reconcile.json resume_sources15.json rounds-R41.json rr-xml-candidate.json rr-xml-final.json screen-hashes.json screenlist.json structure08.json timeline-M30.json
+evidence files 76
+evidence bytes 5609320

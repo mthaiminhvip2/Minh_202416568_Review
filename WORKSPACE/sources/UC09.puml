@@ -1,0 +1,42 @@
+@startuml UC09_TiepNhanTaoDonHang
+title UC09: Tiếp nhận / Tạo mới đơn hàng (F03)
+skinparam style strictuml
+skinparam defaultFontName Arial
+
+|Nhân viên trạm / Quản lý|
+start
+:Nhập thông tin người gửi, người nhận, khối lượng/kích thước, tiền COD & cước (tùy chọn);
+
+|Hệ thống (Application & Domain)|
+if (Có SecurityContext & Role != SHIPPER?) then (Không)
+  :Từ chối tạo đơn (Fail-Closed / RBAC);
+  stop
+endif
+:Validate DTO & Domain Rules
+(1g <= weight <= 50.000g, SĐT 10 số, COD <= 50M, Fee <= 10M, chống XSS);
+if (Dữ liệu hợp lệ?) then (Không)
+  :Trả về lỗi validation;
+  |Nhân viên trạm / Quản lý|
+  stop
+endif
+if (Role là HUB_STAFF hoặc HUB_MANAGER?) then (Đúng)
+  :Khóa cứng currentHubId = securityContext.hubId (Hub Isolation);
+endif
+if (Người dùng có nhập tay shippingFee?) then (Không)
+  :Tính khối lượng quy đổi = max(weight, (L*W*H/5000)*1000);
+  :Tính cước tự động: 20.000đ (<=1kg) + 5.000đ mỗi 500g vượt;
+endif
+:Sinh mã vận đơn duy nhất TRK-YYYYMMDD-XXXXXX;
+:Xác định trạng thái đầu: có hubId -> AT_HUB, ngược lại -> CREATED;
+
+|Cơ sở dữ liệu (ACID Transaction)|
+:Bắt đầu Transaction;
+:Lưu bản ghi Order mới;
+:Ghi bản ghi OrderStatusLog đầu tiên;
+:Commit Transaction;
+
+|Hệ thống (Application & Domain)|
+:Trả về mã vận đơn & thông tin đơn vừa tạo;
+|Nhân viên trạm / Quản lý|
+stop
+@enduml

@@ -1,0 +1,30 @@
+2026-12-27T05:22:00+07:00 Trần Thái Minh 3
+2026-12-27T05:22:02+07:00 DR_SE_08 4
+2026-12-27T05:22:04+07:00 Code_Patches 1
+2026-12-27T05:22:07+07:00 Logs 4
+2026-12-27T05:22:11+07:00 Screenshots 15
+2026-12-27T05:22:15+07:00 Test_Results 2
+Verify 22 of 22
+2026-12-27T05:22:19+07:00 DR_SE_08/Logs/B-HTTP.txt True 
+2026-12-27T05:22:19+07:00 DR_SE_08/Code_Patches/D-PATCH-notifications.patch True 
+2026-12-27T05:22:19+07:00 DR_SE_08/Logs/B-SUITES.txt True 
+2026-12-27T05:22:22+07:00 DR_SE_08/Logs/F-SUITES.txt True 
+2026-12-27T05:22:22+07:00 DR_SE_08/Logs/F-HTTP.txt True 
+2026-12-27T05:22:22+07:00 DR_SE_08/Screenshots/B-D04-complete.png True 
+2026-12-27T05:22:25+07:00 DR_SE_08/Screenshots/B-D08-expired.png True 
+2026-12-27T05:22:26+07:00 DR_SE_08/Screenshots/B-D04-rated.png True 
+2026-12-27T05:22:26+07:00 DR_SE_08/Screenshots/B-D05-receiver.png True 
+2026-12-27T05:22:30+07:00 DR_SE_08/Screenshots/F-D04-complete.png True 
+2026-12-27T05:22:30+07:00 DR_SE_08/Screenshots/B-D12-write-failed.png True 
+2026-12-27T05:22:31+07:00 DR_SE_08/Screenshots/B-D10-bell.png True 
+2026-12-27T05:22:33+07:00 DR_SE_08/Screenshots/F-D04-rated.png True 
+2026-12-27T05:22:33+07:00 DR_SE_08/Screenshots/F-D05-receiver.png True 
+2026-12-27T05:22:34+07:00 DR_SE_08/Screenshots/F-D08-expired.png True 
+2026-12-27T05:22:37+07:00 DR_SE_08/Screenshots/F-D10-bell.png True 
+2026-12-27T05:22:38+07:00 DR_SE_08/Screenshots/F-D10-page2.png True 
+2026-12-27T05:22:38+07:00 DR_SE_08/Screenshots/F-D11-read.png True 
+2026-12-27T05:22:42+07:00 DR_SE_08/Screenshots/F-D11-unread.png True 
+2026-12-27T05:22:42+07:00 DR_SE_08/Test_Results/D-BASE.md True 
+2026-12-27T05:22:44+07:00 DR_SE_08/Screenshots/F-D12-write-failed.png True 
+2026-12-27T05:22:46+07:00 DR_SE_08/Test_Results/D-FIX.md True 
+Verified 70 / 70 missing 0

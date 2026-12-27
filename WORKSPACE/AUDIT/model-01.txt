@@ -1,0 +1,43 @@
+## 1. Use Case Diagram
+v_3 | USE CASE DIAGRAM — HỆ THỐNG CHIA SẺ / TRAO TẶNG ĐỒ CŨ (NHÓM 8 — 52/52 US)
+v_4 | Hệ thống Web Chia sẻ & Trao tặng Đồ cũ
+v_10 | 1. Công khai — không cần đăng nhập
+v_11 | UC03: Tìm kiếm & lọc bài (q, danh mục, khu vực, trạng thái)
+v_12 | UC01: Xem danh sách bài đăng & danh mục
+v_13 | UC02: Xem chi tiết bài đăng
+v_14 | UC04: Đăng ký tài khoản
+v_15 | UC05: Đăng nhập (JWT)
+v_16 | 2. Chức năng chung — đã đăng nhập (Hồ sơ, Thông báo, Bàn giao & Đánh giá)
+v_17 | UC06: Xem & sửa hồ sơ cá nhân (/users/me)
+v_18 | UC07: Xem thông báo, đếm chưa đọc & đánh dấu đã đọc
+v_19 | UC15: Xem bàn giao, liên hệ đối tác & hủy bàn giao đang chờ
+v_20 | UC16: Xem lịch sử trao nhận & danh sách lượt chờ đánh giá
+v_21 | UC17: Gửi đánh giá đối tác (1-5 sao) & xem đánh giá mình đã gửi
+v_22 | UC18: Xem hồ sơ công khai & điểm đánh giá người khác (user.html?id=)
+v_23 | 4. Xin nhận đồ — Receiver
+v_24 | UC13: Gửi yêu cầu nhận đồ (trực tiếp / giao hàng + lời nhắn)
+v_25 | UC14: Xem yêu cầu đã gửi & hủy yêu cầu đang chờ
+v_26 | UC08: Tự động tạo thông báo (trong cùng transaction)
+v_27 | 3. Cho đồ — Giver (chủ bài)
+v_28 | UC09: Đăng bài trao tặng
+v_29 | UC10: Xem bài của tôi, sửa / xóa bài (từng có yêu cầu thì ẩn mềm)
+v_30 | UC11: Xét duyệt yêu cầu nhận đồ (chấp nhận / từ chối kèm lý do)
+v_31 | UC12: Ghi lịch hẹn, địa điểm & xác nhận đã bàn giao
+v_32 | 5. Quản trị — Admin (Feature 14)
+v_33 | UC19: Quản lý người dùng (tìm, khóa / mở khóa tài khoản)
+v_34 | UC20: Kiểm duyệt bài đăng (xem tất cả, ẩn / hiện lại)
+v_35 | UC21: Quản lý danh mục (thêm / đổi tên)
+v_36 | UC22: Kiểm duyệt đánh giá (lọc, ẩn / hiện lại)
+v_5 | Khách (Guest)
+v_6 | Người dùng (User)
+v_7 | Người xin nhận (Receiver)
+v_8 | Chủ bài / Người cho (Giver)
+v_9 | Quản trị viên (Admin)
+e_61 | <<extend>>
+e_62 | <<include>>
+e_63 | <<include>>
+e_64 | <<include>>
+e_65 | <<include>>
+e_66 | <<include>>
+e_67 | <<include>>
+e_68 | <<include>>

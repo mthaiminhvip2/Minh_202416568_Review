@@ -1,0 +1,19 @@
+Backup SE_15_User_Review_Report.md a602f186b35aaba143525db02ef510d0c997459fa1a6cb51cdcbd9a40380d0ac
+Backup SE_08_Developer_Review_Report.md bb40b04d842d01e68fcd572c37c1bf3ad2b501e8ee35196552f462e58ff1de69
+U filtered SE_15_User_Review_Report.md 40428 1dd122206abcf4ea4f602782512ef2e1169cace0df5c33e86261aaf7ea4d3d3c 102
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\stage_reports_202416568.py", line 62, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\stage_reports_202416568.py", line 28, in main
+    rc.fileout(k,body)
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\report_common.py", line 37, in fileout
+    v=apply_course(k,v.replace('Kiểm lại ngày 27/12 lúc 10:18','Kiểm lại ngày 27/12 lúc 11:58'))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\course_ext_202416568.py", line 111, in apply_course
+    text=insert(text,'### Khi mở được bản sao Google Sheets',[extra_count()])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\course_ext_202416568.py", line 4, in insert
+    assert text.count(token)==1,token
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ### Khi mở được bản sao Google Sheets

@@ -1,0 +1,9 @@
+2026-12-26T21:46:25.135Z d6f3af68643c34ee9f697c58c4248b593ebc7238 159.0.8154.113 { db: 'ur202416568', ro: 'on' }
+U30 FAIL {"code":"TRK-20261227-ELIUIU","marked":"Đã nhập kho","last":"DELIVERED"}
+U31 FAIL {"code":"TRK-20261227-KOFNQS","marked":"Đã nhập kho","last":"OUT_FOR_DELIVERY"}
+U32 PASS {"code":"TRK-20261227-8XLVNM","marked":"Đã nhập kho","last":"AT_HUB"}
+U33 PASS {"note":"Tạo Phiên Nộp Tiền Thành Công! Đã tạo phiên nộp tiền COD COD-20261226-4W9C thành công! Vui lòng nộp 240.000 đ tiền mặt cho Quản lý trạm để đối soát. Đang chọn: 0 / 1 đơn hàng đã giao thành công","current":[{"code":"COD-20261226-4W9C","status":"PENDING","amount":"240000.0
+U34 PASS {"msg":"Đơn hàng ID \"34\" đã nằm trong một phiên nộp COD đang xử lý hoặc đã hoàn tất đối soát Đang chọn: 1 / 2 đơn hàng đã giao thành công","rows":1}
+U35 PASS [{"code":"COD-20261226-4W9C","status":"CONFIRMED","amount":"240000.00","n":1,"reviewed":true}]
+U36 PASS {"msg":"Đơn hàng ID \"34\" đã nằm trong một phiên nộp COD đang xử lý hoặc đã hoàn tất đối soát Đang chọn: 1 / 2 đơn hàng đã giao thành công","rows":1}
+FINISHED 7 { PASS: 5, FAIL: 2, BLOCKED: 0 }

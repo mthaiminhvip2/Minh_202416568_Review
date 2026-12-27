@@ -1,0 +1,239 @@
+2026-12-27 04:03:55.227 +07 [16852] LOG:  starting PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+2026-12-27 04:03:55.240 +07 [16852] LOG:  listening on IPv4 address "127.0.0.1", port 56568
+2026-12-27 04:03:55.429 +07 [11352] LOG:  database system was shut down at 2026-12-27 04:03:15 +07
+2026-12-27 04:03:55.554 +07 [16852] LOG:  database system is ready to accept connections
+2026-12-27 04:06:02.239 +07 [18480] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-27 04:06:02.729 +07 [18668] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-27 04:06:45.123 +07 [34172] LOG:  could not receive data from client: An established connection was aborted by the software in your host machine.
+	
+2026-12-27 04:06:46.455 +07 [16060] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-27 04:13:15.225 +07 [11092] LOG:  starting PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+2026-12-27 04:13:15.226 +07 [11092] LOG:  listening on IPv4 address "127.0.0.1", port 56568
+2026-12-27 04:13:15.331 +07 [17412] LOG:  database system was interrupted; last known up at 2026-12-27 04:03:55 +07
+2026-12-27 04:13:20.693 +07 [17412] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-27 04:13:20.704 +07 [17412] LOG:  redo starts at 0/1589EF0
+2026-12-27 04:13:23.075 +07 [17412] LOG:  invalid record length at 0/29BA7A0: expected at least 24, got 0
+2026-12-27 04:13:23.075 +07 [17412] LOG:  redo done at 0/29BA778 system usage: CPU: user: 0.09 s, system: 0.70 s, elapsed: 2.37 s
+2026-12-27 04:13:23.097 +07 [20268] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-27 04:13:27.226 +07 [20268] LOG:  checkpoint complete: wrote 4357 buffers (26.6%); 0 WAL file(s) added, 0 removed, 1 recycled; write=2.175 s, sync=1.921 s, total=4.131 s; sync files=1465, longest=0.008 s, average=0.002 s; distance=20674 kB, estimate=20674 kB; lsn=0/29BA7A0, redo lsn=0/29BA7A0
+2026-12-27 04:13:27.392 +07 [11092] LOG:  database system is ready to accept connections
+2026-12-27 04:14:44.679 +07 [22744] ERROR:  Chỉ đánh giá được khi bàn giao đã hoàn thành hoặc đã hủy
+2026-12-27 04:14:44.679 +07 [22744] CONTEXT:  PL/pgSQL function check_review_rules() line 25 at RAISE
+2026-12-27 04:14:44.679 +07 [22744] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:14:44.680 +07 [22744] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:14:44.680 +07 [22744] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:14:44.680 +07 [22744] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:14:44.681 +07 [22744] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:14:44.681 +07 [22744] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:14:44.681 +07 [22744] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:14:44.683 +07 [22744] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:14:44.683 +07 [22744] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:14:44.683 +07 [22744] STATEMENT:  UPDATE reviews SET rating = 1 WHERE id = $1
+2026-12-27 04:14:44.683 +07 [22744] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:14:44.683 +07 [22744] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:14:44.683 +07 [22744] STATEMENT:  UPDATE reviews SET comment = 'Sửa lại' WHERE id = $1
+2026-12-27 04:14:44.688 +07 [22744] ERROR:  duplicate key value violates unique constraint "uq_reviews_handover_reviewer"
+2026-12-27 04:14:44.688 +07 [22744] DETAIL:  Key (handover_id, reviewer_id)=(12, 82) already exists.
+2026-12-27 04:14:44.688 +07 [22744] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:14:59.523 +07 [29848] ERROR:  duplicate key value violates unique constraint "uq_requests_active_per_requester"
+2026-12-27 04:14:59.523 +07 [29848] DETAIL:  Key (post_id, requester_id)=(58, 113) already exists.
+2026-12-27 04:14:59.523 +07 [29848] STATEMENT:  
+	        INSERT INTO receive_requests (post_id, requester_id, message, receive_method)
+	        VALUES ($1, $2, $3, $4)
+	        RETURNING id
+	        
+2026-12-27 04:16:56.582 +07 [6204] ERROR:  unrecognized configuration parameter "lc_ctype"
+2026-12-27 04:16:56.582 +07 [6204] STATEMENT:  SELECT 'Áo khoác' ILIKE 'ÁO KHOÁC', current_setting('server_version'), current_setting('lc_ctype')
+2026-12-27 04:17:46.068 +07 [10264] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:17:46.068 +07 [10264] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:17:46.068 +07 [10264] STATEMENT:  UPDATE reviews SET rating = 1 WHERE id = $1
+2026-12-27 04:18:06.524 +07 [10264] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-27 04:18:06.524 +07 [10264] DETAIL:  Key (email)=(sys-5a22618d183f@example.com) already exists.
+2026-12-27 04:18:06.524 +07 [10264] STATEMENT:  INSERT INTO users (full_name, email, password_hash) VALUES ('Trùng Email', $1, 'x')
+2026-12-27 04:18:06.526 +07 [10264] ERROR:  new row for relation "users" violates check constraint "chk_users_email_format"
+2026-12-27 04:18:06.526 +07 [10264] DETAIL:  Failing row contains (241, Trùng Email, abc, x, null, null, user, 2026-12-26 21:18:06.525211+00, active, null, null).
+2026-12-27 04:18:06.526 +07 [10264] STATEMENT:  INSERT INTO users (full_name, email, password_hash) VALUES ('Trùng Email', $1, 'x')
+2026-12-27 04:18:06.976 +07 [10264] ERROR:  new row for relation "posts" violates check constraint "chk_posts_title_length"
+2026-12-27 04:18:06.976 +07 [10264] DETAIL:  Failing row contains (104, 242, 1, Áo, Mô tả, used, Hà Nội, null, available, 2026-12-26 21:18:06.975674+00, 2026-12-26 21:18:06.975674+00, null, null, null, null).
+2026-12-27 04:18:06.976 +07 [10264] STATEMENT:  INSERT INTO posts (owner_id, category_id, title, description, item_condition, location, status) VALUES ($1, 1, $2, 'Mô tả', 'used', 'Hà Nội', $3)
+2026-12-27 04:18:06.976 +07 [10264] ERROR:  new row for relation "posts" violates check constraint "chk_posts_status"
+2026-12-27 04:18:06.976 +07 [10264] DETAIL:  Failing row contains (105, 242, 1, Áo khoác dày, Mô tả, used, Hà Nội, null, sold, 2026-12-26 21:18:06.976676+00, 2026-12-26 21:18:06.976676+00, null, null, null, null).
+2026-12-27 04:18:06.976 +07 [10264] STATEMENT:  INSERT INTO posts (owner_id, category_id, title, description, item_condition, location, status) VALUES ($1, 1, $2, 'Mô tả', 'used', 'Hà Nội', $3)
+2026-12-27 04:18:07.454 +07 [10264] ERROR:  update or delete on table "categories" violates foreign key constraint "posts_category_id_fkey" on table "posts"
+2026-12-27 04:18:07.454 +07 [10264] DETAIL:  Key (id)=(3) is still referenced from table "posts".
+2026-12-27 04:18:07.454 +07 [10264] STATEMENT:  DELETE FROM categories WHERE id = $1
+2026-12-27 04:18:08.371 +07 [10264] ERROR:  duplicate key value violates unique constraint "uq_requests_active_per_requester"
+2026-12-27 04:18:08.371 +07 [10264] DETAIL:  Key (post_id, requester_id)=(107, 244) already exists.
+2026-12-27 04:18:08.371 +07 [10264] STATEMENT:  INSERT INTO receive_requests (post_id, requester_id, receive_method) VALUES ($1, $2, 'direct')
+2026-12-27 04:18:09.825 +07 [10264] ERROR:  duplicate key value violates unique constraint "uq_requests_one_accepted_per_post"
+2026-12-27 04:18:09.825 +07 [10264] DETAIL:  Key (post_id)=(108) already exists.
+2026-12-27 04:18:09.825 +07 [10264] STATEMENT:  UPDATE receive_requests SET status = 'accepted' WHERE id = $1
+2026-12-27 04:18:10.844 +07 [10264] ERROR:  new row for relation "handovers" violates check constraint "chk_handovers_completed_at"
+2026-12-27 04:18:10.844 +07 [10264] DETAIL:  Failing row contains (60, 88, 109, direct, null, null, completed, 2026-12-26 21:18:10.835336+00, 2026-12-26 21:18:10.841894+00, null).
+2026-12-27 04:18:10.844 +07 [10264] STATEMENT:  UPDATE handovers SET status = 'completed' WHERE id = $1
+2026-12-27 04:18:11.806 +07 [10264] ERROR:  Chỉ đánh giá được khi bàn giao đã hoàn thành hoặc đã hủy
+2026-12-27 04:18:11.806 +07 [10264] CONTEXT:  PL/pgSQL function check_review_rules() line 25 at RAISE
+2026-12-27 04:18:11.806 +07 [10264] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:18:12.736 +07 [10264] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:18:12.736 +07 [10264] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:18:12.736 +07 [10264] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:18:13.178 +07 [10264] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:18:13.178 +07 [10264] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:18:13.178 +07 [10264] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:18:13.618 +07 [10264] ERROR:  new row for relation "users" violates check constraint "chk_users_locked_at"
+2026-12-27 04:18:13.618 +07 [10264] DETAIL:  Failing row contains (256, Người Test, sys-c74ccf482e98@example.com, $2b$12$Fiay8y9LlATzZ.6WAs.17O/8ZNaeRuhsE.Q601eIqK07FV7zi5e1e, null, null, user, 2026-12-26 21:18:13.396088+00, locked, null, null).
+2026-12-27 04:18:13.618 +07 [10264] STATEMENT:  UPDATE users SET status = 'locked' WHERE id = $1
+2026-12-27 04:18:23.253 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:22:53.644 +07 [20268] LOG:  checkpoint complete: wrote 2368 buffers (14.5%); 0 WAL file(s) added, 0 removed, 1 recycled; write=269.560 s, sync=0.802 s, total=270.393 s; sync files=914, longest=0.011 s, average=0.001 s; distance=12461 kB, estimate=19852 kB; lsn=0/363C688, redo lsn=0/35E5BF8
+2026-12-27 04:23:23.679 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:23:49.943 +07 [20268] LOG:  checkpoint complete: wrote 221 buffers (1.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=25.815 s, sync=0.436 s, total=26.264 s; sync files=119, longest=0.065 s, average=0.004 s; distance=1142 kB, estimate=17981 kB; lsn=0/371C098, redo lsn=0/3703638
+2026-12-27 04:24:02.833 +07 [7608] ERROR:  Chỉ đánh giá được khi bàn giao đã hoàn thành hoặc đã hủy
+2026-12-27 04:24:02.833 +07 [7608] CONTEXT:  PL/pgSQL function check_review_rules() line 25 at RAISE
+2026-12-27 04:24:02.833 +07 [7608] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:24:02.835 +07 [7608] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:24:02.835 +07 [7608] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:24:02.835 +07 [7608] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:24:02.837 +07 [7608] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:24:02.837 +07 [7608] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:24:02.837 +07 [7608] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:24:02.839 +07 [7608] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:24:02.839 +07 [7608] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:24:02.839 +07 [7608] STATEMENT:  UPDATE reviews SET rating = 1 WHERE id = $1
+2026-12-27 04:24:02.840 +07 [7608] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:24:02.840 +07 [7608] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:24:02.840 +07 [7608] STATEMENT:  UPDATE reviews SET comment = 'Sửa lại' WHERE id = $1
+2026-12-27 04:24:02.846 +07 [7608] ERROR:  duplicate key value violates unique constraint "uq_reviews_handover_reviewer"
+2026-12-27 04:24:02.846 +07 [7608] DETAIL:  Key (handover_id, reviewer_id)=(12, 82) already exists.
+2026-12-27 04:24:02.846 +07 [7608] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:24:21.465 +07 [21516] ERROR:  duplicate key value violates unique constraint "uq_requests_active_per_requester"
+2026-12-27 04:24:21.465 +07 [21516] DETAIL:  Key (post_id, requester_id)=(58, 113) already exists.
+2026-12-27 04:24:21.465 +07 [21516] STATEMENT:  
+	        INSERT INTO receive_requests (post_id, requester_id, message, receive_method)
+	        VALUES ($1, $2, $3, $4)
+	        RETURNING id
+	        
+2026-12-27 04:26:34.477 +07 [30936] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:26:34.477 +07 [30936] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:26:34.477 +07 [30936] STATEMENT:  UPDATE reviews SET rating = 1 WHERE id = $1
+2026-12-27 04:26:56.768 +07 [30936] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-27 04:26:56.768 +07 [30936] DETAIL:  Key (email)=(sys-e271945883c9@example.com) already exists.
+2026-12-27 04:26:56.768 +07 [30936] STATEMENT:  INSERT INTO users (full_name, email, password_hash) VALUES ('Trùng Email', $1, 'x')
+2026-12-27 04:26:56.770 +07 [30936] ERROR:  new row for relation "users" violates check constraint "chk_users_email_format"
+2026-12-27 04:26:56.770 +07 [30936] DETAIL:  Failing row contains (241, Trùng Email, abc, x, null, null, user, 2026-12-26 21:26:56.769408+00, active, null, null).
+2026-12-27 04:26:56.770 +07 [30936] STATEMENT:  INSERT INTO users (full_name, email, password_hash) VALUES ('Trùng Email', $1, 'x')
+2026-12-27 04:26:57.218 +07 [30936] ERROR:  new row for relation "posts" violates check constraint "chk_posts_title_length"
+2026-12-27 04:26:57.218 +07 [30936] DETAIL:  Failing row contains (104, 242, 1, Áo, Mô tả, used, Hà Nội, null, available, 2026-12-26 21:26:57.218481+00, 2026-12-26 21:26:57.218481+00, null, null, null, null).
+2026-12-27 04:26:57.218 +07 [30936] STATEMENT:  INSERT INTO posts (owner_id, category_id, title, description, item_condition, location, status) VALUES ($1, 1, $2, 'Mô tả', 'used', 'Hà Nội', $3)
+2026-12-27 04:26:57.219 +07 [30936] ERROR:  new row for relation "posts" violates check constraint "chk_posts_status"
+2026-12-27 04:26:57.219 +07 [30936] DETAIL:  Failing row contains (105, 242, 1, Áo khoác dày, Mô tả, used, Hà Nội, null, sold, 2026-12-26 21:26:57.219312+00, 2026-12-26 21:26:57.219312+00, null, null, null, null).
+2026-12-27 04:26:57.219 +07 [30936] STATEMENT:  INSERT INTO posts (owner_id, category_id, title, description, item_condition, location, status) VALUES ($1, 1, $2, 'Mô tả', 'used', 'Hà Nội', $3)
+2026-12-27 04:26:57.709 +07 [30936] ERROR:  update or delete on table "categories" violates foreign key constraint "posts_category_id_fkey" on table "posts"
+2026-12-27 04:26:57.709 +07 [30936] DETAIL:  Key (id)=(3) is still referenced from table "posts".
+2026-12-27 04:26:57.709 +07 [30936] STATEMENT:  DELETE FROM categories WHERE id = $1
+2026-12-27 04:26:58.670 +07 [30936] ERROR:  duplicate key value violates unique constraint "uq_requests_active_per_requester"
+2026-12-27 04:26:58.670 +07 [30936] DETAIL:  Key (post_id, requester_id)=(107, 244) already exists.
+2026-12-27 04:26:58.670 +07 [30936] STATEMENT:  INSERT INTO receive_requests (post_id, requester_id, receive_method) VALUES ($1, $2, 'direct')
+2026-12-27 04:27:00.176 +07 [30936] ERROR:  duplicate key value violates unique constraint "uq_requests_one_accepted_per_post"
+2026-12-27 04:27:00.176 +07 [30936] DETAIL:  Key (post_id)=(108) already exists.
+2026-12-27 04:27:00.176 +07 [30936] STATEMENT:  UPDATE receive_requests SET status = 'accepted' WHERE id = $1
+2026-12-27 04:27:01.306 +07 [30936] ERROR:  new row for relation "handovers" violates check constraint "chk_handovers_completed_at"
+2026-12-27 04:27:01.306 +07 [30936] DETAIL:  Failing row contains (60, 88, 109, direct, null, null, completed, 2026-12-26 21:27:01.284216+00, 2026-12-26 21:27:01.300892+00, null).
+2026-12-27 04:27:01.306 +07 [30936] STATEMENT:  UPDATE handovers SET status = 'completed' WHERE id = $1
+2026-12-27 04:27:02.559 +07 [30936] ERROR:  Chỉ đánh giá được khi bàn giao đã hoàn thành hoặc đã hủy
+2026-12-27 04:27:02.559 +07 [30936] CONTEXT:  PL/pgSQL function check_review_rules() line 25 at RAISE
+2026-12-27 04:27:02.559 +07 [30936] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:27:03.768 +07 [30936] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:27:03.768 +07 [30936] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:27:03.768 +07 [30936] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:27:04.329 +07 [30936] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:27:04.329 +07 [30936] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:27:04.329 +07 [30936] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:27:04.991 +07 [30936] ERROR:  new row for relation "users" violates check constraint "chk_users_locked_at"
+2026-12-27 04:27:04.991 +07 [30936] DETAIL:  Failing row contains (256, Người Test, sys-d435d49a07b2@example.com, $2b$12$4IWk3EWOzi7rt8L22U55Bu48db.uZ9rTefsh4gPZlyzcGQw1a/qWm, null, null, user, 2026-12-26 21:27:04.749191+00, locked, null, null).
+2026-12-27 04:27:04.991 +07 [30936] STATEMENT:  UPDATE users SET status = 'locked' WHERE id = $1
+2026-12-27 04:28:23.952 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:28:48.635 +07 [20268] LOG:  checkpoint complete: wrote 229 buffers (1.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=24.502 s, sync=0.118 s, total=24.683 s; sync files=146, longest=0.003 s, average=0.001 s; distance=2268 kB, estimate=16410 kB; lsn=0/393A980, redo lsn=0/393A948
+2026-12-27 04:30:59.994 +07 [28076] ERROR:  Chỉ đánh giá được khi bàn giao đã hoàn thành hoặc đã hủy
+2026-12-27 04:30:59.994 +07 [28076] CONTEXT:  PL/pgSQL function check_review_rules() line 25 at RAISE
+2026-12-27 04:30:59.994 +07 [28076] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:30:59.995 +07 [28076] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:30:59.995 +07 [28076] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:30:59.995 +07 [28076] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:30:59.996 +07 [28076] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:30:59.996 +07 [28076] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:30:59.996 +07 [28076] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:30:59.997 +07 [28076] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:30:59.997 +07 [28076] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:30:59.997 +07 [28076] STATEMENT:  UPDATE reviews SET rating = 1 WHERE id = $1
+2026-12-27 04:30:59.998 +07 [28076] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:30:59.998 +07 [28076] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:30:59.998 +07 [28076] STATEMENT:  UPDATE reviews SET comment = 'Sửa lại' WHERE id = $1
+2026-12-27 04:31:00.000 +07 [28076] ERROR:  duplicate key value violates unique constraint "uq_reviews_handover_reviewer"
+2026-12-27 04:31:00.000 +07 [28076] DETAIL:  Key (handover_id, reviewer_id)=(12, 82) already exists.
+2026-12-27 04:31:00.000 +07 [28076] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5) RETURNING id
+2026-12-27 04:33:23.648 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:33:56.623 +07 [20268] LOG:  checkpoint complete: wrote 304 buffers (1.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=32.764 s, sync=0.189 s, total=32.976 s; sync files=195, longest=0.005 s, average=0.001 s; distance=1963 kB, estimate=14965 kB; lsn=0/3B6E100, redo lsn=0/3B25850
+2026-12-27 04:34:02.398 +07 [28952] ERROR:  Đánh giá đã gửi không sửa được
+2026-12-27 04:34:02.398 +07 [28952] CONTEXT:  PL/pgSQL function check_review_rules() line 10 at RAISE
+2026-12-27 04:34:02.398 +07 [28952] STATEMENT:  UPDATE reviews SET rating = 1 WHERE id = $1
+2026-12-27 04:34:23.392 +07 [28952] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-27 04:34:23.392 +07 [28952] DETAIL:  Key (email)=(sys-b6bbfeb57f4e@example.com) already exists.
+2026-12-27 04:34:23.392 +07 [28952] STATEMENT:  INSERT INTO users (full_name, email, password_hash) VALUES ('Trùng Email', $1, 'x')
+2026-12-27 04:34:23.393 +07 [28952] ERROR:  new row for relation "users" violates check constraint "chk_users_email_format"
+2026-12-27 04:34:23.393 +07 [28952] DETAIL:  Failing row contains (241, Trùng Email, abc, x, null, null, user, 2026-12-26 21:34:23.393015+00, active, null, null).
+2026-12-27 04:34:23.393 +07 [28952] STATEMENT:  INSERT INTO users (full_name, email, password_hash) VALUES ('Trùng Email', $1, 'x')
+2026-12-27 04:34:23.874 +07 [28952] ERROR:  new row for relation "posts" violates check constraint "chk_posts_title_length"
+2026-12-27 04:34:23.874 +07 [28952] DETAIL:  Failing row contains (104, 242, 1, Áo, Mô tả, used, Hà Nội, null, available, 2026-12-26 21:34:23.874192+00, 2026-12-26 21:34:23.874192+00, null, null, null, null).
+2026-12-27 04:34:23.874 +07 [28952] STATEMENT:  INSERT INTO posts (owner_id, category_id, title, description, item_condition, location, status) VALUES ($1, 1, $2, 'Mô tả', 'used', 'Hà Nội', $3)
+2026-12-27 04:34:23.875 +07 [28952] ERROR:  new row for relation "posts" violates check constraint "chk_posts_status"
+2026-12-27 04:34:23.875 +07 [28952] DETAIL:  Failing row contains (105, 242, 1, Áo khoác dày, Mô tả, used, Hà Nội, null, sold, 2026-12-26 21:34:23.874928+00, 2026-12-26 21:34:23.874928+00, null, null, null, null).
+2026-12-27 04:34:23.875 +07 [28952] STATEMENT:  INSERT INTO posts (owner_id, category_id, title, description, item_condition, location, status) VALUES ($1, 1, $2, 'Mô tả', 'used', 'Hà Nội', $3)
+2026-12-27 04:34:24.340 +07 [28952] ERROR:  update or delete on table "categories" violates foreign key constraint "posts_category_id_fkey" on table "posts"
+2026-12-27 04:34:24.340 +07 [28952] DETAIL:  Key (id)=(3) is still referenced from table "posts".
+2026-12-27 04:34:24.340 +07 [28952] STATEMENT:  DELETE FROM categories WHERE id = $1
+2026-12-27 04:34:25.270 +07 [28952] ERROR:  duplicate key value violates unique constraint "uq_requests_active_per_requester"
+2026-12-27 04:34:25.270 +07 [28952] DETAIL:  Key (post_id, requester_id)=(107, 244) already exists.
+2026-12-27 04:34:25.270 +07 [28952] STATEMENT:  INSERT INTO receive_requests (post_id, requester_id, receive_method) VALUES ($1, $2, 'direct')
+2026-12-27 04:34:26.681 +07 [28952] ERROR:  duplicate key value violates unique constraint "uq_requests_one_accepted_per_post"
+2026-12-27 04:34:26.681 +07 [28952] DETAIL:  Key (post_id)=(108) already exists.
+2026-12-27 04:34:26.681 +07 [28952] STATEMENT:  UPDATE receive_requests SET status = 'accepted' WHERE id = $1
+2026-12-27 04:34:27.620 +07 [28952] ERROR:  new row for relation "handovers" violates check constraint "chk_handovers_completed_at"
+2026-12-27 04:34:27.620 +07 [28952] DETAIL:  Failing row contains (60, 88, 109, direct, null, null, completed, 2026-12-26 21:34:27.609291+00, 2026-12-26 21:34:27.617243+00, null).
+2026-12-27 04:34:27.620 +07 [28952] STATEMENT:  UPDATE handovers SET status = 'completed' WHERE id = $1
+2026-12-27 04:34:28.564 +07 [28952] ERROR:  Chỉ đánh giá được khi bàn giao đã hoàn thành hoặc đã hủy
+2026-12-27 04:34:28.564 +07 [28952] CONTEXT:  PL/pgSQL function check_review_rules() line 25 at RAISE
+2026-12-27 04:34:28.564 +07 [28952] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:34:29.503 +07 [28952] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:34:29.503 +07 [28952] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:34:29.503 +07 [28952] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:34:29.956 +07 [28952] ERROR:  Chỉ người cho và người nhận của lượt bàn giao được đánh giá nhau
+2026-12-27 04:34:29.956 +07 [28952] CONTEXT:  PL/pgSQL function check_review_rules() line 29 at RAISE
+2026-12-27 04:34:29.956 +07 [28952] STATEMENT:  INSERT INTO reviews (handover_id, reviewer_id, reviewee_id, rating) VALUES ($1, $2, $3, 5)
+2026-12-27 04:34:30.409 +07 [28952] ERROR:  new row for relation "users" violates check constraint "chk_users_locked_at"
+2026-12-27 04:34:30.409 +07 [28952] DETAIL:  Failing row contains (256, Người Test, sys-dfa0723396c1@example.com, $2b$12$qKcJDOsYG24vlpzpuVhW6.v13/0/nQGGtzGVrRGWXNGsHngdfwlwG, null, null, user, 2026-12-26 21:34:30.177987+00, locked, null, null).
+2026-12-27 04:34:30.409 +07 [28952] STATEMENT:  UPDATE users SET status = 'locked' WHERE id = $1
+2026-12-27 04:38:23.647 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:38:41.751 +07 [20268] LOG:  checkpoint complete: wrote 146 buffers (0.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=17.773 s, sync=0.243 s, total=18.105 s; sync files=75, longest=0.014 s, average=0.004 s; distance=1070 kB, estimate=13576 kB; lsn=0/3C35910, redo lsn=0/3C31150
+2026-12-27 04:39:38.993 +07 [11092] LOG:  could not reserve shared memory region (addr=00000181B7640000) for child 00000000000014E8: error code 487
+2026-12-27 04:43:23.838 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:43:26.178 +07 [20268] LOG:  checkpoint complete: wrote 21 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.221 s, sync=0.093 s, total=2.344 s; sync files=21, longest=0.009 s, average=0.005 s; distance=24 kB, estimate=12221 kB; lsn=0/3C37378, redo lsn=0/3C37340
+2026-12-27 04:48:23.203 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:48:26.660 +07 [20268] LOG:  checkpoint complete: wrote 31 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.391 s, sync=0.039 s, total=3.458 s; sync files=23, longest=0.004 s, average=0.002 s; distance=12 kB, estimate=11000 kB; lsn=0/3C3A590, redo lsn=0/3C3A558
+2026-12-27 04:53:23.663 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:53:25.549 +07 [20268] LOG:  checkpoint complete: wrote 18 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.846 s, sync=0.023 s, total=1.887 s; sync files=18, longest=0.004 s, average=0.002 s; distance=28 kB, estimate=9903 kB; lsn=0/3C418E8, redo lsn=0/3C418B0
+2026-12-27 04:58:23.554 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 04:58:23.683 +07 [20268] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.111 s, sync=0.003 s, total=0.130 s; sync files=2, longest=0.002 s, average=0.002 s; distance=4 kB, estimate=8913 kB; lsn=0/3C42968, redo lsn=0/3C42930
+2026-12-27 05:03:23.711 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 05:03:24.048 +07 [20268] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.165 s, sync=0.076 s, total=0.346 s; sync files=2, longest=0.048 s, average=0.038 s; distance=4 kB, estimate=8022 kB; lsn=0/3C43AB0, redo lsn=0/3C43A78
+2026-12-27 05:13:23.063 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 05:13:28.901 +07 [20268] LOG:  checkpoint complete: wrote 53 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.803 s, sync=0.021 s, total=5.840 s; sync files=22, longest=0.002 s, average=0.001 s; distance=39 kB, estimate=7224 kB; lsn=0/3C4DA28, redo lsn=0/3C4D9F0
+2026-12-27 09:01:33.595 +07 [11092] LOG:  could not reserve shared memory region (addr=00000181B7640000) for child 0000000000001114: error code 487
+2026-12-27 10:18:24.360 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 10:18:27.365 +07 [20268] LOG:  checkpoint complete: wrote 27 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.904 s, sync=0.030 s, total=3.014 s; sync files=27, longest=0.003 s, average=0.002 s; distance=30 kB, estimate=6504 kB; lsn=0/3C553A0, redo lsn=0/3C55368
+2026-12-27 10:33:24.385 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 10:33:28.351 +07 [20268] LOG:  checkpoint complete: wrote 36 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.888 s, sync=0.044 s, total=3.967 s; sync files=32, longest=0.005 s, average=0.002 s; distance=116 kB, estimate=5865 kB; lsn=0/3C72438, redo lsn=0/3C72400
+2026-12-27 12:33:24.605 +07 [20268] LOG:  checkpoint starting: time
+2026-12-27 12:33:25.444 +07 [20268] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.796 s, sync=0.008 s, total=0.843 s; sync files=6, longest=0.002 s, average=0.002 s; distance=7 kB, estimate=5280 kB; lsn=0/3C742E0, redo lsn=0/3C742A8

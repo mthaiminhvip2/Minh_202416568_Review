@@ -1,0 +1,10 @@
+warning: in the working copy of 'frontend/js/components/header.js', LF will be replaced by CRLF the next time Git touches it
+frontend/js/components/header.js | 93 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 75 insertions(+), 18 deletions(-)
+warning: in the working copy of 'frontend/js/components/header.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/js/components/header.js', LF will be replaced by CRLF the next time Git touches it
+[review/202416568-notifications 3b9fe63] Fix notification history, read filters and navigation on unavailable read service
+ 1 file changed, 75 insertions(+), 18 deletions(-)
+3b9fe637d95f2ae58bb1ad945792b3fffb5094f8
+api-fix-202416568 46571 PID 19820 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\api-fix-202416568-042938 -m uvicorn app.main:app --host 127.0.0.1 --port 46571
+web-fix-202416568 46572 PID 33440 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\web-fix-202416568-042938 -u ..\..\tools\static08.py 46572

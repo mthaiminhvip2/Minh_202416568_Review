@@ -1,0 +1,7 @@
+Length 295 288 head eq normalized True
+SHA of actual file, HEAD 1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b 1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b
+run15 b'' b'' b''
+run08 b'' b'' b''
+fix08 b'' b'' b''
+sources\original08.zip 292 7d04f0423e6cbd39e3a6f3bc335f6493ebe49c11a4dac688e1885ec3ced95606 None
+sources\original15.zip 596 0bdcbc99785ef0aee45b5b311ccbbf878327071ab6e696cd561d3ba546f20a17 None

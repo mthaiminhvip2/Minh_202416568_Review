@@ -1,0 +1,24 @@
+1 {'A1': 'DR | REVIEW RECORD'}
+2 {'A2': 'Định danh reviewer'}
+3 {'A3': 'Thông tin định danh được tự động lấy từ UR - Review Record. Điền cột D, F, G; cột E được tự động tính. Thay toàn bộ dữ liệu minh họa bằng kết quả thực tế.'}
+4 {'A4': 'Chạy sản phẩm từ mã nguồn; sửa ít nhất 1 lỗi L3 trở lên hoặc 2 lỗi L2. Với KHAC, ghi đối tượng, tình huống và căn cứ tại cột G.'}
+5 {'A5': 'L1: lỗi chữ/giao diện đơn thuần. L2: lỗi logic cục bộ. L3: lỗi nghiệp vụ/dữ liệu. L4: lỗi kiến trúc/nghiêm trọng. Dùng AI khi giảng viên kiểm tra: 0 điểm quá trình.'}
+6 {'A6': 'Task ID', 'B6': 'Subtask ID', 'C6': 'Nhiệm vụ review / tình huống', 'D6': 'Đối tượng đã review', 'E6': 'Finding ID (tự động tính)', 'F6': 'Minh chứng (link)', 'G6': 'Nội dung ghi nhận'}
+7 {'A7': 'DR01', 'B7': 'DR01-01', 'C7': 'Clone, build và chạy từ source', 'D7': 'Repo demo / README', 'E7': '—', 'F7': 'https://example.invalid/repo', 'G7': 'Clone sạch, build/start được; chuẩn bị môi trường live'}
+8 {'A8': 'DR01', 'B8': 'DR01-KHAC', 'C8': 'Khác'}
+9 {'A9': 'DR02', 'B9': 'DR02-01', 'C9': 'So khớp kiến trúc với code (hướng dẫn riêng)'}
+10 {'A10': 'DR02', 'B10': 'DR02-KHAC', 'C10': 'Khác'}
+11 {'A11': 'DR03', 'B11': 'DR03-01', 'C11': 'Kiểm tra logic nghiệp vụ'}
+12 {'A12': 'DR03', 'B12': 'DR03-KHAC', 'C12': 'Khác'}
+13 {'A13': 'DR04', 'B13': 'DR04-01', 'C13': 'Đối chiếu ERD với code / dữ liệu', 'D13': 'ERD, Orders Entity', 'F13': 'https://example.invalid/erd', 'G13': '1/2 mẫu đối chiếu khớp'}
+14 {'A14': 'DR04', 'B14': 'DR04-KHAC', 'C14': 'Khác'}
+15 {'A15': 'DR05', 'B15': 'DR05-01', 'C15': 'Kiểm tra test case và chạy test'}
+16 {'A16': 'DR05', 'B16': 'DR05-KHAC', 'C16': 'Khác'}
+17 {'A17': 'DR06', 'B17': 'DR06-01', 'C17': 'Kiểm tra Design Pattern'}
+18 {'A18': 'DR06', 'B18': 'DR06-KHAC', 'C18': 'Khác'}
+19 {'A19': 'DR07', 'B19': 'DR07-01', 'C19': 'Truy vết yêu cầu – thiết kế – code – test'}
+20 {'A20': 'DR07', 'B20': 'DR07-KHAC', 'C20': 'Khác'}
+21 {'A21': 'DR08', 'B21': 'DR08-01', 'C21': 'Kiểm chứng đóng góp GitHub (hướng dẫn riêng)'}
+22 {'A22': 'DR08', 'B22': 'DR08-KHAC', 'C22': 'Khác'}
+['A1:G1', 'A3:G3', 'A4:G4', 'A5:G5']
+{'A1': 'IFERROR(__xludf.DUMMYFUNCTION("""DR | REVIEW RECORD""&IF($B$2="""","""","" — Nhóm được review: ""&IFERROR(REGEXEXTRACT(TO_TEXT($B$2),""(?i)(?:^|\\s)DR\\s+(SE_[A-Za-z0-9]+)""),""KIỂM TRA""))"),"DR | REVIEW RECORD")', 'B2': 'IF(\'UR - Review Record\'!B2="","",\'UR - Review Record\'!B2)', 'E7': 'IFERROR(__xludf.DUMMYFUNCTION("IFERROR(TEXTJOIN("", "",TRUE,FILTER(\'DR - Findings\'!$A$7:$A999,\'DR - Findings\'!$C$7:$C999=B7)),IF(D7="""","""",""—""))"),"—")'}

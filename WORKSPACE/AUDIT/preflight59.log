@@ -1,0 +1,13 @@
+UR - Review Record {'touched': 73, 'protected': 25, 'filled_examples': 24, 'empty_examples': 0, 'links': 48, 'dates': 0, 'new_inputs': 49}
+UR - Findings {'touched': 75, 'protected': 996, 'filled_examples': 30, 'empty_examples': 3, 'links': 8, 'dates': 8, 'new_inputs': 45}
+UR - Checklist {'touched': 300, 'protected': 150, 'filled_examples': 4, 'empty_examples': 0, 'links': 67, 'dates': 0, 'new_inputs': 296}
+DR - Review Record {'touched': 48, 'protected': 18, 'filled_examples': 6, 'empty_examples': 0, 'links': 32, 'dates': 0, 'new_inputs': 42}
+DR - Findings {'touched': 33, 'protected': 996, 'filled_examples': 17, 'empty_examples': 1, 'links': 12, 'dates': 2, 'new_inputs': 16}
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\sync_preflight_202416568.py", line 83, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\sync_preflight_202416568.py", line 50, in main
+    assert set(fields)&set(formulas(cur))=={'O7','P7'}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

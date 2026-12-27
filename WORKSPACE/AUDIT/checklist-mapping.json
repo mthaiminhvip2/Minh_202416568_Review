@@ -1,0 +1,3983 @@
+{
+ "U": [
+  {
+   "row": 7,
+   "template": "Product Vision",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "Git",
+     "https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/product-vision.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có Vision 1.0 trong kho. Không có hàng tương ứng trong checklist nhóm."
+  },
+  {
+   "row": 8,
+   "template": "Product Backlog",
+   "src": 2,
+   "label": "Product Backlog / Feature Specs (F01-F07)",
+   "qty": [
+    7,
+    7
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "Có 7 đặc tả phân hệ F01-F07. Số hoàn thành là số đặc tả hiện có.",
+   "links": [
+    [
+     "N2",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/docs/specs"
+    ]
+   ],
+   "actual": [
+    7,
+    7,
+    7
+   ],
+   "review": "Bảy tệp F01–F07 đều có US và AC. Đây là đặc tả theo tính năng, chưa thấy bảng ưu tiên riêng."
+  },
+  {
+   "row": 9,
+   "template": "Sprint Backlogs",
+   "src": 3,
+   "label": "Sprint Backlogs",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "N3",
+     "https://husteduvn.sharepoint.com/:x:/r/sites/20261-IT3180-172880-NhpmnCNPM/_layouts/15/doc2.aspx?sourcedoc=%7B12819F4B-BD60-4492-B525-F0EB619C4412%7D&file=Nh%C3%B3m%2015.xlsx&action=default&mobileredirect=true&wdOrigin=TEAMS-ASSIGN-CLIENT.ASSIGN-STUD-VIEW.STUD"
+    ]
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "BLOCKED. SharePoint N3 từ chối quyền xem. Không suy số Sprint đã kiểm từ slide."
+  },
+  {
+   "row": 10,
+   "template": "User Stories",
+   "src": 4,
+   "label": "User Stories (F01-F07)",
+   "qty": [
+    26,
+    26
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "26 User Story ID duy nhất; có 58 AC và 58 TC ID trong đặc tả.",
+   "links": [
+    [
+     "N4",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/docs/specs"
+    ]
+   ],
+   "actual": [
+    26,
+    7,
+    3
+   ],
+   "review": "Đếm 26 mã trong bảy tệp. Bảy US được nghiệm thu theo 15 AC, ba US đạt toàn bộ mẫu."
+  },
+  {
+   "row": 11,
+   "template": "Prototype / Wireframe",
+   "src": 5,
+   "label": "Prototype / Wireframe",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Prototype HTML tĩnh gồm 4 luồng: danh sách đơn, tạo đơn POS, nhập trạm và tra cứu công khai; dữ liệu minh họa, không kết nối backend.",
+   "links": [
+    [
+     "N5",
+     "https://github.com/love2206nm/IT3180_Project/blob/main/docs/prototype-wireframe.html"
+    ]
+   ],
+   "actual": [
+    1,
+    4,
+    4
+   ],
+   "review": "Một HTML. Bốn màn có đối ứng. Điểm này chỉ kiểm sự hiện diện, các sai lệch nằm ở UR03."
+  },
+  {
+   "row": 12,
+   "template": "UML Diagrams",
+   "src": 6,
+   "label": "UML Diagrams",
+   "qty": [
+    6,
+    6
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    6,
+    null,
+    null
+   ],
+   "review": "Sáu loại tài liệu hoặc sơ đồ. Component và Deployment dùng biểu đồ luồng."
+  },
+  {
+   "row": 13,
+   "template": "Use Case Diagram",
+   "src": 7,
+   "label": "Use Case Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Sơ đồ Use Case dạng Mermaid trong docs/system/use_cases.md.",
+   "links": [
+    [
+     "N7",
+     "https://github.com/love2206nm/IT3180_Project/blob/main/docs/system/use_cases.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có sơ đồ Mermaid và ma trận vai trò trong use_cases.md."
+  },
+  {
+   "row": 14,
+   "template": "Activity Diagram",
+   "src": 8,
+   "label": "Activity Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    1,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "N8",
+     "https://www.plantuml.com/plantuml/uml/bLLFRzn45B_xKpoLItAYY2XKv42TNJiDIJRfngdWj79jnnwjFLwyupGh50dK0mU4H2KkAAh8ia8LHH658Y5sXJXCrEzXFWblx9djnDukpINApipxy_lpdkyEcPknF8aDHbWSWEanSaBO2Dh43JCtWN-_-0uUyDzf25TFYjbJ0gV5x19Y_ZV-VZMc4F4Bl6i7CJa9iX7SonyQnh1FwC0LqSF8zTD715ySk_4mq6vSLUXp0s3JzVfXbkRKRwLnci4xzXtRj5lY9ity89EdwsiVhDtPD40qbwJKRuHPjhrksze3FVhsxVNrbiXvA23Bm_VMpVVNJ3oqg5-lOgUKTTm4ISc86njd24n46WOYGBP8Ik5M9-8_KZWX_3a5bXNJSGBlWjdUs-xSAf5zk8Lq4HZnvpbunVHP3WmVfOgyj9Z-wG591cd6ghCD32B7iD89Nxqe-VRvNqYVnr_2P_cec7r9zGmVhGAB0WehBVvo5IEneAFbJuhPENbJbQhErRVu4mz5jOa7OJ7z5V68E8KdvbElgjciXlLsecBs0waUL24qn6TyJC1qUlUEDgjQ0SeFApiH_uE6RnFRwbgcOxKtrDFxEV-PGS8dsDpqaag0_OX81w8xf_ye3UPHMtXF8n4Wcu4JVW5kxXC6SHhArgXFZerwYvBCsI_WOPTFT0shi25B1uQAbgeXCRhM6FXiX3q9Si-zijlJl9Z-n20aRhf0l5OaD7vCwsIOdPQrkrlH8M694VHJMQA9IhQt21HA_iAL169W2hvB8nZoiHULM9_Y7K6dvJ0eaMyeb6847aKa3fHjl0WpbLY02HamNjGHMUMTfm15ATuZOZASuxt160bgi9TlfEvIJELiszn6RdgcurXx1uxaQ8TWtGIpQL3XC2A3GP219uPALghFWluEQqu641UphnPwVujNirDIaQeeaN2Pclj7Ji_Ux_RQrkxs0wlxgUxMceeD-HgkR4er5r_tzfbndN3PwfnT1yD_yo0Y29MMYbPpzPgShRhA2ndv15sa9kvWlrsIYTlaQwI0NsuiUZN4lg65Jxs8NsBkq_8EXpbNpE9CuVt_iIhPjDetfbER9cdbSaGVOdOoJ-PSFQPXrMoCioqv4l32PXbb9pv133YWUXoJihdAlVsed3psMjGciyk0TotdgDlf7LYTzdPdIpRGGBeyHtE2TFFeDiB_v0fGkGs1rT7JAHinF1FKNjHwbFXklWZgvgcjbwhlvJmfVpJTWTYGCobROwUjQXk-T6if9Yrctm_gS9ODslm3FOWGeqnG9SnBOtZkt787rHDqaBWOfdpC0B-NDLZNT3-hbx-Fdvi95VPUIAUsAQilQ09Cx9Dg2vu6oRK-TNCVObFgRHzTUzwaeJdhCfcQPic73WVlElPsTyzgBpUolWErj78WrJo_iKhN-jXgELYauVIpnT_CweTKdKa56_98P39TzTSeT_5T_94dyNy0"
+    ],
+    [
+     "O8",
+     "https://drive.google.com/drive/folders/1c5qk9Js6V52wkw8dEDt9VGSt9ON2pNhC"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Một sơ đồ tổng quát N8. Đã đọc thêm tám luồng UC trong O8."
+  },
+  {
+   "row": 15,
+   "template": "Class Diagram",
+   "src": 9,
+   "label": "Class Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "N9",
+     "https://www.plantuml.com/plantuml/svg/hLbVSzis37_tdRy3pqzgqsJT7dsxNbLPRhmbZizsibjVShH4srmaqIEfP5xNxpvG52LIVvoasqj24J-080028FrHICnbdYPeGXBwIFZnCjzCM8ff5YHOY0d5EuxJuK1IcH0RXCwHng42Y2faGhOIIOOutUqbYYadaQGi6mx40yqE633eWAC7l2ChUGIPYewpNK9iHAHa-b9okiabcKKiMz6_2Ne_7EnfJ1193_A8Kf9k21V3mN1GIaIZKgSm0uKf4IFqTJX0MXow5OJhRmJQqtYC12oGxT0_ACkLg6AG90QnppUpPq4v2CrmIWpEp1zWnIV6uqiizatQ5lZd7Jm4T4zQWlOi0-H2_PiN6XWAPmaGrAwMJ9bFpu97PIxq_AeO6meOGLwn7SryEKOJB8cpbJD4XG-kUYJUcp7QC129ivgqsjF3WV0EMhG7zn482IyZJvVAPe1vP3GsWFmGms8BphOq8PxP_3kzimOs9bZf07YlGUcRJrZqOCzzK_5WNAu2zHKUZrZSSagNSt4SSo94orMSFT8iQi5ZghuZsPn_mjnLgTQaxVK6mBWPTcXx-QGN-qpORtJjkbcsPHw5FtrcDddX2sZxtq_OQxtn7UQDYOWuFQZ4r8auGocMqPu8NtlQCskyAwIwfdLCSSFZrsKPoI5t0JqeThkslYexv9oJJ5w-91s12dINaRWyhiyp29A1mbtPI5CMlUb7q_tkem1PdQYGw19iQFsY3Q8INWvgZwSa4-0y82rqwfzKKrRu-2dBCuYBQrZXMEcjJ0FgJ0bfK0xu24BafwEIMWuRj5Lvx1RsPyDH1bE4Wek8ouC2fKtLC02v8P_Yl_f86PD4z0HhX3C87DY-2kWryw2exqYfHrSodz8C9uhSbIKu-JE7gYs2cqa7DSNymUSSTX7xAYIzVKV6rr6uPgPe21ED3PmILkOE4dlWi80b2VG3f0c4W81QEeNog9Oj3EHjuIldP4cmO5c7u2MHESyM4ALWCAyN00itQ63DY2GUxnAi4-AoZCyYCKBMFuY-p6Z509JUr-G5fZXFPCSNTIUGrzaf8GTE7YdBHKV8DYH1RJyHruul-aeQPsmxI-6itlAa1mF57Eka730m08Gf17rJ4pW8FUmH-4og2D7zJSiR4D8h8g6JLMVtDSuG5LVGKPHEbp7HcuhhKv-1LLwGh2MJE0bwybf1B7mZ0arkw56wpp62wyR-76DC4FVsZjP1Q-MRW6LRobDzr9hjewPvbH5QH_yFo0Wr-Hrg7Sn-7q-8XCZyFu-TdQGi1u0AtvoBo1rESe9kDafvznfYb_XQiqU5TmDBMGx4q28pahRbTYGZlCpXxRxX344UnudmcDmJVg9ZiNlCbwbZ6lU6Ff9TO_40lKV1fBHosL-eJrdhQrr02Y6lwkvw6iBk_bmPKaw1tVHwtwjugnEfj_14r6tuCrnjcwSo8TbExeFM_1EDkwRtXQ3clAfPIPGd40ntBCbJehR_MxMcsf4BXnr_eac2DmdfWpbRA-AytWvEknACRd-YOzDyS5kgR6Tbh3CayetgVcKtbOelXBEEZD7l3aNTCWwz-zryulhHpH5MSVbQNu_XpI1NsRtX8PRjEWXdHPYfLW4QBgEB2pWPDz-wtYqWKIgPKY1F7Wz4l2ap1m71rKtVgEnFhcTpFRoy_NH_xS_zp-6odbYj_UbKVwukPuk5ffM6g2IMrTx83DQpkr2FPtFxw-ec-3MSD2LKry_d1DXCTfTHiWNBq5zhyI1ZVG_ww_7DxVf-UhEyduHN86dvkvujlmp3r9zTXPDxVxqEhnThFRSCrxVB-VqYd4zcyy_sdE4A_7aGNbsrDrKr_qQx5GWnbbs6GQZMxc5ojtKxN_YpShbwj0odjo2mjMv7PJQ2d6q4D_FfR7aTLk9-2ODr9QwGMBnrZTvVNBmTeVFp3yNmnr7n7ZBM_Sfme3v6CFdp-Rc1EXTv5wW5M5XzqnqxrrDhuMvmwtuw76ZIg0DVzyrZKvTFAcFZzxOwps3BBhdJ8cxBU59k4ohgFVPOfSbHDJd3WKjIAxtjuIjxd35SBjL0z5YqcwSoQwdZnSK7wqNHcJAjeZAIchDUdlI2QjAv6zJJrdMwDMdGxeuLeBDJBRLIrh0xbx5-CjFg6LE11JenMWU5SfgniVCOOyDSATRBI3_8UUMmOQQ_6JUVEHnPhLvYRBrwsCZHJwEoF1UjFVgXUk10Ms8MhgFTCerT1SVLrQlf2CLWvBltZmQoZ2aRRpVBodFgVW5bK4gM8hOjeaebhUAr_WZcI0eDbFu2OQv-6u0BAbWRsD7cY6OJjAKaYOlx2bHBgAiereKp1OSb26Sny0YMF6e6u6VmAC8u_1HmCHo0suehpd3m4ORmgyTmy2y0"
+    ],
+    [
+     "O9",
+     "https://www.plantuml.com/plantuml/uml/bLLFRzn45B_xKpoLItAYY2XKv42TNJiDIJRfngdWj79jnnwjFLwyupGh50dK0mU4H2KkAAh8ia8LHH658Y5sXJXCrEzXFWblx9djnDukpINApipxy_lpdkyEcPknF8aDHbWSWEanSaBO2Dh43JCtWN-_-0uUyDzf25TFYjbJ0gV5x19Y_ZV-VZMc4F4Bl6i7CJa9iX7SonyQnh1FwC0LqSF8zTD715ySk_4mq6vSLUXp0s3JzVfXbkRKRwLnci4xzXtRj5lY9ity89EdwsiVhDtPD40qbwJKRuHPjhrksze3FVhsxVNrbiXvA23Bm_VMpVVNJ3oqg5-lOgUKTTm4ISc86njd24n46WOYGBP8Ik5M9-8_KZWX_3a5bXNJSGBlWjdUs-xSAf5zk8Lq4HZnvpbunVHP3WmVfOgyj9Z-wG591cd6ghCD32B7iD89Nxqe-VRvNqYVnr_2P_cec7r9zGmVhGAB0WehBVvo5IEneAFbJuhPENbJbQhErRVu4mz5jOa7OJ7z5V68E8KdvbElgjciXlLsecBs0waUL24qn6TyJC1qUlUEDgjQ0SeFApiH_uE6RnFRwbgcOxKtrDFxEV-PGS8dsDpqaag0_OX81w8xf_ye3UPHMtXF8n4Wcu4JVW5kxXC6SHhArgXFZerwYvBCsI_WOPTFT0shi25B1uQAbgeXCRhM6FXiX3q9Si-zijlJl9Z-n20aRhf0l5OaD7vCwsIOdPQrkrlH8M694VHJMQA9IhQt21HA_iAL169W2hvB8nZoiHULM9_Y7K6dvJ0eaMyeb6847aKa3fHjl0WpbLY02HamNjGHMUMTfm15ATuZOZASuxt160bgi9TlfEvIJELiszn6RdgcurXx1uxaQ8TWtGIpQL3XC2A3GP219uPALghFWluEQqu641UphnPwVujNirDIaQeeaN2Pclj7Ji_Ux_RQrkxs0wlxgUxMceeD-HgkR4er5r_tzfbndN3PwfnT1yD_yo0Y29MMYbPpzPgShRhA2ndv15sa9kvWlrsIYTlaQwI0NsuiUZN4lg65Jxs8NsBkq_8EXpbNpE9CuVt_iIhPjDetfbER9cdbSaGVOdOoJ-PSFQPXrMoCioqv4l32PXbb9pv133YWUXoJihdAlVsed3psMjGciyk0TotdgDlf7LYTzdPdIpRGGBeyHtE2TFFeDiB_v0fGkGs1rT7JAHinF1FKNjHwbFXklWZgvgcjbwhlvJmfVpJTWTYGCobROwUjQXk-T6if9Yrctm_gS9ODslm3FOWGeqnG9SnBOtZkt787rHDqaBWOfdpC0B-NDLZNT3-hbx-Fdvi95VPUIAUsAQilQ09Cx9Dg2vu6oRK-TNCVObFgRHzTUzwaeJdhCfcQPic73WVlElPsTyzgBpUolWErj78WrJo_iKhN-jXgELYauVIpnT_CweTKdKa56_98P39TzTSeT_5T_94dyNy0"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "N9 có sơ đồ lớp. O9 lại trỏ tới sơ đồ hoạt động giống N8."
+  },
+  {
+   "row": 16,
+   "template": "Sequence Diagram",
+   "src": 10,
+   "label": "Sequence Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Có Sequence Diagram Mermaid trong docs/system/actions_and_app_interactions.md và architecture_design.md.",
+   "links": [
+    [
+     "N10",
+     "https://github.com/love2206nm/IT3180_Project/commit/05b801b14151fb530a53aa64e2e2037e2dee72ea"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có sequenceDiagram trong actions_and_app_interactions.md."
+  },
+  {
+   "row": 17,
+   "template": "Component Diagram",
+   "src": 11,
+   "label": "Component / Architecture Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Có Mermaid flowchart kiến trúc trong architecture_design.md; không khẳng định là UML component notation chuẩn.",
+   "links": [
+    [
+     "N11",
+     "https://github.com/love2206nm/IT3180_Project/commit/1c12f1734fca397d3f6dfc7d66821c8ab3b48128"
+    ]
+   ],
+   "actual": [
+    1,
+    null,
+    null
+   ],
+   "review": "Có sơ đồ lớp kiến trúc theo tài liệu. Chưa chấm cú pháp UML Component."
+  },
+  {
+   "row": 18,
+   "template": "Deployment Diagram",
+   "src": 12,
+   "label": "Deployment Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null
+   ],
+   "notes": "Có sơ đồ triển khai Docker dạng Mermaid flowchart trong deployment_and_cost_estimation.md.",
+   "links": [
+    [
+     "N12",
+     "https://github.com/love2206nm/IT3180_Project/commit/6282f6fb7250ad6c0beb1657ab65e02fecfb82d3"
+    ]
+   ],
+   "actual": [
+    1,
+    null,
+    null
+   ],
+   "review": "Sơ đồ triển khai dạng flowchart, chưa chấm cú pháp UML Deployment."
+  },
+  {
+   "row": 19,
+   "template": "Database ERD",
+   "src": 13,
+   "label": "Database ERD",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "ERD Mermaid trong database_design.md; Prisma schema có 8 model.",
+   "links": [
+    [
+     "N13",
+     "https://github.com/love2206nm/IT3180_Project/commit/1c12f1734fca397d3f6dfc7d66821c8ab3b48128"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có erDiagram trong database_design.md. Đếm riêng 8 model Prisma ở dòng 51."
+  },
+  {
+   "row": 20,
+   "template": "Test",
+   "src": 14,
+   "label": "Test",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Phân biệt Test Case ID, khai báo và lượt chạy. Không cộng chồng các đơn vị."
+  },
+  {
+   "row": 21,
+   "template": "Test plan",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có hàng Test plan độc lập trong checklist."
+  },
+  {
+   "row": 22,
+   "template": "Functional test case",
+   "src": 15,
+   "label": "Functional test case IDs (trong đặc tả)",
+   "qty": [
+    58,
+    58
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "Đếm TC ID duy nhất trong F01-F07; không phải kết quả thực thi test.",
+   "links": [
+    [
+     "N15",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    58,
+    58,
+    58
+   ],
+   "review": "58 ID TC duy nhất trong F01–F07. Mẫu PASS ở đây là ID có trong đặc tả và có dẫn chiếu, không phải 58 lượt chạy tay."
+  },
+  {
+   "row": 23,
+   "template": "UI test case",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Dòng nguồn 16 đếm khai báo presentation. Không đồng nhất với ca UI chạy tay."
+  },
+  {
+   "row": 24,
+   "template": "Integration test case",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Dòng nguồn 17 đếm khai báo infrastructure. Không suy bằng số ca tích hợp."
+  },
+  {
+   "row": 25,
+   "template": "Test scenario",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Dòng nguồn 18 đếm khai báo E2E. Không quy đổi thành số kịch bản riêng."
+  },
+  {
+   "row": 26,
+   "template": "Test data",
+   "src": 19,
+   "label": "Test data fixtures",
+   "qty": [
+    5,
+    5
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Đếm fixture *.mock.ts trong tests/mock-data.",
+   "links": [
+    [
+     "N19",
+     "https://github.com/love2206nm/IT3180_Project/commit/806afb5b19d2d48f7304d545682fc0915d2b807d"
+    ]
+   ],
+   "actual": [
+    5,
+    5,
+    5
+   ],
+   "review": "Có năm tệp *.mock.ts. Không tính index.ts tái xuất."
+  },
+  {
+   "row": 27,
+   "template": "Báo cáo kiểm thử",
+   "src": 20,
+   "label": "Báo cáo kiểm thử",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "CI và log tự chạy có phạm vi khác nhau."
+  },
+  {
+   "row": 28,
+   "template": "Test execution report",
+   "src": 21,
+   "label": "Test execution report",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "GitHub Actions run #58 trên main: PASS. Passed guardrails, Prisma validate/generate, PostgreSQL schema push/seed và npm run test:unit. Workflow không chạy E2E.",
+   "links": [
+    [
+     "N21",
+     "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125"
+    ],
+    [
+     "O21",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/.github/workflows"
+    ],
+    [
+     "P21",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/domain"
+    ],
+    [
+     "Q21",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/application"
+    ],
+    [
+     "R21",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/infrastructure"
+    ],
+    [
+     "S21",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/presentation"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "CI #58 thành công tại 124159d. Lượt này không chạy E2E."
+  },
+  {
+   "row": 29,
+   "template": "Bug report",
+   "src": 22,
+   "label": "Bug report",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Báo cáo lỗi trong phạm vi CI run #58: không có test thất bại/bug được phát hiện. Kết quả không khẳng định toàn hệ thống không có lỗi; E2E và kiểm thử thủ công chưa chạy.",
+   "links": [
+    [
+     "N22",
+     "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125"
+    ]
+   ],
+   "actual": [
+    1,
+    null,
+    null
+   ],
+   "review": "N22 dẫn đến chính CI #58. Chỉ có mô tả phạm vi, không có danh sách Bug ID riêng tại đây."
+  },
+  {
+   "row": 30,
+   "template": "Evidence",
+   "src": 23,
+   "label": "Evidence",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Bằng chứng kiểm thử tự động gồm CI logs và các thư mục test. Health endpoint đã trả database connected; chưa có screenshot/manual UI evidence.",
+   "links": [
+    [
+     "N23",
+     "https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125"
+    ],
+    [
+     "O23",
+     "https://it3180-project.onrender.com/api/health"
+    ],
+    [
+     "P23",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/domain"
+    ],
+    [
+     "Q23",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/application"
+    ],
+    [
+     "R23",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/infrastructure"
+    ],
+    [
+     "S23",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/presentation"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có thông tin lần chạy và kết quả CI #58. Không đồng nhất với bộ ảnh của reviewer."
+  },
+  {
+   "row": 31,
+   "template": "Regression checklist",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Nhóm không tách hàng Regression checklist."
+  },
+  {
+   "row": 32,
+   "template": "Design pattern",
+   "src": 24,
+   "label": "Design pattern",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Giữ nguyên tên mẫu. Repository được ghi riêng, không ánh xạ vào MVC."
+  },
+  {
+   "row": 33,
+   "template": "Singleton",
+   "src": 25,
+   "label": "Singleton",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Prisma client được quản lý tập trung tại src/infrastructure/database/prisma/client.ts.",
+   "links": [
+    [
+     "N25",
+     "https://github.com/love2206nm/IT3180_Project/commit/b61f27a5e3877b73d9ad3764438cc98619342324"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có cơ chế tái sử dụng Prisma Client trong client.ts."
+  },
+  {
+   "row": 34,
+   "template": "MVC Architecture",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có dòng MVC tương ứng. Repository ở dòng nguồn 26."
+  },
+  {
+   "row": 35,
+   "template": "",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": ""
+  },
+  {
+   "row": 36,
+   "template": "Strategy",
+   "src": 27,
+   "label": "Strategy",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "N27",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/domain/services"
+    ],
+    [
+     "O27",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/application/use-cases/orders"
+    ],
+    [
+     "P27",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/domain"
+    ],
+    [
+     "Q27",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/application"
+    ],
+    [
+     "R27",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/domain/constants"
+    ],
+    [
+     "S27",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/docs/architecture"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Kiểm hai chiến lược tính phí qua giao diện chung ShippingFeeStrategy."
+  },
+  {
+   "row": 37,
+   "template": "Observer",
+   "src": 28,
+   "label": "Observer",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "N28",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/observers"
+    ],
+    [
+     "O28",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/observers"
+    ],
+    [
+     "P28",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/actions"
+    ],
+    [
+     "Q28",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/actions"
+    ],
+    [
+     "R28",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/presentation/constants"
+    ],
+    [
+     "S28",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/tests/presentation"
+    ],
+    [
+     "T28",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/docs/architecture"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Kiểm cơ chế đăng ký và hủy đăng ký qua test Observer."
+  },
+  {
+   "row": 38,
+   "template": "Increment cuối",
+   "src": 29,
+   "label": "Increment cuối",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Mã chạy và demo có phạm vi xác minh khác nhau."
+  },
+  {
+   "row": 39,
+   "template": "Traceability matrix",
+   "src": 30,
+   "label": "Traceability matrix",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "docs/specs/traceability-matrix.md có trong HEAD.",
+   "links": [
+    [
+     "N30",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "traceability-matrix.md có thể đối chiếu với đặc tả F03–F06."
+  },
+  {
+   "row": 40,
+   "template": "Deployment Guide",
+   "src": 31,
+   "label": "Deployment Guide",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    null,
+    1,
+    null,
+    null,
+    null
+   ],
+   "notes": "Có hướng dẫn trong docs/system/deployment_and_cost_estimation.md và deploy/.",
+   "links": [
+    [
+     "N31",
+     "https://github.com/love2206nm/IT3180_Project/commit/67565aaa55274deea8ccef86687abccab75d53f0"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Tài liệu triển khai tồn tại. Đã dùng hướng dẫn chạy cục bộ."
+  },
+  {
+   "row": 41,
+   "template": "Source code + Build",
+   "src": 32,
+   "label": "Source code + Build",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    1,
+    null,
+    1,
+    1,
+    1
+   ],
+   "notes": "src/ và package.json có source/build scripts.",
+   "links": [
+    [
+     "N32",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Dựng môi trường, sinh Prisma Client và chạy Next cục bộ. Không kết luận về build trên Render."
+  },
+  {
+   "row": 42,
+   "template": "Môi trường Deploy",
+   "src": 33,
+   "label": "Môi trường Deploy",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    null,
+    1,
+    null,
+    null,
+    null
+   ],
+   "notes": "Có Dockerfile, deploy/docker-compose.yml và render.yaml.",
+   "links": [
+    [
+     "N33",
+     "https://github.com/love2206nm/IT3180_Project/commit/67565aaa55274deea8ccef86687abccab75d53f0"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có phản hồi từ đầu mối Render khi xem. Không xác nhận SHA triển khai."
+  },
+  {
+   "row": 43,
+   "template": "DB + account",
+   "src": 34,
+   "label": "DB + account",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "notes": "Có Prisma schema và seed script; tài khoản demo được mô tả trong README.",
+   "links": [
+    [
+     "N34",
+     "https://github.com/love2206nm/IT3180_Project/commit/dd137f5f6d4335d1d500b2021105af2dfd8624e4"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Đã tạo dữ liệu mẫu trong cơ sở dữ liệu thử và kiểm tra phân vai."
+  },
+  {
+   "row": 44,
+   "template": "Link demo + account",
+   "src": 35,
+   "label": "Link demo + account",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    1,
+    1
+   ],
+   "notes": "README có hướng dẫn chạy cục bộ và dữ liệu dùng thử. Đã lược thông tin đăng nhập.",
+   "links": [
+    [
+     "N35",
+     "https://github.com/love2206nm/IT3180_Project/blob/main/README.md"
+    ],
+    [
+     "O35",
+     "https://it3180-project.onrender.com/"
+    ]
+   ],
+   "actual": [
+    1,
+    null,
+    null
+   ],
+   "review": "Có URL chạy thử. Chưa xác minh tài khoản hoặc phiên bản trên máy chủ công khai."
+  },
+  {
+   "row": 45,
+   "template": "mức độ hoàn thành theo User Story / PBI",
+   "src": 36,
+   "label": "Mức độ đặc tả User Story theo Feature",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Mỗi feature đếm User Story ID trong đặc tả; không phải tỷ lệ hoàn tất triển khai.",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Nguồn gom theo tính năng F01–F07. Xem phụ lục, không suy Done theo Sprint."
+  },
+  {
+   "row": 46,
+   "template": "Sprint 1",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không quy đổi F01 thành Sprint 1. N3 bị chặn."
+  },
+  {
+   "row": 47,
+   "template": "Sprint 2",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không quy đổi F02 thành Sprint 2. N3 bị chặn."
+  },
+  {
+   "row": 48,
+   "template": "Tổng hợp nhiệm vụ kỹ thuật",
+   "src": 44,
+   "label": "Tổng hợp nhiệm vụ kỹ thuật",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "HEAD có 31 commit: 13 merge, 18 non-merge. Metrics đếm artifact trong repository.",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Đơn vị từng mục theo checklist. Không cộng tệp với ca kiểm thử."
+  },
+  {
+   "row": 49,
+   "template": "Xây dựng backend API",
+   "src": 45,
+   "label": "API Route Handler (route.ts)",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    null,
+    null,
+    null,
+    1,
+    null
+   ],
+   "notes": "1 route.ts trong src/app/api; không tính Server Actions thành endpoint độc lập.",
+   "links": [
+    [
+     "N45",
+     "https://github.com/love2206nm/IT3180_Project/commit/dd137f5f6d4335d1d500b2021105af2dfd8624e4"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Một route.ts cho health. Không bao gồm Server Actions."
+  },
+  {
+   "row": 50,
+   "template": "Xây dựng giao diện UI",
+   "src": 46,
+   "label": "Trang UI Next.js (page.tsx)",
+   "qty": [
+    17,
+    17
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    1,
+    null,
+    1,
+    1,
+    1
+   ],
+   "notes": "17 file page.tsx trong src/app; không phải số component .tsx.",
+   "links": [
+    [
+     "N46",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    17,
+    4,
+    4
+   ],
+   "review": "17 page.tsx. Có đủ bốn trang đối chiếu prototype."
+  },
+  {
+   "row": 51,
+   "template": "Thiết kế cơ sở dữ liệu",
+   "src": 47,
+   "label": "Prisma model",
+   "qty": [
+    8,
+    8
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "8 model trong schema.prisma: Hub, User, DeliveryZone, ShipperZone, Order, OrderStatusLog, CODSettlement, CODSettlementDetail.",
+   "links": [
+    [
+     "N47",
+     "https://github.com/love2206nm/IT3180_Project/commit/6282f6fb7250ad6c0beb1657ab65e02fecfb82d3"
+    ]
+   ],
+   "actual": [
+    8,
+    null,
+    null
+   ],
+   "review": "Tám model Prisma theo schema."
+  },
+  {
+   "row": 52,
+   "template": "Viết tài liệu",
+   "src": 48,
+   "label": "Tài liệu Markdown trong docs/",
+   "qty": [
+    14,
+    14
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "Đếm file Markdown được Git track trong docs/.",
+   "links": [
+    [
+     "N48",
+     "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+    ]
+   ],
+   "actual": [
+    16,
+    null,
+    null
+   ],
+   "review": "16 Markdown trong docs. Riêng Product Vision và tài liệu mẫu thiết kế có trong mốc mới."
+  },
+  {
+   "row": 53,
+   "template": "Kiểm thử",
+   "src": 49,
+   "label": "Automated test declarations (test/it)",
+   "qty": [
+    155,
+    155
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "Đếm lời gọi test()/it() trong tests/**/*.test.ts; chưa chạy test suite trong bước này.",
+   "links": [
+    [
+     "N49",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    159,
+    159,
+    159
+   ],
+   "review": "Đếm lời gọi it hoặc test đầu dòng, không tính RegExp.test. Chạy 144 ca nội bộ và 15 E2E."
+  },
+  {
+   "row": 54,
+   "template": "Slide trình bày",
+   "src": 50,
+   "label": "Slide trình bày",
+   "qty": [
+    2,
+    2
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "Hai file báo cáo Sprint 2 và Sprint 3 trong docs/presentation/.",
+   "links": [
+    [
+     "N50",
+     "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+    ]
+   ],
+   "actual": [
+    2,
+    1,
+    1
+   ],
+   "review": "Hai tệp PPTX, kiểm nội dung kịch bản Sprint 3 trang 17."
+  },
+  {
+   "row": 55,
+   "template": "Video demo",
+   "src": 51,
+   "label": "Video demo",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    1,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "N51",
+     "https://drive.google.com/file/d/15QyKedVqdLAZiwbtxgarkjwiL62JewRI/view?usp=sharing"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Video dài 657,175 giây. Xem 12 khung lấy mẫu."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 16,
+   "label": "Presentation automated test declarations",
+   "qty": [
+    13,
+    13
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "Đếm lời gọi test()/it() trong tests/presentation; là khai báo, không phải kết quả chạy.",
+   "links": [
+    [
+     "N16",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    15,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 17,
+   "label": "Infrastructure automated test declarations",
+   "qty": [
+    37,
+    37
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Đếm lời gọi test()/it() trong tests/infrastructure; là khai báo, không phải kết quả chạy.",
+   "links": [
+    [
+     "N17",
+     "https://github.com/love2206nm/IT3180_Project/commit/c3669a3084ed9f3b590546d4dccd03ee6223a362"
+    ]
+   ],
+   "actual": [
+    35,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 18,
+   "label": "End-to-end test declarations",
+   "qty": [
+    15,
+    15
+   ],
+   "names": [
+    1,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Đếm lời gọi test()/it() trong tests/e2e; là khai báo, không phải kết quả chạy.",
+   "links": [
+    [
+     "N18",
+     "https://github.com/love2206nm/IT3180_Project/commit/806afb5b19d2d48f7304d545682fc0915d2b807d"
+    ]
+   ],
+   "actual": [
+    15,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 26,
+   "label": "Repository Pattern",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Có repository interfaces ở domain và Prisma repository implementations ở infrastructure.",
+   "links": [
+    [
+     "N26",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/domain/interface/repositories"
+    ],
+    [
+     "O26",
+     "https://github.com/love2206nm/IT3180_Project/tree/main/src/infrastructure/database/repositories"
+    ]
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 37,
+   "label": "F01 - Xác thực & hồ sơ",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    1,
+    null,
+    1,
+    1,
+    1
+   ],
+   "notes": "3 User Story ID trong đặc tả; đây là số lượng được đặc tả, không khẳng định AC đã nghiệm thu.",
+   "links": [
+    [
+     "N37",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    3,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 38,
+   "label": "F02 - Nhân sự & phân tuyến",
+   "qty": [
+    5,
+    5
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    1,
+    null,
+    null,
+    1,
+    1
+   ],
+   "notes": "5 User Story ID trong đặc tả; đây là số lượng được đặc tả, không khẳng định AC đã nghiệm thu.",
+   "links": [
+    [
+     "N38",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    5,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 39,
+   "label": "F03 - Quản lý đơn hàng",
+   "qty": [
+    5,
+    5
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    1,
+    null,
+    null,
+    1,
+    1
+   ],
+   "notes": "5 User Story ID trong đặc tả; đây là số lượng được đặc tả, không khẳng định AC đã nghiệm thu.",
+   "links": [
+    [
+     "N39",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    5,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 40,
+   "label": "F04 - Vận hành vận chuyển",
+   "qty": [
+    5,
+    5
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "5 User Story ID trong đặc tả; đây là số lượng được đặc tả, không khẳng định AC đã nghiệm thu.",
+   "links": [
+    [
+     "N40",
+     "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+    ]
+   ],
+   "actual": [
+    5,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 41,
+   "label": "F05 - COD & báo cáo",
+   "qty": [
+    2,
+    2
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "2 User Story ID trong đặc tả; đây là số lượng được đặc tả, không khẳng định AC đã nghiệm thu.",
+   "links": [
+    [
+     "N41",
+     "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+    ]
+   ],
+   "actual": [
+    2,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 42,
+   "label": "F06 - Tra cứu công khai",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    1,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "1 User Story ID trong đặc tả; đây là số lượng được đặc tả, không khẳng định AC đã nghiệm thu.",
+   "links": [
+    [
+     "N42",
+     "https://github.com/love2206nm/IT3180_Project/commit/d8e0ad2d3184dc5ec84ec835cb2d0670b3c835a1"
+    ]
+   ],
+   "actual": [
+    1,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 43,
+   "label": "F07 - Hub & khu vực giao",
+   "qty": [
+    5,
+    5
+   ],
+   "names": [
+    1,
+    1,
+    1,
+    1,
+    null,
+    1,
+    1,
+    1
+   ],
+   "notes": "5 User Story ID trong đặc tả; đây là số lượng được đặc tả, không khẳng định AC đã nghiệm thu.",
+   "links": [
+    [
+     "N43",
+     "https://github.com/love2206nm/IT3180_Project/commit/650d1e88781126b7ee93a91351348f60f71e9deb"
+    ]
+   ],
+   "actual": [
+    5,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  }
+ ],
+ "D": [
+  {
+   "row": 7,
+   "template": "Product Vision",
+   "src": 2,
+   "label": "Product Vision",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null
+   ],
+   "notes": "Tầm nhìn: kết nối người có đồ dư với người cần trong cùng khu vực, miễn phí, trao nhận minh bạch và an toàn. Gồm vấn đề cần giải quyết, 3 nhóm người dùng (người cho, người nhận, quản trị viên), 4 giá trị cốt lõi (minh bạch, công bằng, riêng tư, đáng tin), 7 nhóm tính năng, so sánh với rao tặng trên mạng xã hội và lộ trình 52 US trong 3 sprint.",
+   "links": [
+    [
+     "O2",
+     "https://docs.google.com/document/d/1XSuAznfPJUfdfYmYs39lQhrEvuxPIY0oW3ZP2LHQGwQ/edit?usp=sharing"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "O2 nêu kết nối chủ đồ và người cần. Giao thử một vật thành công."
+  },
+  {
+   "row": 8,
+   "template": "Product Backlog",
+   "src": 3,
+   "label": "Product Backlog",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null
+   ],
+   "notes": "14 feature (F1–F3 là hạng mục kỹ thuật: thiết kế UI, database, kết nối hệ thống), 55 US kèm tiêu chí chấp nhận, độ ưu tiên và story points, chia 3 sprint (27/10–15/12/2026). 52 US Done; Feature 13 Dashboard (US13.1–13.3) còn To Do. Xong 128/136 story points (94%).",
+   "links": [
+    [
+     "O3",
+     "https://docs.google.com/spreadsheets/d/1om9H5-n4ej3u9YbRDGf1C-hcABfVa9bC/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Một Product Backlog. Đã so mã và trạng thái 55 US với ba Sprint."
+  },
+  {
+   "row": 9,
+   "template": "Sprint Backlogs",
+   "src": 4,
+   "label": "Sprint Backlogs",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    3,
+    null,
+    null,
+    null
+   ],
+   "notes": "3 sprint backlog, mỗi story chia task theo loại (thiết kế, frontend, backend, database, kiểm thử, tài liệu) kèm giờ ước lượng. Sprint 1 (27/10–11/11): 29/29 điểm, 36 task, 79 giờ, xong 100%. Sprint 2 (12/11–01/12): 44/44 điểm, 55 task, 87 giờ, xong 100%. Sprint 3 (02/12–15/12): 55/63 điểm, 61 task, còn 19/113 giờ (83%) do Feature 13 Dashboard chưa làm và sprint review, retrospective chưa xong.",
+   "links": [
+    [
+     "O4",
+     "https://docs.google.com/spreadsheets/d/1iioK575WmnmX-50lwyDLJyjeDtftz6Ya/edit?usp=sharing&ouid=106617631821153232702&rtpof=true&sd=true"
+    ]
+   ],
+   "actual": [
+    3,
+    3,
+    3
+   ],
+   "review": "Có đủ ba tab. US từng Sprint lần lượt là 9, 22, 24. Ba mục F13 chưa làm."
+  },
+  {
+   "row": 10,
+   "template": "User Stories",
+   "src": 5,
+   "label": "User Stories",
+   "qty": [
+    52,
+    52
+   ],
+   "names": [
+    10,
+    9,
+    8,
+    7,
+    10,
+    8,
+    null,
+    null
+   ],
+   "notes": "52 US: Sprint 1 có 9, Sprint 2 có 22, Sprint 3 có 21. Ma trận truy vết nối từng US tới API, trang và test (docs/increment/traceability-matrix.md).",
+   "links": [
+    [
+     "O5",
+     "https://docs.google.com/document/d/1t_YVwbHfHuaf9hwXUjZ0N-Is505V5H1A1_HzmA3Pjbo/edit?usp=sharing"
+    ]
+   ],
+   "actual": [
+    52,
+    5,
+    3
+   ],
+   "review": "52 mã O5 trùng 52 Done. Mẫu US9.2, 10.3, 10.4 đạt. US11.4, 11.6 trượt trên gốc."
+  },
+  {
+   "row": 11,
+   "template": "Prototype / Wireframe",
+   "src": 6,
+   "label": "Prototype / Wireframe",
+   "qty": [
+    10,
+    10
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    10,
+    null,
+    null
+   ],
+   "notes": "10 trang giao diện",
+   "links": [
+    [
+     "O6",
+     "https://docs.google.com/document/d/1gFlsWMSXqJJSj3JOpnHW78OSikk8OksU/edit?usp=drivesdk&ouid=106617631821153232702&rtpof=true&sd=true"
+    ]
+   ],
+   "actual": [
+    10,
+    10,
+    10
+   ],
+   "review": "Đếm 10 ảnh và 10 chú thích từ 5.1 đến 5.10. Kiểm sự hiện diện."
+  },
+  {
+   "row": 12,
+   "template": "UML Diagrams",
+   "src": 7,
+   "label": "UML Diagrams",
+   "qty": [
+    6,
+    6
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "6 sơ đồ dạng .drawio kèm ảnh PNG trong docs/UML_diagrams/.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams"
+    ]
+   ],
+   "actual": [
+    6,
+    6,
+    6
+   ],
+   "review": "Sáu tệp drawio, mỗi loại có ảnh đi kèm. Sequence có ba phần."
+  },
+  {
+   "row": 13,
+   "template": "Use Case Diagram",
+   "src": 8,
+   "label": "Use Case Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "22 use case (UC01–UC22) chia 5 nhóm: công khai, chức năng chung, cho đồ, xin nhận đồ, quản trị.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/01-use-case-diagram.drawio"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Dùng UC của chủ và người xin để đối chiếu phân quyền."
+  },
+  {
+   "row": 14,
+   "template": "Activity Diagram",
+   "src": 9,
+   "label": "Activity Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Luồng đăng bài → xin nhận → xét duyệt → bàn giao → đánh giá 2 chiều, chia 3 làn: chủ bài, hệ thống, người xin nhận.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/02-activity-diagram.drawio"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Luồng duyệt, hủy và hoàn thành có đối ứng D01–D07."
+  },
+  {
+   "row": 15,
+   "template": "Class Diagram",
+   "src": 10,
+   "label": "Class Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Các lớp lõi (Settings, db, security, ApiError, CamelModel), 8 module service và mô hình dữ liệu 7 bảng.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/03-class-diagram.drawio"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có sơ đồ lớp. Kiểm các khối nghiệp vụ với mã triển khai."
+  },
+  {
+   "row": 16,
+   "template": "Sequence Diagram",
+   "src": 11,
+   "label": "Sequence Diagram",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    null,
+    null,
+    3,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "3 sơ đồ: 4A trao nhận đồ (F8–F10), 4B đánh giá và thông báo, 4C quản trị.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/04-sequence-diagram.drawio"
+    ]
+   ],
+   "actual": [
+    3,
+    1,
+    1
+   ],
+   "review": "4A, 4B, 4C. Kiểm sâu 4A với D01–D05."
+  },
+  {
+   "row": 17,
+   "template": "Component Diagram",
+   "src": 12,
+   "label": "Component Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Frontend, backend FastAPI với 9 router và database PostgreSQL.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/05-component-diagram.drawio"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Ba thành phần chính phù hợp frontend, FastAPI và PostgreSQL."
+  },
+  {
+   "row": 18,
+   "template": "Deployment Diagram",
+   "src": 13,
+   "label": "Deployment Diagram",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Trình duyệt, máy chạy ứng dụng (frontend :5500, backend :3000), Supabase PostgreSQL và CI GitHub Actions.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/UML_diagrams/06-deployment-diagram.drawio"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có mô hình trình duyệt, máy ứng dụng và CSDL. Dựng lại bằng cổng riêng."
+  },
+  {
+   "row": 19,
+   "template": "Database ERD",
+   "src": 14,
+   "label": "Database ERD",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "ERD Crow's Foot 7 bảng với khóa chính, khóa ngoại, ràng buộc (07-database-erd.drawio, .png); data-design.md mô tả thay đổi schema qua 3 sprint.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/database_ERD/07-database-erd.drawio"
+    ]
+   ],
+   "actual": [
+    1,
+    7,
+    7
+   ],
+   "review": "Bảy bảng đối ứng. Kiểm chi tiết cụm bài, yêu cầu, bàn giao."
+  },
+  {
+   "row": 20,
+   "template": "Test",
+   "src": 15,
+   "label": "Test",
+   "qty": [
+    310,
+    310
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    310,
+    262,
+    262
+   ],
+   "review": "Theo báo cáo cuối 155 + 87 + 20 + 48. Chạy lại 262 ca tự động, bỏ riêng 48 ca UI."
+  },
+  {
+   "row": 21,
+   "template": "Test plan",
+   "src": 16,
+   "label": "Test plan",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Kế hoạch kiểm thử toàn hệ thống Sprint 1–3 (52 user story): phạm vi, cách kiểm thử, môi trường, tiêu chí, rủi ro.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/README.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "tests/README.md có phạm vi và tiêu chí kết thúc."
+  },
+  {
+   "row": 22,
+   "template": "Functional test case",
+   "src": 17,
+   "label": "Functional test case",
+   "qty": [
+    150,
+    150
+   ],
+   "names": [
+    null,
+    150,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "150 ca chức năng, phân quyền, bảo mật, ràng buộc DB, E2E. Chạy tự động, đạt 150/150.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/02-system-test-cases.md"
+    ]
+   ],
+   "actual": [
+    155,
+    155,
+    155
+   ],
+   "review": "155 ID hệ thống trùng nhau giữa đặc tả, kết quả nộp và cả hai lần chạy. Nguồn khai 150."
+  },
+  {
+   "row": 23,
+   "template": "UI test case",
+   "src": 18,
+   "label": "UI test case",
+   "qty": [
+    47,
+    47
+   ],
+   "names": [
+    null,
+    47,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "47 ca giao diện chạy tay trên trình duyệt, đạt 46/47.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/01-ui-test-cases.md"
+    ]
+   ],
+   "actual": [
+    48,
+    null,
+    null
+   ],
+   "review": "48 ID trong đặc tả cuối, không chạy lại đầy đủ 48. Đối chứng hành vi bằng D03, D04, D08."
+  },
+  {
+   "row": 24,
+   "template": "Integration test case",
+   "src": 19,
+   "label": "Integration test case",
+   "qty": [
+    106,
+    106
+   ],
+   "names": [
+    17,
+    19,
+    null,
+    50,
+    20,
+    null,
+    null,
+    null
+   ],
+   "notes": "78 ca pytest backend, 8 ca ràng buộc database, 20 ca hợp đồng API frontend. Đạt 106/106.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/03-integration-test-cases.md"
+    ]
+   ],
+   "actual": [
+    115,
+    115,
+    115
+   ],
+   "review": "87 pytest + 8 DB + 20 hợp đồng. Tám ca DB nằm trong 155 ca hệ thống, không cộng hai lần."
+  },
+  {
+   "row": 25,
+   "template": "Test scenario",
+   "src": 20,
+   "label": "Test scenario",
+   "qty": [
+    5,
+    5
+   ],
+   "names": [
+    1,
+    4,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "4 kịch bản E2E: trao tặng trọn vẹn, người nhận bỏ cuộc, kiểm duyệt bài, khóa tài khoản. Kịch bản demo 12 bước (docs/increment/demo.md).",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/cases/02-system-test-cases.md"
+    ]
+   ],
+   "actual": [
+    5,
+    4,
+    4
+   ],
+   "review": "Bốn E2E trong suite và một hướng dẫn demo. Chỉ tính bốn ca đã chạy tự động."
+  },
+  {
+   "row": 26,
+   "template": "Test data",
+   "src": 21,
+   "label": "Test data",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Tài khoản và bài đăng mẫu, dữ liệu biên, dữ liệu tự sinh trên schema tạm.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/data/README.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Có quy tắc tạo dữ liệu trên schema thử. Đã dùng khi chạy hệ thống."
+  },
+  {
+   "row": 27,
+   "template": "Báo cáo kiểm thử",
+   "src": 22,
+   "label": "Báo cáo kiểm thử",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "310 ca (hệ thống, pytest, frontend, giao diện), đạt 310",
+   "links": [
+    [
+     "O22",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/README.md"
+    ],
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/README.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Một báo cáo tổng hợp. Đối chiếu các bộ theo vòng cuối."
+  },
+  {
+   "row": 28,
+   "template": "Test execution report",
+   "src": 23,
+   "label": "Test execution report",
+   "qty": [
+    4,
+    4
+   ],
+   "names": [
+    1,
+    4,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "4 file kết quả thực thi: README.md (tổng hợp, đối chiếu tiêu chí kết thúc, độ phủ 52/52 user story); 02-system-test-results.md test hệ thống 155/155; 03-ui-test-results.md test giao diện 48/48; 04-automated-suites.md pytest 87/87 và hợp đồng API frontend 20/20. Tổng 310/310 ca đạt (100%). Cả 4 file do Le Khanh Ngoc lập ở vòng 1; Thái Sơn cập nhật cả 4 ở vòng 2 (chạy lại toàn bộ sau khi sửa lỗi, 17 ca giao diện chạy tự động bằng Playwright).",
+   "links": [
+    [
+     "O23",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/README.md"
+    ],
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/README.md"
+    ]
+   ],
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "review": "README và các kết quả 02, 03, 04. Kiểm đủ tệp và số tổng hợp."
+  },
+  {
+   "row": 29,
+   "template": "Bug report",
+   "src": 24,
+   "label": "Bug report",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    2,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "01-bug-report.md: 3 lỗi mức Trung bình, đều đã sửa, kiểm lại đạt và đã đóng (merge PR #18). BUG-01 số lượt chờ đánh giá trên menu không cập nhật sau khi bàn giao (Le Khanh Ngoc phát hiện, Hoàng Huy sửa); BUG-02 giờ hẹn trong thông báo lệch 7 tiếng khi server chạy giờ UTC; BUG-03 hết phiên đăng nhập có lúc bị đưa về trang chủ, không báo hết phiên (BUG-02, BUG-03 do Thái Sơn phát hiện và sửa). Mỗi lỗi có bước tái hiện, nguyên nhân, cách sửa, bằng chứng trước/sau khi sửa. Kèm 6 ghi nhận OBS-01..06. Số đóng góp tính theo người phát hiện lỗi.",
+   "links": [
+    [
+     "O24",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/01-bug-report.md"
+    ],
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/01-bug-report.md"
+    ]
+   ],
+   "actual": [
+    3,
+    3,
+    3
+   ],
+   "review": "Kiểm lại BUG-01, BUG-02, BUG-03 qua D04, D03, D08."
+  },
+  {
+   "row": 30,
+   "template": "Evidence",
+   "src": 25,
+   "label": "Evidence",
+   "qty": [
+    39,
+    39
+   ],
+   "names": [
+    null,
+    20,
+    null,
+    19,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "39 file bằng chứng trong tests/report/evidence/: 34 ảnh chụp màn hình đặt tên theo mã ca (19 ảnh vòng 1, 15 ảnh vòng 2, có ảnh trước/sau khi sửa từng lỗi) và 5 nhật ký chạy: test hệ thống (1103 lời gọi API), pytest, test frontend, pytest BUG-02 trước/sau khi sửa, 5 lần chạy giao diện bằng Playwright. Kèm 7 file script để chạy lại ca giao diện (evidence/ui-scripts/, không tính vào số lượng).",
+   "links": [
+    [
+     "O25",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/main/tests/report/evidence"
+    ],
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/evidence"
+    ]
+   ],
+   "actual": [
+    39,
+    39,
+    39
+   ],
+   "review": "34 ảnh và 5 log tồn tại. Bảy tệp kịch bản hoặc hướng dẫn nằm ngoài phép đếm."
+  },
+  {
+   "row": 31,
+   "template": "Regression checklist",
+   "src": 26,
+   "label": "Regression checklist",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "05-regression-checklist.md: A bộ tự động bắt buộc (CI trên PR, pytest, test frontend, test hệ thống, dựng lại schema), B chọn nhóm chạy lại theo phần code đã sửa, C kiểm nhanh trước demo, D kiểm riêng từng lỗi đã sửa, E không được quên, F nhật ký các lần dùng. Lần 1 (Thái Sơn, 13–14/12/2026, PR #18): A, B, D, E đạt hết; C để dành cho buổi demo.",
+   "links": [
+    [
+     "O26",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/tests/report/05-regression-checklist.md"
+    ],
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/tests/report/05-regression-checklist.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "05-regression-checklist.md tồn tại. Có chạy lại bộ tự động, không khẳng định hết mục thủ công."
+  },
+  {
+   "row": 32,
+   "template": "Design pattern",
+   "src": 27,
+   "label": "Design pattern",
+   "qty": [
+    54,
+    54
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "9 mẫu thiết kế có thật trong code (backend FastAPI, frontend JS thuần, database PostgreSQL). Mỗi mẫu ghi rõ là gì, dùng ở đâu, làm gì, vì sao dùng và hạn chế trong một tài liệu chung. 5 mẫu của file mẫu chỉ là ví dụ: MVC được thay bằng Layered Architecture, Strategy được tính trong Template Method. Cột thành viên tính theo người viết đoạn code đó lần đầu trong git.",
+   "links": [
+    [
+     "O27",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ]
+   ],
+   "actual": [
+    null,
+    2,
+    2
+   ],
+   "review": "Nhóm đếm 54 vị trí thuộc 9 mẫu. Kiểm sâu hai mẫu Repository và Dependency Injection."
+  },
+  {
+   "row": 33,
+   "template": "Singleton",
+   "src": 32,
+   "label": "Singleton",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    2,
+    null,
+    1,
+    null,
+    null
+   ],
+   "notes": "get_settings() có @lru_cache đọc .env một lần; _pool là một pool kết nối dùng chung cho cả backend (tối đa 5, đồng thời là mẫu Object Pool); pollTimer giữ đúng một bộ hẹn giờ hỏi thông báo mỗi 30 giây. Vì sao dùng: Supabase gói miễn phí giới hạn số kết nối và mở kết nối mới chậm; header vẽ lại nhiều lần không làm tăng số lần gọi API.",
+   "links": [
+    [
+     "O32",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O32 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#5-singleton"
+    ]
+   ],
+   "actual": [
+    3,
+    3,
+    3
+   ],
+   "review": "Ba cơ chế dùng chung có thật trong từng tiến trình hoặc trang. Không suy ba lớp Singleton."
+  },
+  {
+   "row": 34,
+   "template": "MVC Architecture",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Layered Architecture không phải dòng MVC. Xem phụ lục."
+  },
+  {
+   "row": 35,
+   "template": "",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": ""
+  },
+  {
+   "row": 36,
+   "template": "Strategy",
+   "src": null,
+   "label": "",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có hàng Strategy tương ứng."
+  },
+  {
+   "row": 37,
+   "template": "Observer",
+   "src": 35,
+   "label": "Observer",
+   "qty": [
+    5,
+    5
+   ],
+   "names": [
+    null,
+    2,
+    1,
+    null,
+    1,
+    1,
+    null,
+    null
+   ],
+   "notes": "notify() báo cho người liên quan ở 10 loại sự kiện, chuông trên header hỏi số chưa đọc mỗi 30 giây; trigger update_updated_at_column tự ghi giờ sửa khi UPDATE; callback onDone, onLoaded, onSaved báo cho trang khi hộp thoại, danh sách, form xong việc. Vì sao dùng: bên phát không phụ thuộc bên nghe; thông báo ghi cùng transaction nên không có thông báo ma. Hạn chế: chưa có event bus, frontend hỏi lại mỗi 30 giây chứ chưa dùng WebSocket.",
+   "links": [
+    [
+     "O35",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O35 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#8-observer"
+    ]
+   ],
+   "actual": [
+    null,
+    1,
+    1
+   ],
+   "review": "Kiểm phát và nghe sự kiện pending-reviews-changed. Không coi mọi lần hỏi định kỳ là Observer."
+  },
+  {
+   "row": 38,
+   "template": "Increment cuối",
+   "src": 37,
+   "label": "Increment cuối",
+   "qty": [
+    6,
+    5
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Hồ sơ Increment cuối trong docs/increment/: 6 tài liệu theo 6 mục con + CI GitHub Actions. Số liệu kiểm tra trên main tại 1a967d3 (78/78 test backend, 20/20 kiểm tra frontend đạt). Chưa có link chạy công khai.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/README.md"
+    ]
+   ],
+   "actual": [
+    5,
+    6,
+    5
+   ],
+   "review": "Năm phần có thể xác minh. Không có đầu mối demo công khai kèm tài khoản."
+  },
+  {
+   "row": 39,
+   "template": "Traceability matrix",
+   "src": 38,
+   "label": "Traceability matrix",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Ma trận 52 US (Sprint 1: 9, Sprint 2: 22, Sprint 3: 21) → API → hàm backend → trang frontend → test tự động. 44/52 US có test tự động; 8 US thông báo (US11.1–11.8) chưa có test riêng.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+    ]
+   ],
+   "actual": [
+    1,
+    52,
+    52
+   ],
+   "review": "52 ID của ma trận khớp O5. Đây là phép so mã, không phải 52 chức năng đã đạt."
+  },
+  {
+   "row": 40,
+   "template": "Deployment Guide",
+   "src": 39,
+   "label": "Deployment Guide",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Dựng hệ thống từ đầu: database Supabase/PostgreSQL (init.sql hoặc migration Sprint 2–3), backend/.env, start.sh / start.bat, seed_demo, kiểm tra sau triển khai, xử lý lỗi thường gặp, các bước đưa lên Internet.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/deployment-guide.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Hướng dẫn đủ để dựng cục bộ sau khi điều chỉnh locale và cổng."
+  },
+  {
+   "row": 41,
+   "template": "Source code + Build",
+   "src": 40,
+   "label": "Source code + Build",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Frontend HTML/CSS/JS thuần + backend FastAPI (44 API) + PostgreSQL. Không có bước biên dịch; build = cài requirements.txt rồi chạy test: 78/78 test backend, 20/20 kiểm tra frontend đạt. CI GitHub Actions chạy cả hai bộ test mỗi lần push và pull request.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/source-and-build.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Đã chạy từ source. Không cần biên dịch riêng frontend thuần."
+  },
+  {
+   "row": 42,
+   "template": "Môi trường Deploy",
+   "src": 41,
+   "label": "Môi trường Deploy",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Chạy trên máy: frontend cổng 5500, backend cổng 3000, database Supabase (SSL, cổng 5432); test chạy trên schema tạm pytest_…; CI chạy trên PostgreSQL 16 tạm của GitHub. Chưa có môi trường công khai.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/deploy-environment.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "Đã kiểm cả máy chủ web và API cục bộ."
+  },
+  {
+   "row": 43,
+   "template": "DB + account",
+   "src": 42,
+   "label": "DB + account",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Bảy bảng trong init.sql và migration. Nhóm mô tả bốn tài khoản mẫu. Đã lược thông tin đăng nhập.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/database-and-accounts.md"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "PostgreSQL riêng. Dữ liệu thử tách bản gốc và bản sửa."
+  },
+  {
+   "row": 44,
+   "template": "Link demo + account",
+   "src": 43,
+   "label": "Link demo + account",
+   "qty": [
+    1,
+    0
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Nhóm chưa cung cấp địa chỉ chạy công khai. demo.md mô tả hai dịch vụ cục bộ. Đã lược thông tin đăng nhập.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/demo.md"
+    ],
+    [
+     "Kho",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering"
+    ]
+   ],
+   "actual": [
+    0,
+    1,
+    0
+   ],
+   "review": "Kiểm mục demo. Có hướng dẫn cục bộ, không có liên kết demo công khai."
+  },
+  {
+   "row": 45,
+   "template": "mức độ hoàn thành theo User Story / PBI",
+   "src": 44,
+   "label": "mức độ hoàn thành theo User Story / PBI",
+   "qty": [
+    52,
+    52
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    52,
+    5,
+    3
+   ],
+   "review": "Đếm 52 Done. Mẫu ba US trao đồ và hai US thông báo như dòng 10."
+  },
+  {
+   "row": 46,
+   "template": "Sprint 1",
+   "src": 45,
+   "label": "Sprint 1",
+   "qty": [
+    9,
+    9
+   ],
+   "names": [
+    3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "9 US (US01–US09): tài khoản và bài đăng.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+    ]
+   ],
+   "actual": [
+    9,
+    null,
+    null
+   ],
+   "review": "Đếm 9 mã Done của Sprint 1, không suy nghiệm thu toàn bộ."
+  },
+  {
+   "row": 47,
+   "template": "Sprint 2",
+   "src": 46,
+   "label": "Sprint 2",
+   "qty": [
+    22,
+    22
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "22 US: F6 hồ sơ, F7 tìm kiếm, F8 yêu cầu nhận đồ, F9 xét duyệt, F10 bàn giao.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+    ]
+   ],
+   "actual": [
+    22,
+    3,
+    3
+   ],
+   "review": "Đếm 22 mã Done. So PB42, PB48, PB49 với D01–D07 và chạy lại test nhóm."
+  },
+  {
+   "row": 48,
+   "template": "Tổng hợp nhiệm vụ kỹ thuật",
+   "src": 48,
+   "label": "Tổng hợp nhiệm vụ kỹ thuật",
+   "qty": [
+    105,
+    104
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không cộng số API, trang, tệp và bảng để suy tổng nhiệm vụ đã hoàn thành."
+  },
+  {
+   "row": 49,
+   "template": "Xây dựng backend API",
+   "src": 49,
+   "label": "Xây dựng backend API",
+   "qty": [
+    44,
+    44
+   ],
+   "names": [
+    12,
+    5,
+    null,
+    23,
+    null,
+    4,
+    null,
+    null
+   ],
+   "notes": "44 API trong 9 router, cộng /api/health. Đặc tả ở apispec.md; thử API ở /docs.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/apispec.md"
+    ]
+   ],
+   "actual": [
+    44,
+    null,
+    null
+   ],
+   "review": "45 thao tác OpenAPI gồm health, còn 44 thao tác nghiệp vụ."
+  },
+  {
+   "row": 50,
+   "template": "Xây dựng giao diện UI",
+   "src": 50,
+   "label": "Xây dựng giao diện UI",
+   "qty": [
+    14,
+    14
+   ],
+   "names": [
+    7,
+    1,
+    null,
+    null,
+    6,
+    null,
+    null,
+    null
+   ],
+   "notes": "index.html và 13 trang trong frontend/pages/.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/frontend/index.html"
+    ]
+   ],
+   "actual": [
+    14,
+    null,
+    null
+   ],
+   "review": "Trang đầu và 13 tệp HTML trong pages."
+  },
+  {
+   "row": 51,
+   "template": "Thiết kế cơ sở dữ liệu",
+   "src": 51,
+   "label": "Thiết kế cơ sở dữ liệu",
+   "qty": [
+    7,
+    7
+   ],
+   "names": [
+    null,
+    null,
+    3,
+    2,
+    null,
+    1,
+    null,
+    null
+   ],
+   "notes": "7 bảng PostgreSQL: users, categories, posts, receive_requests, handovers, notifications, reviews. Dựng bằng database/init.sql hoặc 3 file migration.",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/database/schema.sql"
+    ]
+   ],
+   "actual": [
+    7,
+    7,
+    7
+   ],
+   "review": "Bảy bảng khớp hai CSDL, 56 ràng buộc và 25 chỉ mục mỗi bản."
+  },
+  {
+   "row": 52,
+   "template": "Viết tài liệu",
+   "src": 52,
+   "label": "Viết tài liệu",
+   "qty": [
+    27,
+    27
+   ],
+   "names": [
+    8,
+    12,
+    2,
+    3,
+    2,
+    null,
+    null,
+    null
+   ],
+   "notes": "27 file .md: README, apispec.md, tài liệu trong docs/ (API, thiết kế dữ liệu, Increment cuối) và tests/ (kế hoạch, test case, báo cáo).",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/README.md"
+    ]
+   ],
+   "actual": [
+    29,
+    null,
+    null
+   ],
+   "review": "Đếm toàn bộ Markdown được Git theo dõi. Nguồn khai 27."
+  },
+  {
+   "row": 53,
+   "template": "Kiểm thử",
+   "src": 53,
+   "label": "Kiểm thử",
+   "qty": [
+    11,
+    11
+   ],
+   "names": [
+    1,
+    5,
+    null,
+    4,
+    1,
+    null,
+    null,
+    null
+   ],
+   "notes": "6 file pytest (backend/tests/), 1 file test frontend (api-contract.test.mjs), 4 file test case hệ thống (tests/system/cases_*.py).",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/tree/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/backend/tests"
+    ]
+   ],
+   "actual": [
+    13,
+    null,
+    null
+   ],
+   "review": "8 tệp test_*.py, 1 tệp hợp đồng mjs và 4 tệp cases_*.py. Nguồn khai 11."
+  },
+  {
+   "row": 54,
+   "template": "Slide trình bày",
+   "src": 54,
+   "label": "Slide trình bày",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    1
+   ],
+   "notes": "",
+   "links": [
+    [
+     "O54",
+     "https://claude.ai/chat/46afcaca-7ab4-4a8f-964e-3e2a5edb4737?artifact=619abfa1-155b-4539-9e2d-4f1bd7a3191e&frame_layout=expanded&frame_chat=away"
+    ]
+   ],
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "review": "O54 yêu cầu đăng nhập. Đã đối chiếu slide PDF 13 trang trong kho, PR #19."
+  },
+  {
+   "row": 55,
+   "template": "Video demo",
+   "src": 55,
+   "label": "Video demo",
+   "qty": [
+    1,
+    1
+   ],
+   "names": [
+    null,
+    null,
+    1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "O55",
+     "https://drive.google.com/drive/folders/1l1Px6rEYsGlx0Ly0G81ZWSu6H4tLPvh1?usp=sharing"
+    ]
+   ],
+   "actual": [
+    1,
+    4,
+    4
+   ],
+   "review": "Một thư mục với bốn MP4. Đọc được 12 khung lấy mẫu cho mỗi tệp."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 28,
+   "label": "Layered Architecture",
+   "qty": [
+    9,
+    9
+   ],
+   "names": [
+    1,
+    1,
+    null,
+    6,
+    null,
+    1,
+    null,
+    null
+   ],
+   "notes": "9 module backend (auth, users, categories, posts, receive_requests, handovers, notifications, reviews, admin) đều chia router.py (nhận request) → service.py (luật nghiệp vụ, transaction) → repository.py (SQL), kèm schemas.py (khuôn dữ liệu). Thay cho MVC vì backend chỉ trả JSON. Vì sao dùng: mỗi lần sửa gọn trong một lớp (BUG-02 chỉ sửa service), luật nghiệp vụ nằm một chỗ, cả nhóm cùng một khung nên dễ đọc code của nhau.",
+   "links": [
+    [
+     "O28",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O28 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#1-layered-architecture"
+    ]
+   ],
+   "actual": [
+    9,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 29,
+   "label": "Repository",
+   "qty": [
+    8,
+    8
+   ],
+   "names": [
+    1,
+    1,
+    null,
+    5,
+    null,
+    1,
+    null,
+    null
+   ],
+   "notes": "8 file repository.py gom toàn bộ SQL (psycopg, không dùng ORM); service chỉ gọi hàm như get, lock, set_status. Vì sao dùng: câu SQL dài chỉ viết một lần; tham số luôn truyền qua %s nên chặn SQL injection ở một chỗ; khóa dòng FOR UPDATE gói trong lock(); password_hash chỉ được trả ở get_login_row. Hạn chế: còn 1 câu SELECT trong handovers/service.py chưa chuyển vào repository.",
+   "links": [
+    [
+     "O29",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O29 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#2-repository"
+    ]
+   ],
+   "actual": [
+    8,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 30,
+   "label": "DTO (Data Transfer Object)",
+   "qty": [
+    10,
+    10
+   ],
+   "names": [
+    1,
+    1,
+    null,
+    7,
+    null,
+    1,
+    null,
+    null
+   ],
+   "notes": "Model Pydantic trong 10 file schemas.py: model request kiểm dữ liệu gửi lên, response_model lọc dữ liệu trả về, CamelModel đổi snake_case ↔ camelCase, ListQuery và paged() thống nhất phân trang. Vì sao dùng: dữ liệu sai bị chặn trước khi vào service, lỗi trả đúng format spec 8.3 theo từng ô, không lộ cột không được phép trả.",
+   "links": [
+    [
+     "O30",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O30 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#3-dto-data-transfer-object"
+    ]
+   ],
+   "actual": [
+    10,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 31,
+   "label": "Dependency Injection",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    1,
+    null,
+    null,
+    2,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "FastAPI Depends: get_conn (mượn và trả kết nối DB), get_current_user (đọc JWT, đọc user từ DB, chặn tài khoản bị khóa), require_admin (gắn một lần cho cả /api/admin). Vì sao dùng: kiểm tra đăng nhập viết một lần cho 44 API; kết nối luôn được trả về pool kể cả khi lỗi; quyền và trạng thái khóa đọc từ DB nên có hiệu lực ngay với token cũ.",
+   "links": [
+    [
+     "O31",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O31 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#4-dependency-injection"
+    ]
+   ],
+   "actual": [
+    3,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 33,
+   "label": "Facade",
+   "qty": [
+    9,
+    9
+   ],
+   "names": [
+    3,
+    1,
+    null,
+    null,
+    4,
+    1,
+    null,
+    null
+   ],
+   "notes": "js/api/client.js request() gộp mọi bước gọi backend: địa chỉ, header, token, fetch, đọc JSON, đổi lỗi thành ApiError theo spec 8.3, xử lý 401 và tài khoản bị khóa; 8 module API bọc tiếp thành hàm nghiệp vụ như completeHandover(id). Vì sao dùng: trang chỉ lo giao diện, quy ước của API xử lý ở một chỗ. Hạn chế: notifications.js chưa đi qua client.js.",
+   "links": [
+    [
+     "O33",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O33 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#6-facade"
+    ]
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 34,
+   "label": "Template Method",
+   "qty": [
+    4,
+    4
+   ],
+   "names": [
+    2,
+    1,
+    null,
+    null,
+    1,
+    null,
+    null,
+    null
+   ],
+   "notes": "3 khung danh sách pagedList, localPagedList, filteredList (đang tải, bỏ kết quả cũ, danh sách trống, phân trang, nút Thử lại) và khung thao tác quản trị moderate (xác nhận, lý do, gọi API, báo kết quả, xử lý 409). Chỗ dùng chỉ truyền load, render, action. Vì sao dùng: 10 trang và thành phần có danh sách chạy giống nhau, sửa lỗi ở một chỗ.",
+   "links": [
+    [
+     "O34",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O34 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#7-template-method"
+    ]
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 36,
+   "label": "State Machine",
+   "qty": [
+    3,
+    3
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    3,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Bài đăng available → reserved → given (hủy bàn giao thì về available); yêu cầu pending → accepted, rejected hoặc cancelled; bàn giao pending → completed hoặc cancelled. Giữ đúng bằng 3 lớp: không cho sửa status trực tiếp (409); mỗi bước chuyển là một hàm service có transaction và khóa dòng FOR UPDATE; database chặn lần cuối bằng CHECK, index duy nhất có điều kiện, trigger trg_reviews_rules. Vì sao dùng: hai người bấm cùng lúc cũng không thể hứa một món đồ cho hai người.",
+   "links": [
+    [
+     "O36",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md"
+    ],
+    [
+     "O36 hiển thị",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/main/docs/design_pattern/README.md#9-state-machine"
+    ]
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 47,
+   "label": "Sprint 3",
+   "qty": [
+    21,
+    21
+   ],
+   "names": [
+    7,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "21 US: F11 thông báo (9), F12 đánh giá (5), F14 quản trị (7).",
+   "links": [
+    [
+     "Git",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering/blob/2f6260ba6b6f9f1749ac702234a8c35f2227d2f0/docs/increment/traceability-matrix.md"
+    ]
+   ],
+   "actual": [
+    21,
+    2,
+    0
+   ],
+   "review": "Sprint 3 có 21 Done, ba To Do. US11.4 và US11.6 không đạt trên bản gốc."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 56,
+   "label": "Update",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "Sửa lại mục Prototype/Wireframe, sửa lại phần đóng góp trong mục sprint backlog",
+   "links": [
+    [
+     "O56",
+     "https://drive.google.com/drive/folders/1WJPz1NxRJH2YAOg29XGVIWxlezDMiJ5h"
+    ]
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  },
+  {
+   "row": null,
+   "template": "",
+   "src": 57,
+   "label": "Link github",
+   "qty": [
+    null,
+    null
+   ],
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "notes": "",
+   "links": [
+    [
+     "O57",
+     "https://github.com/DevVoid-echoi/group_8_software_engineering"
+    ]
+   ],
+   "actual": [
+    null,
+    null,
+    null
+   ],
+   "review": "Không có dòng riêng trong RR."
+  }
+ ]
+}

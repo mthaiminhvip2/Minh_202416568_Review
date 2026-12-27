@@ -1,0 +1,327 @@
+# User Review · SE_15 · DeliveryHub
+
+**SE_02 · Hồ sơ 202416568 · Bản minh chứng đã lọc**  
+IT3180 · Lớp 172880 · 27/12/2026 · giờ Việt Nam (UTC+7)
+
+Các phép đo dưới đây do tác nhân hỗ trợ thực hiện trong môi trường thử cô lập. Sinh viên cần tự tái hiện, giải thích kết quả và tự nộp RR. Chưa có xác nhận sinh viên đã kiểm trực tiếp.
+
+## Kết luận nghiệm thu trên bản khảo sát
+
+**Chưa đề nghị nghiệm thu trọn luồng tại quầy.** Quản lý đã điều phối được ba đơn, còn nhân viên trạm không chọn được người giao. Bốn sai lệch khi nhập đơn ảnh hưởng trực tiếp đến cước hoặc khoản thu hộ. Cần ưu tiên sửa bước tính và xác nhận tiền, sau đó kiểm lại phân quyền điều phối, lịch sử tra cứu và hướng dẫn nhập kho.
+
+| Phạm vi | Kết quả | Căn cứ |
+| --- | --- | --- |
+| Nghiệm thu | 3/7 US đạt trong phạm vi mẫu, 10/15 AC đạt | Bốn phân hệ F03–F06. Có năm AC không đạt. |
+| Thử độc lập | 57 lượt, loại U38. Còn 41 PASS và 15 FAIL trên 56 phép đo hợp lệ. | [U-CASES](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view) · [U-SUPP](https://drive.google.com/file/d/1HyipSZf2tWmk7pr8VKw_0FIDv9nVfM2W/view) · [U-HTTP](https://drive.google.com/file/d/1EYIVm8_dJx6cpqGdv_z3K9LEMWsw6Smt/view) |
+| Kiểm thử của nhóm | 144/144 ca nội bộ và 15/15 ca E2E chạy lại đạt. | [U-SUITES](https://drive.google.com/file/d/1teZpEmMZ3Mzj9rYDvw9O_azn32cwJg-7/view) |
+| Sai lệch | 8 Finding ID trên snapshot, 3 thay đổi lịch sử được kiểm lại. | Chưa thể xác nhận số lỗi mới của V2 hay lỗi tồn đọng từ V1. |
+
+## Phạm vi và nguồn kiểm tra
+
+Cột J14 của bảng liên kết lớp để trống. Đã kiểm thư mục nhóm, các tab checklist, nhánh, tag, release, lịch sử và tài liệu triển khai. Kiểm lại ngày 27/12 lúc 10:18 cho thấy SHA ở đầu nhánh chính không đổi, không có tag. Nội dung ba tệp checklist và hướng dẫn lớp có cùng SHA-256 với lần tải đầu.
+
+**V1 — NOT PROVIDED. V2 — AMBIGUOUS.** Chưa có căn cứ ghép bản bàn giao với commit ở từng mốc. Các trạng thái PASS và FAIL chỉ áp dụng cho mã đã chạy. Việc gắn nhãn V2_CURRENT, V2_REGRESSION, PRE_EXISTING_ORIGIN_UNKNOWN và các nhãn V1 còn chờ xác nhận. Các phép kiểm lịch sử được tách khỏi số lỗi mới có thể tính điểm.
+
+Đã chạy mã trên nhánh main tại [d6f3af68643c34ee9f697c58c4248b593ebc7238](https://github.com/love2206nm/IT3180_Project/commit/d6f3af68643c34ee9f697c58c4248b593ebc7238) ngày 15/12/2026 lúc 00:08:33. Bản cuối Sprint 3 trong PR #13 có commit [12d92332f5b4ca3a81aa4ec738b539dc47972949](https://github.com/love2206nm/IT3180_Project/commit/12d92332f5b4ca3a81aa4ec738b539dc47972949). [CI #58](https://github.com/love2206nm/IT3180_Project/actions/runs/49334315125) thành công ở [124159d3c20c32dbb40adfafe7fddf1a668d56c0](https://github.com/love2206nm/IT3180_Project/commit/124159d3c20c32dbb40adfafe7fddf1a668d56c0). So hai cây mã cuối chỉ thấy tài liệu Product Vision được bổ sung. CI không thay thế 15 ca E2E chạy cục bộ. Đầu mối Render phản hồi, chưa có thông tin định danh bản triển khai nên không tạo đơn trên website đó.
+
+Nguồn chính gồm [Product Vision 1.0](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/product-vision.md), [đặc tả F01–F07](https://github.com/love2206nm/IT3180_Project/tree/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/specs), [ma trận truy vết](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/specs/traceability-matrix.md), [use case](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/system/use_cases.md), [prototype](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/prototype-wireframe.html), [thiết kế dữ liệu](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/system/database_design.md), [slide Sprint 3](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/presentation/Sprint3_Final_DeliveryHub_Report.pptx). Đã kiểm tra thêm slide Sprint 2, sơ đồ hoạt động N8 và O8 cho UC09, 10, 15, 16, 17, 18, 22, 23, sơ đồ lớp N9, video N51 và báo cáo CI. O9 trùng sơ đồ hoạt động N8. Không dùng O9 làm bằng chứng lớp.
+
+Checklist 172880_SE_15_Checklist.xlsx có ba tab. Dùng Checklist cho phép đếm, Commits & PRs và Thành viên & Đóng góp cho dấu vết. N2 dẫn đến đặc tả theo tính năng. N3 bị SharePoint từ chối nên chưa thể so mức ưu tiên, lịch Sprint và trạng thái từng PBI từ bảng đó. N22 dẫn CI, chưa tìm thấy danh sách Bug ID riêng.
+
+## UR01 · Từ nhu cầu đến tiêu chí
+
+Product Vision yêu cầu truy vết từng lần bàn giao, phân công theo trạm, thu đúng COD và cho khách xem hành trình an toàn. Đếm trong bảy tệp được 26 US, 58 AC, 58 TC. Chọn bảy US để theo cùng bưu kiện từ quầy đến đối soát và tra cứu.
+
+| Phân hệ | US đã chọn | Giá trị cần kiểm | Điểm cần làm rõ |
+| --- | --- | --- | --- |
+| [F03 · Quầy](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/specs/F03-order-management.md) | US-03.01, US-03.02 | Định phí, phát hành đúng và tra lại đơn trong đúng phạm vi. | BR-03.01.04 quy định làm tròn số bậc. Cần nêu rõ thứ tự làm tròn khối lượng và kiểm trần sau khi tự tính. |
+| [F04 · Điều phối](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/specs/F04-shipment-operations.md) | US-04.01, US-04.02, US-04.03 | Nhập trạm, gán đúng người và ghi bằng chứng giao. | BR-03.01.05 đặt sẵn AT_HUB khi có trạm. AC-04.01.01 chỉ yêu cầu chưa kết thúc, còn slide 17 lại yêu cầu quét ngay sau tạo. |
+| [F05 · COD](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/specs/F05-cod-and-reporting.md) | US-05.02 | Giữ chi tiết thu, từ chối và lập lại đúng phiên. | Phân biệt chặn ghi trùng với lọc trước khi chọn. Slide 8 yêu cầu loại đơn đã thu, đồng thời cho nộp lại sau từ chối. |
+| [F06 · Khách](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/docs/specs/F06-public-tracking.md) | US-06.01 | Hiển thị tiến độ và che thông tin người nhận. | BR-06.01.03 cần chỉ rõ chiều hiển thị và nhãn dành cho mốc thời gian lớn nhất. |
+
+## UR02 · Nghiệm thu từng AC
+
+Một US đạt khi mọi AC đã chọn đều đạt trong các nhánh đã đo. US-03.02, US-04.03 và US-05.02 đạt trong mẫu. US-03.01, US-04.01, US-04.02 và US-06.01 còn ít nhất một AC trượt. Việc nhóm ghi đủ 26/26 US ở dòng 4 chỉ xác nhận số đặc tả. Kết quả này không đủ để suy ra tỷ lệ nghiệm thu cho cả 26 US.
+
+Các liên kết ở mã ca mở ảnh. Chi tiết vai, điều kiện, dữ liệu, giờ kiểm, bước và kết quả từng ca có tại [U-CASES](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view) · [U-SUPP](https://drive.google.com/file/d/1HyipSZf2tWmk7pr8VKw_0FIDv9nVfM2W/view). Ca thiếu ảnh được kiểm qua nhật ký hoặc kết quả đối chiếu dữ liệu.
+
+| AC | Kỳ vọng theo đặc tả | Quan sát | Kết quả | Ca đối chiếu |
+| --- | --- | --- | --- | --- |
+| AC-03.01.01 | Tạo ở quầy, không nhập phí. Sinh mã, tính đúng và lưu kèm log. | U01 có mã TRK, phí 20.000 đ, một log. U05 và U47 tính thiếu 5.000 đ. U15 và U46 vượt trần. Kiểm được trạng thái lưu thành công, chưa tạo lỗi giữa giao dịch để đo rollback. | FAIL | [U01](https://drive.google.com/file/d/1q8f4OZlxaCLBPd0NcL_u7q4UJkIcfYAw/view) · [U05](https://drive.google.com/file/d/1Nl_OZ_EF49gFxdbKDPrD4l01CtmUC8yT/view) · [U15](https://drive.google.com/file/d/10zdFr6Lq2dzm6dXlHGZo4tPPUoh7VQzd/view) · U46 · U47 |
+| AC-03.01.02 | Từ chối cân ngoài khoảng, COD âm hoặc quá mức, số điện thoại sai và ghi chú không hợp lệ. | Chặn 0 g, COD 50.000.001 đ, số sai và ghi chú có thẻ. Chấp nhận giá trị cân bị thay và COD mất dấu âm. | FAIL | U07 · [U08](https://drive.google.com/file/d/1wNywl8HXTQUSSzx2UDhBWE_EBGqOGryh/view) · [U09](https://drive.google.com/file/d/1pp2V6H27nxw2Pm098xpPbCbB1SefULnk/view) · [U10](https://drive.google.com/file/d/1gKqCjQ293K7_j0JrekCdqx6YewIoN9tD/view) · U11 · U12 · U44 · U45 |
+| AC-03.01.03 | Khách và người giao không tạo được đơn. | Mở trang tạo đơn dẫn khách về đăng nhập và người giao về danh sách giao. Đánh giá ở mức giao diện. | PASS | U19 · U20 |
+| AC-03.02.01 | Nhân sự cùng trạm lọc được đơn, mở chi tiết và đọc đúng lịch sử. | Tìm thấy đơn khi nhập kho. Sau giao, danh sách và chi tiết cùng trạng thái với ba log. Tìm theo số người nhận thử trả 15/15 khớp nguồn dữ liệu. | PASS | [U16](https://drive.google.com/file/d/19z92OGp7dOpFRZqugqhP0T9DMFyZ1ti_/view) · [U28](https://drive.google.com/file/d/1DLsArwpl__MpwZz9iFQY_aKA00GXtAnJ/view) · [U50](https://drive.google.com/file/d/1bfrkJbVGf2mD__EQvdNn-m0Mzd-y44ZG/view) |
+| AC-03.02.02 | Giới hạn danh sách cho người giao được phân công. | U06 đang giao chỉ xuất hiện ở người giao 01. U01 cũng vắng ở người giao 02. Chỉ thử nhánh hai người giao, chưa kiểm mọi cặp trạm. | PASS | U20 · U51 |
+| AC-04.01.01 | Đơn chưa kết thúc có mã đúng chuyển sang AT_HUB và thêm log. | Đơn CREATED ở U40 nhận đúng trạm. Đơn quầy đã ở AT_HUB bị từ chối. Phạm vi AC và slide 17 cần thu hẹp. | FAIL | [U40](https://drive.google.com/file/d/1b8jaZ0HpkCocf6btSrwA8u9eI96E5-RI/view) · [U41](https://drive.google.com/file/d/1bvxZTfy8Ycg77bQ71laysM4khxFx5X1z/view) · [U49](https://drive.google.com/file/d/1Yl2FGXgN9xjgjoYl2SwzDXgmqJLqAoq0/view) |
+| AC-04.01.02 | Chặn người giao, mã lạ và đơn kết thúc. | Mã lạ và đơn DELIVERED bị từ chối. Người giao được đưa lại danh sách giao. | PASS | [U21](https://drive.google.com/file/d/1QttJabv4TyRqgYlrhE2ylFZYEQg_-zCu/view) · [U29](https://drive.google.com/file/d/1Y_A9o9hqMlOwxOgYGdQY0RX5ZFiC8YHB/view) · U42 |
+| AC-04.02.01 | Nhân viên hoặc quản lý chọn người giao hoạt động cùng trạm, xuất lô và ghi log. | Nhân viên không chọn được ai trong hai người hợp lệ. Quản lý gán thành công ba đơn, mỗi đơn thêm một log OUT_FOR_DELIVERY. | FAIL | [U17](https://drive.google.com/file/d/1izQlxZJasF5ApXNf17hy6__JjhsP8xLx/view) · [U18](https://drive.google.com/file/d/1AJ4MSeAJoT8oJkO3nNLU5o1PBcBAa3sc/view) · [U43](https://drive.google.com/file/d/1H7NoiKqJWMGsxhAkB6Y1TgQ-Lg1LXU-l/view) |
+| AC-04.03.01 | Người giao đúng đơn, đủ COD và POD, lưu GPS và trạng thái giao. | U01 và U06 chuyển DELIVERED. Kiểm lại log thứ ba, GPS và đường dẫn POD mẫu. | PASS | [U24](https://drive.google.com/file/d/1cAgnsjVIFLqHAUaQvoh_MzPeZmUtazU5/view) · [U28](https://drive.google.com/file/d/1DLsArwpl__MpwZz9iFQY_aKA00GXtAnJ/view) · U52 |
+| AC-04.03.02 | Chặn người khác, tiền sai hoặc địa chỉ ảnh không được phép. | Người khác không thấy đơn. Thu 239.999 đ hoặc dùng URL ngoài danh sách đều không hoàn tất. | PASS | U20 · [U22](https://drive.google.com/file/d/1VaTGKq-tzU_v-nob5hHhfPsKxkNuoKga/view) · [U23](https://drive.google.com/file/d/1fgMDxxVfbc-k_nJvisSz-QwlwpFMv0x6/view) |
+| AC-05.02.01 | Lập phiên chờ đúng đơn, chi tiết và tổng. | U01 tạo một chi tiết 240.000 đ. U06 tạo phiên 10.000 đ và cho nộp lại sau từ chối. | PASS | [U33](https://drive.google.com/file/d/1H6PS6M5xNVcZqjC0GNw3QsAkXmLMMKQK/view) · U53 · U55 |
+| AC-05.02.02 | Quản lý cùng trạm xác nhận hoặc từ chối và lưu người duyệt. | U01 được xác nhận. U06 qua hai phiên, phiên đầu REJECTED, phiên mới CONFIRMED. Cả hai lưu đúng quản lý. | PASS | [U35](https://drive.google.com/file/d/17IE2EyZ5826nuOlh6Z9VspwM_VpTIi7k/view) · U54 · U56 |
+| AC-05.02.03 | Không ghi phiên mới khi đơn đã có phiên chờ hoặc đã xác nhận. | Cả hai lần thử lại U01 chỉ còn một dòng chi tiết. Danh sách chọn sai ở U57 là sai lệch giao diện riêng. | PASS | [U34](https://drive.google.com/file/d/19MtE6AEIvYOyqa1Fj5x7r9Hggcx3E9o6/view) · [U36](https://drive.google.com/file/d/1hxsLkReo9sAyXNNQQPJFgiZFc2Gl3IUv/view) |
+| AC-06.01.01 | Tra mã có thật, thấy đúng tiến độ cùng lịch sử, che tên và số. | Tên và số được che. Tìm được mã đã chuẩn hóa và ba mốc, nhưng nhãn mới nhất chỉ vào mốc cũ ở cả đơn đang giao và đã giao. | FAIL | [U25](https://drive.google.com/file/d/1EOsWAD7Ab436uBlLc_jHkTAl86-FW9f8/view) · [U30](https://drive.google.com/file/d/1dKZm0zgLyZyK7mET_wOZjdrwT8ZRKdC8/view) · [U31](https://drive.google.com/file/d/1CISdlsp8kvGZucdUHZi7wxGcCHaWg2yZ/view) · [U32](https://drive.google.com/file/d/1S7wRm7wpj2NvsBmAaoxeHxHR1vjBGvNN/view) |
+| AC-06.01.02 | Báo khi mã không tồn tại hoặc sai định dạng. | Mã không tồn tại và chuỗi 12 đều cho thông báo kiểm lại mã. | PASS | [U26](https://drive.google.com/file/d/14G-SzuPZECYKs8C8fhrPetF2SdoIe_YI/view) · [U27](https://drive.google.com/file/d/1mxu6rxERklFbVxoC3XYpBEgq_ho_O3hV/view) |
+
+## UR03 · Giao diện, vai và chuyển trạng thái
+
+| Màn hình trong prototype | Đối chiếu khi thao tác | Kết luận và chứng cứ |
+| --- | --- | --- |
+| 01 · Danh sách | Nhập số thử ở ô tìm kiếm, kiểm 15 dòng, mở chi tiết trước và sau giao. | Bảng và chi tiết cùng mã, đúng ba mốc ở đơn U01. [U16](https://drive.google.com/file/d/19z92OGp7dOpFRZqugqhP0T9DMFyZ1ti_/view) · [U28](https://drive.google.com/file/d/1DLsArwpl__MpwZz9iFQY_aKA00GXtAnJ/view) · [U50](https://drive.google.com/file/d/1bfrkJbVGf2mD__EQvdNn-m0Mzd-y44ZG/view) |
+| 02 · Tạo tại quầy | Đối chiếu vùng người nhận, kích thước, COD, cước và phiếu phát hành. | Có đủ thao tác. Cân và COD có thể bị đổi trước khi phát hành. [U01](https://drive.google.com/file/d/1q8f4OZlxaCLBPd0NcL_u7q4UJkIcfYAw/view) · [U08](https://drive.google.com/file/d/1wNywl8HXTQUSSzx2UDhBWE_EBGqOGryh/view) · [U09](https://drive.google.com/file/d/1pp2V6H27nxw2Pm098xpPbCbB1SefULnk/view) |
+| 03 · Quét nhập | Thử mã lạ, đơn mới, đơn đã nhập và đơn đã giao bằng Enter. | Có phản hồi theo trạng thái. Bước sau tạo khác demo. [U21](https://drive.google.com/file/d/1QttJabv4TyRqgYlrhE2ylFZYEQg_-zCu/view) · [U29](https://drive.google.com/file/d/1Y_A9o9hqMlOwxOgYGdQY0RX5ZFiC8YHB/view) · [U40](https://drive.google.com/file/d/1b8jaZ0HpkCocf6btSrwA8u9eI96E5-RI/view) · [U49](https://drive.google.com/file/d/1Yl2FGXgN9xjgjoYl2SwzDXgmqJLqAoq0/view) |
+| 04 · Tra cứu | Nhập mã từ phiên khách, đổi chữ hoa thường, so tên che và lịch sử. | Có che thông tin. Nhãn mới nhất sai khi có nhiều mốc. [U25](https://drive.google.com/file/d/1EOsWAD7Ab436uBlLc_jHkTAl86-FW9f8/view) · [U30](https://drive.google.com/file/d/1dKZm0zgLyZyK7mET_wOZjdrwT8ZRKdC8/view) · [U31](https://drive.google.com/file/d/1CISdlsp8kvGZucdUHZi7wxGcCHaWg2yZ/view) · [U32](https://drive.google.com/file/d/1S7wRm7wpj2NvsBmAaoxeHxHR1vjBGvNN/view) |
+
+Bốn màn hình có đối ứng với prototype. Các khác biệt về chữ hoặc bố cục đơn lẻ không được tính là lỗi. UC15 kiểm tra đơn chưa kết thúc nhưng chưa tách trường hợp đã ở kho. UC16 cho nhân viên trạm và quản lý chọn người giao. U17/U43 làm gián đoạn thao tác của nhân viên dù U18 chứng minh có người giao hợp lệ. UC22 tách kiểm tra trùng lúc ghi, UC23 yêu cầu lịch sử và dữ liệu đã che.
+
+| Điểm bắt đầu | Vai và hành động | Kết quả kiểm |
+| --- | --- | --- |
+| Phiếu mới có trạm | Nhân viên phát hành | AT_HUB ngay, thêm log đầu. U01 |
+| CREATED | Nhân viên nhập kho | AT_HUB, cập nhật trạm và thêm một log. U40 |
+| AT_HUB | Nhân viên quét lại hoặc điều phối | Quét bị từ chối. Danh sách người giao trống ở vai nhân viên. U49, U17, U43 |
+| AT_HUB | Quản lý gán lô | OUT_FOR_DELIVERY, ba đơn cùng người nhận giao. U18 |
+| OUT_FOR_DELIVERY | Người giao nhập sai rồi sửa COD, POD | Giữ trạng thái khi sai. DELIVERED khi đúng. U22–U24 |
+| DELIVERED | Nhân viên thử quét, khách tra cứu, người giao nộp COD | Không nhập lại kho. Xem được lịch sử. Phiên tiền có trạng thái riêng. U25, U29, U33 |
+| PENDING | Quản lý duyệt hoặc từ chối | CONFIRMED hoặc REJECTED. Chỉ trường hợp bị từ chối mới nộp lại thành công. U34–U36, U54–U56 |
+
+## UR04 · Kiểm thử độc lập
+
+Đã đọc các test trong đặc tả, bộ tự động và dữ liệu mẫu trước khi mở rộng. 57/58 TC dẫn AC, còn TC-07.04.03 dẫn BR. Có 159 lời gọi kiểm thử tự động và năm tệp dữ liệu giả. Bộ này không kiểm đủ sự khác nhau giữa ô đang nhập và số được lưu, hoặc nhãn hiển thị sau khi đảo thứ tự lịch sử.
+
+Dùng PostgreSQL 16.16 riêng. Chạy cài đặt qua npm ci, sinh Prisma Client, chuẩn bị schema và dữ liệu mẫu, sau đó chạy npm run test và npm run test:e2e trên dữ liệu thử. Next.js chạy cục bộ qua webpack. Trình duyệt tự động tách phiên từng vai. Chỉ đọc CSDL để so mã đơn, log, trạm, tiền và chi tiết phiên. Ảnh POD là URL mẫu, GPS là giá trị giả lập. Không gửi đơn hoặc thu tiền trên hệ thống công khai.
+
+| Ca bổ sung | Thiết kế và dữ liệu | Kết quả nổi bật |
+| --- | --- | --- |
+| U01–U06, U13–U15 | Cân 1, 999, 1.000, 1.001, 1.501, 50.000 g. So cước thực và quy đổi. | U06 đúng 1.000 g quy đổi. U05 vượt 0,4 g không tăng bậc. U15 vượt trần cước. |
+| U07–U12, U44–U47 | Giá trị 0, quá giới hạn, dấu âm, số điện thoại và ghi chú sai. Đổi cách nhập và kích thước. | Chặn nhiều giá trị sai, nhưng đổi cân hoặc mất dấu. Tái hiện cả bốn sai lệch tính tiền và dữ liệu. |
+| U16–U29, U40–U43, U49–U52 | So hai vai, ba đơn, hai người giao, trạng thái trước và sau, tìm theo khách. | Phân công được qua quản lý. U49 xác nhận thông báo lỗi sau khi chờ xử lý xong. |
+| U30–U36, U53–U57 | So một đến ba sự kiện, giao/thu, nộp lại khi bị từ chối và sau khi đã duyệt. | Nhãn tiến độ sai, danh sách thu còn đơn đã đối soát. Không có phiên trùng được ghi. |
+| U37–U39, U48 | Thử lại ba thay đổi lịch sử và sửa điều kiện kiểm cho U38. | U38 giữ ở log thô. U48 xác minh phiên còn hiệu lực. |
+
+U01–U50 có 35 PASS và 15 FAIL thô. U38 đòi trang chủ phải có cùng menu với màn hình nội bộ. Điều kiện đó không phản ánh mục tiêu giữ phiên, nên loại khỏi phép tính và dùng U48. U51–U57 thêm 6 PASS, 1 FAIL. Sau loại trừ còn 41 PASS, 15 FAIL. Nhiều ca kiểm cùng nguyên nhân dùng chung một ID. Bốn ảnh U44–U47 có thông tin liên hệ thử được giữ riêng. Dữ liệu đã lọc nằm trong U-CASES.
+
+## UR05 · Vòng đời một đơn từ phát hành đến thu tiền
+
+1. U01 tạo **TRK-20261227-ELIUIU**, 1.000 g, 20 × 15 × 5 cm, khối lượng quy đổi 300 g, phí 20.000 đ và COD 240.000 đ. Đơn ở AT_HUB và có một log.
+2. Nhân viên bị chặn ở U17. Để kiểm phần sau, quản lý gán U01, U02 và U06 tại U18. Mỗi đơn chuyển OUT_FOR_DELIVERY và tăng một log. Vì phải đổi vai, kịch bản nhân viên tự điều phối không đạt trọn vẹn.
+3. U22 và U23 từ chối sai tiền hoặc sai miền ảnh. U24 dùng đúng 240.000 đ, đường dẫn POD mẫu và GPS giả lập. U28 xác nhận DELIVERED ở danh sách, chi tiết và log. U25 tra được mã nhưng U30 chỉ sai sự kiện mới nhất.
+4. U33 tạo **COD-20261226-4W9C**. U35 lưu người duyệt và CONFIRMED đúng 240.000 đ. Giữ nguyên mã do ứng dụng sinh. U34 và U36 xác nhận không tạo chi tiết trùng trước hoặc sau duyệt.
+5. Dùng U06 làm đối chứng. U54 từ chối **COD-20261227-42ZS**. U55 lập phiên mới và U56 duyệt **COD-20261227-6N3J** đúng 10.000 đ. U57 thấy cả hai đơn đã duyệt được cộng vào số cần nộp trên màn hình.
+
+Đối chiếu video N51 dài 657,175 giây qua 12 khung mẫu. Thấy màn hình tạo đơn ở khoảng 77,8 giây, bảng đơn ở 132,5 giây, giao diện hẹp của người giao ở 242,1 và 296,8 giây, tra cứu ở 570,6 giây và danh sách COD ở 625,4 giây. Khung hình không chứng minh các màn thuộc cùng mã đơn, vai hay bản triển khai. Slide 17 bước 3 và slide 8 bước 1 là hai điểm cần chỉnh theo U49 và U57.
+
+## UR06 · Kiểm lại lịch sử và xác minh phát hiện
+
+Các commit sau mô tả điều tác giả đã sửa. Dùng SHA làm tham chiếu lịch sử do chưa có Bug ID chính thức từ V1. Không tính ba mục này vào tám phát hiện.
+
+| Tham chiếu thay đổi | Nội dung kiểm lại | Kết quả trên bản khảo sát |
+| --- | --- | --- |
+| [60934bb0cfc53e2685d0ebe272287415ff9a02ff](https://github.com/love2206nm/IT3180_Project/commit/60934bb0cfc53e2685d0ebe272287415ff9a02ff) | Số 0 dẫn khi nhập số tại quầy. | U37 gõ 00012500, kết quả 12.500. PASS. |
+| [ad74a5464527416bf41b5b3927b03788289efa19](https://github.com/love2206nm/IT3180_Project/commit/ad74a5464527416bf41b5b3927b03788289efa19) | Giữ phiên khi đi qua trang tra cứu và trang chủ. | U38 không dùng làm bằng chứng mất phiên. U48 vào lại bàn làm việc đúng vai. PASS cho giữ phiên. |
+| [b9b6ab02392613e25ef9546b702e2fadfe9f1db6](https://github.com/love2206nm/IT3180_Project/commit/b9b6ab02392613e25ef9546b702e2fadfe9f1db6) | Bỏ nút đăng nhập nhanh bằng tài khoản mẫu. | U39 đếm được 0 nút nạp nhanh. PASS. |
+
+Chưa xác định được lỗi nào thuộc Bug Report V1 hay hồi quy từ V1. Có tám sai lệch tái hiện hoặc có đối chứng trực tiếp ở bản khảo sát. Trong đó mục 07 liên quan hướng dẫn thao tác và mục 08 liên quan khả năng chọn nhầm. Không dùng hai mục này để khẳng định hệ thống ghi log hay thu tiền trùng.
+
+| ID | Ca | Đối chiếu mã nguồn |
+| --- | --- | --- |
+| 202416568-UR04-B03-01 | U05, U47 | [Quy đổi](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/domain/value-objects/package-dimensions.vo.ts#L90) |
+| 202416568-UR04-B02-02 | U08, U44 | [Giới hạn cân](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/presentation/components/ui/kiot-numeric-input.tsx#L99) |
+| 202416568-UR04-B02-03 | U09, U45 | [Định dạng tiền](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/presentation/components/ui/kiot-numeric-input.tsx#L81) |
+| 202416568-UR02-B01-04 | U15, U46 | [Tính phí](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/application/use-cases/orders/create-order.use-case.ts#L123) |
+| 202416568-UR05-B01-05 | U17, U43 | [Vai xem danh sách](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/presentation/actions/staff.actions.ts#L35) |
+| 202416568-UR03-B03-06 | U30, U31 | [Nhãn thời gian](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/presentation/components/orders/order-timeline.tsx#L95) |
+| 202416568-UR05-B02-07 | U41, U49 | [Chuyển trạng thái](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/domain/constants/order-status.constant.ts#L44) |
+| 202416568-UR05-B02-08 | U57 | [Chọn đơn COD](https://github.com/love2206nm/IT3180_Project/blob/d6f3af68643c34ee9f697c58c4248b593ebc7238/src/app/shipper/cod-settlement/page.tsx#L35) |
+
+### 202416568-UR04-B03-01 — Cước hụt tại ngưỡng 1.000 g
+
+Findings dòng 7, Review Record dòng 23. Kiểm lúc 27/12/2026 04:52:56 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở POS, cước tự tính. package-dimensions.vo.ts dòng 90.
+
+BR-03.01.04 và AC-03.01.01. Khối lượng quy đổi 1.000,4 g phải thu 25.000 đ. Cả phiếu và dữ liệu lưu chỉ ghi 20.000 đ.
+
+**Tái hiện** bằng U05 và U47. Tạo phiếu 500 g, 41 × 61 × 2 cm, để trống cước. Phát hành rồi so U06. Lặp ở 600 g, đảo dài rộng.
+
+**Ảnh hưởng**. Thiếu 5.000 đ mỗi lần rơi vào khoảng vượt ngưỡng này.
+
+POS dòng 58 và đối tượng kích thước làm tròn 5.002 / 5 thành 1.000 trước khi chia bậc. U06 có thể tích đúng 5.000 cm³ nên 20.000 đ là đúng. U02 vượt 1 g đã lên bậc. Nên giữ độ chính xác đến khi làm tròn số bậc 500 g.
+
+[U05-input.png](https://drive.google.com/file/d/1v8fVdmuPt2C7tsR_rIZUobVYtGbyXjYA/view) · [U05-result.png](https://drive.google.com/file/d/1Nl_OZ_EF49gFxdbKDPrD4l01CtmUC8yT/view) · [Chi tiết ca](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view)
+
+### 202416568-UR04-B02-02 — Cân vượt giới hạn bị đổi thành số nhỏ hơn
+
+Findings dòng 8, Review Record dòng 22. Kiểm lúc 27/12/2026 04:52:42 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở POS, ô khối lượng. kiot-numeric-input.tsx dòng 99–101.
+
+AC-03.01.02 yêu cầu báo sai khi vượt 50.000 g. Dán 50001 giữ lại 500 g. Gõ lần lượt lại lưu 5.000 g. Cả hai phát hành thành công.
+
+**Tái hiện** bằng U08 và U44. Dùng phiếu mới có 500 g. Chèn 50001 một lần rồi phát hành. Với phiếu khác, gõ từng chữ số 50001, rời ô và phát hành.
+
+**Ảnh hưởng**. Nhân viên có thể chấp nhận kiện quá nặng và in phiếu sai cước.
+
+Điều khiển dừng xử lý ngay khi vượt max nên giá trị cũ tiếp tục được dùng. Phần kiểm tra phía sau nhận con số đã đổi. Thử lại với U04 đúng 50.000 g. Nên giữ nguyên chuỗi người dùng nhập, chỉ rõ giới hạn và khóa phát hành khi chưa sửa.
+
+[U08-input.png](https://drive.google.com/file/d/1rRaiUvnVyp7jrekRZZp3WbhbQ30hgQY8/view) · [U08-result.png](https://drive.google.com/file/d/1wNywl8HXTQUSSzx2UDhBWE_EBGqOGryh/view) · [Chi tiết ca](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view)
+
+### 202416568-UR04-B02-03 — Dấu âm của COD bị mất
+
+Findings dòng 9, Review Record dòng 22. Kiểm lúc 27/12/2026 04:52:47 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở POS, ô COD. kiot-numeric-input.tsx dòng 81–85.
+
+AC-03.01.02 và BR-03.01.03 yêu cầu từ chối COD âm. −125.000 và −80.000 trở thành khoản thu dương tương ứng.
+
+**Tái hiện** bằng U09 và U45. Chèn nguyên chuỗi -125000 vào COD và phát hành. Lặp với -80000. So số trên phiếu và trong dữ liệu thử.
+
+**Ảnh hưởng**. Người giao được yêu cầu thu tiền dù phiếu nhập không hợp lệ.
+
+Bộ lọc tiền tệ xóa mọi ký tự ngoài chữ số, kể cả dấu âm. Không kết luận rằng API lưu số âm. U10 vẫn chặn 50.000.001 đ. Nên phân biệt dấu phân nhóm với dấu âm, báo lỗi trước khi chuẩn hóa.
+
+[U09-input.png](https://drive.google.com/file/d/1a0m7SWVJWlcbRn_twwyW9qaWExNnq_SJ/view) · [U09-result.png](https://drive.google.com/file/d/1pp2V6H27nxw2Pm098xpPbCbB1SefULnk/view) · [Chi tiết ca](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view)
+
+### 202416568-UR02-B01-04 — Cước tự tính vượt trần 10 triệu đồng
+
+Findings dòng 10, Review Record dòng 12. Kiểm lúc 27/12/2026 04:52:52 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở POS, tạo đơn. create-order.use-case.ts dòng 123–144.
+
+BR-03.01.03 đặt trần 10.000.000 đ cho shippingFee. Đơn tự tính được lưu với 16.010.000 đ, không cảnh báo.
+
+**Tái hiện** bằng U15 và U46. Đặt mỗi chiều 200 cm và khối lượng 500 g. Bỏ trống cước, phát hành. Lặp với 600 g. Đọc giá trị đã lưu.
+
+**Ảnh hưởng**. Có thể phát hành phiếu vượt hạn mức tài chính của trạm.
+
+Khối lượng quy đổi là 1.600.000 g. Giá theo công thức là 20.000 + 3.198 × 5.000 = 16.010.000 đ. Kiểm tra DTO giới hạn phí nhập, sau đó chiến lược mới tính phí khi giá trị trống. Cần kiểm lần cuối trước khi lưu hoặc xác nhận ngoại lệ bằng văn bản.
+
+[U15-input.png](https://drive.google.com/file/d/1NoeQ3h9iCkxzP4OosOA06sRdwmL--GhO/view) · [U15-result.png](https://drive.google.com/file/d/10zdFr6Lq2dzm6dXlHGZo4tPPUoh7VQzd/view) · [Chi tiết ca](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view)
+
+### 202416568-UR05-B01-05 — Nhân viên không thể gán người giao
+
+Findings dòng 11, Review Record dòng 25. Kiểm lúc 27/12/2026 04:52:35 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở Điều phối, dispatch/page.tsx dòng 52 và staff.actions.ts dòng 35–49.
+
+UC16 và AC-04.02.01 cho phép nhân viên trạm gán đơn. Có hai người giao hợp lệ, nhưng danh sách chọn trống. Quản lý cùng trạm thấy cả hai.
+
+**Tái hiện** bằng U17 và U43. Nhân viên chọn ba đơn AT_HUB. Kiểm danh sách rồi chuyển sang quản lý để gán. Tải lại vai nhân viên và thử một đơn khác.
+
+**Ảnh hưởng**. Phải nhờ quản lý hoàn thành bước bắt buộc. Luồng giao hàng bị gián đoạn.
+
+Trang dùng hàm lấy danh sách nhân sự dành cho ADMIN và HUB_MANAGER. Use case tương ứng cũng giới hạn hai vai. Không nên mở rộng quyền quản lý nhân sự. Cần truy vấn riêng danh sách người giao đang hoạt động tại trạm, rồi kiểm quyền lại khi gán. U18 là đối chứng.
+
+[U17-dispatch.png](https://drive.google.com/file/d/1izQlxZJasF5ApXNf17hy6__JjhsP8xLx/view) · [U43-staff.png](https://drive.google.com/file/d/1H7NoiKqJWMGsxhAkB6Y1TgQ-Lg1LXU-l/view) · [Chi tiết ca](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view)
+
+### 202416568-UR03-B03-06 — Nhãn mới nhất nằm ở sự kiện cũ nhất
+
+Findings dòng 12, Review Record dòng 18. Kiểm lúc 27/12/2026 04:46:33 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở Tra cứu công khai. tracking/page.tsx dòng 266 và order-timeline.tsx dòng 95–130.
+
+AC-06.01.01 và BR-06.01.03 yêu cầu lịch sử đúng trạng thái. Với đơn đang giao và đã giao, nhãn MỚI NHẤT đều chỉ Đã nhập kho.
+
+**Tái hiện** bằng U30 và U31. Tra mã U01 sau khi giao và mã U02 sau điều phối. So nhãn với dòng cuối theo thời gian. Dùng U03 một mốc làm đối chứng.
+
+**Ảnh hưởng**. Khách có thể hiểu hàng vẫn ở kho dù đã giao. Lịch sử nhiều mốc mất độ tin cậy.
+
+Kho dữ liệu sắp xếp createdAt giảm dần. Use case giữ thứ tự, trang bật reverse và timeline gắn nhãn vào phần tử 0 sau khi đảo. U32 có một mốc nên không lộ sai lệch. Nên chốt một quy ước sắp xếp và kiểm bằng hai hoặc ba sự kiện.
+
+[U30-latest.png](https://drive.google.com/file/d/1dKZm0zgLyZyK7mET_wOZjdrwT8ZRKdC8/view) · [U31-latest.png](https://drive.google.com/file/d/1CISdlsp8kvGZucdUHZi7wxGcCHaWg2yZ/view) · [Chi tiết ca](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view)
+
+### 202416568-UR05-B02-07 — Quét lại đơn vừa tạo mâu thuẫn kịch bản demo
+
+Findings dòng 13, Review Record dòng 26. Kiểm lúc 27/12/2026 04:57:11 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở Nhập kho. Slide Sprint 3 trang 17 bước 3 và order-status.constant.ts dòng 44–48.
+
+Slide và AC-04.01.01 mô tả quét thành công khi đơn chưa kết thúc. Đơn quầy đã AT_HUB nên quét bị từ chối, vẫn một log.
+
+**Tái hiện** bằng U41 và U49. Nhân viên tạo phiếu có trạm. Sang Nhập kho, gõ mã U13 và Enter. Đợi hiện kết quả. Đối chứng với đơn CREATED tại U40.
+
+**Ảnh hưởng**. Hướng dẫn khiến nhân viên tưởng nhận hàng thất bại và lặp bước không hợp lệ.
+
+BR-03.01.05 đặt đơn tại trạm ngay khi tạo. Máy trạng thái không có AT_HUB sang AT_HUB. U41 đọc thông báo hơi sớm, U49 đợi xong mới là căn cứ chính. Đây là sai lệch giữa quy trình hướng dẫn và sản phẩm. Nên dùng đơn CREATED để minh họa quét, hoặc bỏ bước đó với đơn đã ở trạm. Không đề nghị tạo log trùng.
+
+[U41-rescan.png](https://drive.google.com/file/d/1bvxZTfy8Ycg77bQ71laysM4khxFx5X1z/view) · [U49-rescan.png](https://drive.google.com/file/d/1Yl2FGXgN9xjgjoYl2SwzDXgmqJLqAoq0/view) · [Chi tiết ca](https://drive.google.com/file/d/1OkJD7JxPHikoA4JJKmYt_bx62iCg8112/view)
+
+### 202416568-UR05-B02-08 — Đơn đã đối soát vẫn được tính vào số tiền cần nộp
+
+Findings dòng 14, Review Record dòng 26. Kiểm lúc 27/12/2026 10:15:18 (UTC+7) trên d6f3af68643c34ee9f697c58c4248b593ebc7238. Vị trí ở Nộp COD. Slide Sprint 3 trang 8 bước 1 và src/app/shipper/cod-settlement/page.tsx dòng 35–48.
+
+Slide mô tả danh sách chỉ gồm đơn còn phải nộp. U01 và U06 đều đã CONFIRMED nhưng vẫn chọn được. Hai khoản 240.000 đ và 10.000 đ cùng nằm trong tổng 500.000 đ.
+
+**Tái hiện** bằng U57. Sau khi duyệt U01 và nộp lại rồi duyệt U06, đăng nhập mới bằng vai giao hàng 01. Mở Nộp tiền COD, đối chiếu hai dòng với chi tiết phiên đã thu. Dừng trước khi gửi.
+
+**Ảnh hưởng**. Người giao thấy số phải bàn giao cao hơn ít nhất 250.000 đ và phải lọc lại danh sách bằng tay. Không có bằng chứng thu tiền hai lần.
+
+Trang lấy 50 đơn DELIVERED đầu tiên, lọc COD dương và chọn tất cả. Trang không loại đơn đã có phiên chờ hoặc đã xác nhận. U34 và U36 cho thấy máy chủ vẫn chặn phiên trùng. Nên lọc theo điều kiện lập phiên trước phân trang, giữ đơn bị từ chối để có thể nộp lại theo U55.
+
+[U57-eligible.png](https://drive.google.com/file/d/1nIIi4G_DQmfAUIpGQ2koutOdkIAhWMVl/view) · [Chi tiết ca](https://drive.google.com/file/d/1HyipSZf2tWmk7pr8VKw_0FIDv9nVfM2W/view)
+
+## Giới hạn và việc cần xác minh
+
+Cần quyền đọc Sprint Backlog ở N3 hoặc bản xuất được phép đọc, xác nhận mốc bàn giao và Bug Report tương ứng. Cần chạy lại các ca liên quan trên đúng bản nộp nếu mã khác. Bản báo lỗi đã chuẩn bị, chưa gửi cho nhóm và chưa có phản hồi. Cột L để trống.
+
+**Cách đối chiếu ID.** Mã gồm MSSV, Subtask ID ở cột C và số thứ tự bằng dòng Findings trừ 6, viết đủ hai chữ số. Cột G của Review Record và các mục bên trên ghi rõ mã để tra ngược. Mẫu Excel dùng hàm đặc thù Google Sheets qua `__xludf.DUMMYFUNCTION`. Khi tính lại, tiêu đề có thể thiếu tên nhóm, A của Findings có thể trống và E của Review Record có thể hiện dấu gạch dù có lỗi. Vẫn giữ công thức gốc. Các ID trong văn bản là kết quả đối chiếu quy tắc, chưa xác nhận qua bản Sheets cá nhân.
+
+Xem [thư mục minh chứng UR_SE_15](https://drive.google.com/drive/folders/1qrx_ldaCg_fGYqwQtaO83mhCNbaexW6S) và [thư mục danh mục](https://drive.google.com/drive/folders/1m4sTf6fwy9N-LhVYYQ2q1Ifh9w5bmboi).
+
+## Đối chiếu checklist với RR
+
+Nguồn là checklist của nhóm. Số trước dấu gạch chéo ở cột “Yêu cầu / xong” là số lượng yêu cầu. Cột kế là số reviewer đếm lại. Mẫu ghi số đạt trên số đã kiểm theo đơn vị nêu ở từng hàng. Dấu gạch ngang biểu thị chưa kiểm hoặc không áp dụng. Hàng 35 để trống theo mẫu. Các hàng có đơn vị khác nhau nên không cộng thành một tỷ lệ chung.
+
+Checklist dùng A cho tên mục, B/C cho số lượng, E–L cho người tham gia, M cho ghi chú và N–T cho liên kết. RR dùng C/D, bốn cột F–I đầu tiên, J/K cho ghi chú và sản phẩm, L/M/N cho số đã xác minh, số mẫu, số đạt, Q cho chứng cứ. Tạm giữ bốn cột tên do mẫu UR chưa cho phép nới rộng. Cần xác nhận với giảng viên nếu phải hiện cả tám người trong bảng tính. Cờ tham gia có thể cùng chỉ một sản phẩm. Không cộng các cờ để suy số lượng.
+
+Nguồn 36 là tiêu đề nhóm đặc tả theo tính năng. RR 45 chỉ dùng để chỉ đến phụ lục. Các tính năng không phải báo cáo hoàn thành theo Sprint. Trong 58 mã TC, 57 dòng chỉ tới AC và TC-07.04.03 dẫn BR-07.04.03. Dòng 16 và 17 nguồn lần lượt khai 13 và 37. Mốc chạy có 15 ca presentation, gồm hai ca Observer, và 35 ca infrastructure. Hai phép kiểm mẫu chữ tại prisma_schema.test.ts dùng phương thức .test của biểu thức chính quy nên không phải ca độc lập. Không thể suy nguyên nhân nhóm đếm lệch từ kết quả này.
+
+| RR | Nguồn | Mục | Yêu cầu / xong | Đếm lại | Đạt / mẫu | Cách kiểm hoặc giới hạn |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 | — | Product Vision | — | 1 | 1/1 | Có Vision 1.0 trong kho. Không có hàng tương ứng trong checklist nhóm. |
+| 8 | 2 | Product Backlog ← Product Backlog / Feature Specs (F01-F07) | 7 / 7 | 7 | 7/7 | Bảy tệp F01–F07 đều có US và AC. Đây là đặc tả theo tính năng, chưa thấy bảng ưu tiên riêng. |
+| 9 | 3 | Sprint Backlogs | 3 / 3 | — | — | BLOCKED. SharePoint N3 từ chối quyền xem. Không suy số Sprint đã kiểm từ slide. |
+| 10 | 4 | User Stories ← User Stories (F01-F07) | 26 / 26 | 26 | 3/7 | Đếm 26 mã trong bảy tệp. Bảy US được nghiệm thu theo 15 AC, ba US đạt toàn bộ mẫu. |
+| 11 | 5 | Prototype / Wireframe | 1 / 1 | 1 | 4/4 | Một HTML. Bốn màn có đối ứng. Điểm này chỉ kiểm sự hiện diện, các sai lệch nằm ở UR03. |
+| 12 | 6 | UML Diagrams | 6 / 6 | 6 | — | Sáu loại tài liệu hoặc sơ đồ. Component và Deployment dùng biểu đồ luồng. |
+| 13 | 7 | Use Case Diagram | 1 / 1 | 1 | 1/1 | Có sơ đồ Mermaid và ma trận vai trò trong use_cases.md. |
+| 14 | 8 | Activity Diagram | 1 / 1 | 1 | 1/1 | Một sơ đồ tổng quát N8. Đã đọc thêm tám luồng UC trong O8. |
+| 15 | 9 | Class Diagram | 1 / 1 | 1 | 1/1 | N9 có sơ đồ lớp. O9 lại trỏ tới sơ đồ hoạt động giống N8. |
+| 16 | 10 | Sequence Diagram | 1 / 1 | 1 | 1/1 | Có sequenceDiagram trong actions_and_app_interactions.md. |
+| 17 | 11 | Component Diagram ← Component / Architecture Diagram | 1 / 1 | 1 | — | Có sơ đồ lớp kiến trúc theo tài liệu. Chưa chấm cú pháp UML Component. |
+| 18 | 12 | Deployment Diagram | 1 / 1 | 1 | — | Sơ đồ triển khai dạng flowchart, chưa chấm cú pháp UML Deployment. |
+| 19 | 13 | Database ERD | 1 / 1 | 1 | 1/1 | Có erDiagram trong database_design.md. Đếm riêng 8 model Prisma ở dòng 51. |
+| 20 | 14 | Test | — | — | — | Phân biệt Test Case ID, khai báo và lượt chạy. Không cộng chồng các đơn vị. |
+| 21 | — | Test plan | — | — | — | Không có hàng Test plan độc lập trong checklist. |
+| 22 | 15 | Functional test case ← Functional test case IDs (trong đặc tả) | 58 / 58 | 58 | 58/58 | 58 ID TC duy nhất trong F01–F07. Mẫu PASS ở đây là ID có trong đặc tả và có dẫn chiếu, không phải 58 lượt chạy tay. |
+| 23 | — | UI test case | — | — | — | Dòng nguồn 16 đếm khai báo presentation. Không đồng nhất với ca UI chạy tay. |
+| 24 | — | Integration test case | — | — | — | Dòng nguồn 17 đếm khai báo infrastructure. Không suy bằng số ca tích hợp. |
+| 25 | — | Test scenario | — | — | — | Dòng nguồn 18 đếm khai báo E2E. Không quy đổi thành số kịch bản riêng. |
+| 26 | 19 | Test data ← Test data fixtures | 5 / 5 | 5 | 5/5 | Có năm tệp *.mock.ts. Không tính index.ts tái xuất. |
+| 27 | 20 | Báo cáo kiểm thử | — | — | — | CI và log tự chạy có phạm vi khác nhau. |
+| 28 | 21 | Test execution report | 1 / 1 | 1 | 1/1 | CI #58 thành công tại 124159d. Lượt này không chạy E2E. |
+| 29 | 22 | Bug report | 1 / 1 | 1 | — | N22 dẫn đến chính CI #58. Chỉ có mô tả phạm vi, không có danh sách Bug ID riêng tại đây. |
+| 30 | 23 | Evidence | 1 / 1 | 1 | 1/1 | Có thông tin lần chạy và kết quả CI #58. Không đồng nhất với bộ ảnh của reviewer. |
+| 31 | — | Regression checklist | — | — | — | Nhóm không tách hàng Regression checklist. |
+| 32 | 24 | Design pattern | — | — | — | Giữ nguyên tên mẫu. Repository được ghi riêng, không ánh xạ vào MVC. |
+| 33 | 25 | Singleton | 1 / 1 | 1 | 1/1 | Có cơ chế tái sử dụng Prisma Client trong client.ts. |
+| 34 | — | MVC Architecture | — | — | — | Không có dòng MVC tương ứng. Repository ở dòng nguồn 26. |
+| 35 | — | (trống) | — | — | — | — |
+| 36 | 27 | Strategy | 1 / 1 | 1 | 1/1 | Kiểm hai chiến lược tính phí qua giao diện chung ShippingFeeStrategy. |
+| 37 | 28 | Observer | 1 / 1 | 1 | 1/1 | Kiểm cơ chế đăng ký và hủy đăng ký qua test Observer. |
+| 38 | 29 | Increment cuối | — | — | — | Mã chạy và demo có phạm vi xác minh khác nhau. |
+| 39 | 30 | Traceability matrix | 1 / 1 | 1 | 1/1 | traceability-matrix.md có thể đối chiếu với đặc tả F03–F06. |
+| 40 | 31 | Deployment Guide | 1 / 1 | 1 | 1/1 | Tài liệu triển khai tồn tại. Đã dùng hướng dẫn chạy cục bộ. |
+| 41 | 32 | Source code + Build | 1 / 1 | 1 | 1/1 | Dựng môi trường, sinh Prisma Client và chạy Next cục bộ. Không kết luận về build trên Render. |
+| 42 | 33 | Môi trường Deploy | 1 / 1 | 1 | 1/1 | Có phản hồi từ đầu mối Render khi xem. Không xác nhận SHA triển khai. |
+| 43 | 34 | DB + account | 1 / 1 | 1 | 1/1 | Đã tạo dữ liệu mẫu trong cơ sở dữ liệu thử và kiểm tra phân vai. |
+| 44 | 35 | Link demo + account | 1 / 1 | 1 | — | Có URL chạy thử. Chưa xác minh tài khoản hoặc phiên bản trên máy chủ công khai. |
+| 45 | 36 | mức độ hoàn thành theo User Story / PBI ← Mức độ đặc tả User Story theo Feature | — | — | — | Nguồn gom theo tính năng F01–F07. Xem phụ lục, không suy Done theo Sprint. |
+| 46 | — | Sprint 1 | — | — | — | Không quy đổi F01 thành Sprint 1. N3 bị chặn. |
+| 47 | — | Sprint 2 | — | — | — | Không quy đổi F02 thành Sprint 2. N3 bị chặn. |
+| 48 | 44 | Tổng hợp nhiệm vụ kỹ thuật | — | — | — | Đơn vị từng mục theo checklist. Không cộng tệp với ca kiểm thử. |
+| 49 | 45 | Xây dựng backend API ← API Route Handler (route.ts) | 1 / 1 | 1 | 1/1 | Một route.ts cho health. Không bao gồm Server Actions. |
+| 50 | 46 | Xây dựng giao diện UI ← Trang UI Next.js (page.tsx) | 17 / 17 | 17 | 4/4 | 17 page.tsx. Có đủ bốn trang đối chiếu prototype. |
+| 51 | 47 | Thiết kế cơ sở dữ liệu ← Prisma model | 8 / 8 | 8 | — | Tám model Prisma theo schema. |
+| 52 | 48 | Viết tài liệu ← Tài liệu Markdown trong docs/ | 14 / 14 | 16 | — | 16 Markdown trong docs. Riêng Product Vision và tài liệu mẫu thiết kế có trong mốc mới. |
+| 53 | 49 | Kiểm thử ← Automated test declarations (test/it) | 155 / 155 | 159 | 159/159 | Đếm lời gọi it hoặc test đầu dòng, không tính RegExp.test. Chạy 144 ca nội bộ và 15 E2E. |
+| 54 | 50 | Slide trình bày | 2 / 2 | 2 | 1/1 | Hai tệp PPTX, kiểm nội dung kịch bản Sprint 3 trang 17. |
+| 55 | 51 | Video demo | 1 / 1 | 1 | 1/1 | Video dài 657,175 giây. Xem 12 khung lấy mẫu. |
+| Ngoài mẫu | 16 | Presentation automated test declarations | 13 / 13 | 15 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 17 | Infrastructure automated test declarations | 37 / 37 | 35 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 18 | End-to-end test declarations | 15 / 15 | 15 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 26 | Repository Pattern | 1 / 1 | — | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 37 | F01 - Xác thực & hồ sơ | 3 / 3 | 3 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 38 | F02 - Nhân sự & phân tuyến | 5 / 5 | 5 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 39 | F03 - Quản lý đơn hàng | 5 / 5 | 5 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 40 | F04 - Vận hành vận chuyển | 5 / 5 | 5 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 41 | F05 - COD & báo cáo | 2 / 2 | 2 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 42 | F06 - Tra cứu công khai | 1 / 1 | 1 | — | Không có dòng riêng trong RR. |
+| Ngoài mẫu | 43 | F07 - Hub & khu vực giao | 5 / 5 | 5 | — | Không có dòng riêng trong RR. |
+
+Bản chia sẻ lược họ tên, tài khoản, phân bổ cá nhân, địa chỉ cần đăng nhập và tệp nguồn nội bộ. Bảng tám người và các địa chỉ đối chiếu được giữ trong bản cục bộ.

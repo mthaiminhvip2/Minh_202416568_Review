@@ -1,0 +1,57 @@
+{
+  "time_start": "2026-12-27T14:02:37+07:00",
+  "owner_repo": "mthaiminhvip2/Minh_202416568_Review",
+  "account": "tnam107",
+  "branch": "main",
+  "commit": "2917e9249fa804192ad9221951ae6e34b2cb0199",
+  "url": "https://github.com/mthaiminhvip2/Minh_202416568_Review/commit/2917e9249fa804192ad9221951ae6e34b2cb0199",
+  "tree": "7fc653fc0117025f7bfffba1fac7c90808aa1612",
+  "author": "tnam107",
+  "committer": "tnam107",
+  "files": {
+    "IT3180 172880 – RR - 202416568.xlsx": {
+      "github_blob": "157198fa7777ef446861622606fc2fc8814c7d0d",
+      "url": "https://github.com/mthaiminhvip2/Minh_202416568_Review/blob/2917e9249fa804192ad9221951ae6e34b2cb0199/IT3180%20172880%20%E2%80%93%20RR%20-%20202416568.xlsx",
+      "bytes": 207788,
+      "sha256_downloaded": "36a5d827112b31d7173d1bd66c696564c3e71aeda18f19d96a546cb1163505b4",
+      "sha256_final_output": "36a5d827112b31d7173d1bd66c696564c3e71aeda18f19d96a546cb1163505b4",
+      "exact_byte_match": true,
+      "sheets": [
+        "Định danh",
+        "UR - Review Record",
+        "UR - Findings",
+        "UR - Checklist",
+        "DR - Review Record",
+        "DR - Findings",
+        "DR - Checklist"
+      ]
+    },
+    "SE_08_Developer_Review_Report.md": {
+      "github_blob": "c59a06f240c551a49727d03b954b9fe234d6dee4",
+      "url": "https://github.com/mthaiminhvip2/Minh_202416568_Review/blob/2917e9249fa804192ad9221951ae6e34b2cb0199/SE_08_Developer_Review_Report.md",
+      "bytes": 106357,
+      "sha256_downloaded": "ad13c7c0ebd02ca9c4c145715520b23d36a3f66f65046593221d67850d65e848",
+      "sha256_final_output": "ad13c7c0ebd02ca9c4c145715520b23d36a3f66f65046593221d67850d65e848",
+      "exact_byte_match": true,
+      "lines": 632
+    },
+    "SE_15_User_Review_Report.md": {
+      "github_blob": "ed731b45e094206687d453cd9942159cdc464d9c",
+      "url": "https://github.com/mthaiminhvip2/Minh_202416568_Review/blob/2917e9249fa804192ad9221951ae6e34b2cb0199/SE_15_User_Review_Report.md",
+      "bytes": 88730,
+      "sha256_downloaded": "26fe74e46451571f6e8580493795f67c6c9dfda30bd33eb3909f0cda11f957a8",
+      "sha256_final_output": "26fe74e46451571f6e8580493795f67c6c9dfda30bd33eb3909f0cda11f957a8",
+      "exact_byte_match": true,
+      "lines": 533
+    }
+  },
+  "time_end": "2026-12-27T14:02:43+07:00",
+  "refs": [
+    "ref: refs/heads/main\tHEAD",
+    "2917e9249fa804192ad9221951ae6e34b2cb0199\tHEAD",
+    "2917e9249fa804192ad9221951ae6e34b2cb0199\trefs/heads/main"
+  ],
+  "files_count": 3,
+  "status": "VERIFIED",
+  "working_tree_clean": true
+}

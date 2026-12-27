@@ -1,0 +1,8 @@
+UR - Review Record {'touched': 73, 'protected': 25, 'filled_examples': 24, 'empty_examples': 0, 'links': 48, 'dates': 0, 'new_inputs': 49}
+UR - Findings {'touched': 75, 'protected': 996, 'filled_examples': 30, 'empty_examples': 3, 'links': 8, 'dates': 8, 'new_inputs': 45}
+UR - Checklist {'touched': 300, 'protected': 150, 'filled_examples': 4, 'empty_examples': 0, 'links': 67, 'dates': 0, 'new_inputs': 296}
+DR - Review Record {'touched': 48, 'protected': 18, 'filled_examples': 6, 'empty_examples': 0, 'links': 32, 'dates': 0, 'new_inputs': 42}
+DR - Findings {'touched': 33, 'protected': 996, 'filled_examples': 17, 'empty_examples': 1, 'links': 12, 'dates': 2, 'new_inputs': 16}
+DR - Checklist {'touched': 420, 'protected': 150, 'filled_examples': 4, 'empty_examples': 0, 'links': 88, 'dates': 0, 'new_inputs': 416}
+Counter({'protected': 2335, 'touched': 949, 'new_inputs': 864, 'links': 255, 'filled_examples': 85, 'dates': 10, 'empty_examples': 4}) Source occurrences 137 distinct 89 blocked 2
+Two exports match template. Zero formula overlap after expanding DR only. No online changes.

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\localedb.py", line 5, in <module>
+    print('C',c.execute("""SELECT 'Áo khoác' ILIKE 'ÁO KHOÁC', current_setting('server_version'), current_setting('lc_ctype')""").fetchone())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\venv08\Lib\site-packages\psycopg\connection.py", line 304, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedObject: unrecognized configuration parameter "lc_ctype"

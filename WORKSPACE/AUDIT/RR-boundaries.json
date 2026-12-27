@@ -1,0 +1,320 @@
+{
+ "file": "../FINAL_OUTPUT/IT3180 172880 – RR - 202416568.xlsx",
+ "at": "2026-12-27T04:35:39.722Z",
+ "tests": [
+  {
+   "sheet": "UR - Checklist",
+   "row": 24,
+   "inputs": [
+    2,
+    1,
+    3,
+    2
+   ],
+   "expected": [
+    0.5,
+    1,
+    0.6666666666666666
+   ],
+   "result": [
+    0.5,
+    1,
+    0.6666666666666666
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "UR - Checklist",
+   "row": 25,
+   "inputs": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "expected": [
+    0,
+    2,
+    0
+   ],
+   "result": [
+    0,
+    2,
+    0
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "UR - Checklist",
+   "row": 26,
+   "inputs": [
+    2,
+    null,
+    null,
+    null
+   ],
+   "expected": [
+    "",
+    "",
+    ""
+   ],
+   "result": [
+    "",
+    "",
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "UR - Checklist",
+   "row": 27,
+   "inputs": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    "",
+    0,
+    ""
+   ],
+   "result": [
+    "",
+    0,
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "UR - Checklist",
+   "row": 28,
+   "inputs": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "expected": [
+    1,
+    "SAI",
+    ""
+   ],
+   "result": [
+    1,
+    "SAI",
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "UR - Checklist",
+   "row": 29,
+   "inputs": [
+    1,
+    1,
+    2,
+    -1
+   ],
+   "expected": [
+    1,
+    "SAI",
+    ""
+   ],
+   "result": [
+    1,
+    "SAI",
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "UR - Checklist",
+   "row": 30,
+   "inputs": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "expected": [
+    0.6666666666666666,
+    0,
+    1
+   ],
+   "result": [
+    0.6666666666666666,
+    0,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "DR - Checklist",
+   "row": 24,
+   "inputs": [
+    2,
+    1,
+    3,
+    2
+   ],
+   "expected": [
+    0.5,
+    1,
+    0.6666666666666666
+   ],
+   "result": [
+    0.5,
+    1,
+    0.6666666666666666
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "DR - Checklist",
+   "row": 25,
+   "inputs": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "expected": [
+    0,
+    2,
+    0
+   ],
+   "result": [
+    0,
+    2,
+    0
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "DR - Checklist",
+   "row": 26,
+   "inputs": [
+    2,
+    null,
+    null,
+    null
+   ],
+   "expected": [
+    "",
+    "",
+    ""
+   ],
+   "result": [
+    "",
+    "",
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "DR - Checklist",
+   "row": 27,
+   "inputs": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    "",
+    0,
+    ""
+   ],
+   "result": [
+    "",
+    0,
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "DR - Checklist",
+   "row": 28,
+   "inputs": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "expected": [
+    1,
+    "SAI",
+    ""
+   ],
+   "result": [
+    1,
+    "SAI",
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "DR - Checklist",
+   "row": 29,
+   "inputs": [
+    1,
+    1,
+    2,
+    -1
+   ],
+   "expected": [
+    1,
+    "SAI",
+    ""
+   ],
+   "result": [
+    1,
+    "SAI",
+    ""
+   ],
+   "pass": true
+  },
+  {
+   "sheet": "DR - Checklist",
+   "row": 30,
+   "inputs": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "expected": [
+    0.6666666666666666,
+    0,
+    1
+   ],
+   "result": [
+    0.6666666666666666,
+    0,
+    1
+   ],
+   "pass": true
+  }
+ ],
+ "nextRows": [
+  [
+   "UR - Findings",
+   "A15:C15",
+   [
+    "",
+    "UR01",
+    "UR01-A02"
+   ]
+  ],
+  [
+   "DR - Findings",
+   "A9:C9",
+   [
+    "",
+    "DR02",
+    "DR02-01"
+   ]
+  ]
+ ]
+}

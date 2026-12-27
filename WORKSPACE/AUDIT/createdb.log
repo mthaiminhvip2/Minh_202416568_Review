@@ -1,0 +1,7 @@
+('PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit', 'review202416568', 56568)
+created dr202416568
+[('categories',), ('handovers',), ('notifications',), ('posts',), ('receive_requests',), ('reviews',), ('users',)]
+created fix202416568
+[('categories',), ('handovers',), ('notifications',), ('posts',), ('receive_requests',), ('reviews',), ('users',)]
+created ur202416568
+created urtest202416568

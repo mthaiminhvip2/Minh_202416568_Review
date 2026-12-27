@@ -1,0 +1,141 @@
+2026-12-26T21:35:14.562Z d6f3af68643c34ee9f697c58c4248b593ebc7238 159.0.8154.113 { db: 'ur202416568', ro: 'on' }
+[
+  { current_status: 'CREATED', count: '1' },
+  { current_status: 'AT_HUB', count: '1' },
+  { current_status: 'DELIVERED', count: '1' },
+  { current_status: 'FAILED_ATTEMPT', count: '1' },
+  { current_status: 'OUT_FOR_DELIVERY', count: '1' }
+]
+/orders/create http://127.0.0.1:46568/orders/create nhà, tên đường *
+3. TRỌNG LƯỢNG & KÍCH THƯỚC KIỆN HÀNG
+Khối lượng tính cước: 500 g
+Trọng lượng (gram)
+g
+Dài (cm)
+cm
+Rộng (cm)
+cm
+Cao (cm)
+cm
+PHIẾU BƯU GỬI & TÍNH CƯỚC (POS)
+Tiền Thu Hộ COD (VNĐ):
+VNĐ
+Bên thanh toán cước:
+Người nhận trả
+Người gửi trả
+Ghi chú phát hàng:
+Cước vận chuyển:
+20.000 đ
+Tiền thu hộ COD:
+0 đ
+Tổng khách phải trả:
+20.000 đ
+TẠO ĐƠN & PHÁT HÀNH (F9)
+[
+  [ 0, 'text', '', '', undefined ],
+  [ 1, 'tel', '', '', undefined ],
+  [ 2, 'text', '', '', undefined ],
+  [ 3, 'text', 'Ví dụ: Hoàng Mai Linh', '', undefined ],
+  [ 4, 'tel', 'Ví dụ: 0987654321', '', undefined ],
+  [ 5, 'text', '', '', undefined ],
+  [ 6, 'text', '', '', undefined ],
+  [ 7, 'text', '', '', undefined ],
+  [ 8, 'text', 'Số nhà 45 ngõ 12...', '', undefined ],
+  [ 9, 'text', '', 'numeric', undefined ],
+  [ 10, 'text', '', 'numeric', undefined ],
+  [ 11, 'text', '', 'numeric', undefined ],
+  [ 12, 'text', '', 'numeric', undefined ],
+  [ 13, 'text', '', 'numeric', undefined ],
+  [ 14, 'radio', '', '', undefined ],
+  [ 15, 'radio', '', '', undefined ],
+  [
+    16,
+    'textarea',
+    'Ví dụ: Cho xem hàng, gọi trước khi phát...',
+    '',
+    undefined
+  ],
+  [ 17, 'submit', undefined, '', undefined ]
+]
+/shipments/dispatch http://127.0.0.1:46568/shipments/dispatch theo Tuyến/Phường và bàn giao cho Shipper đi phát
+
+Làm Mới
+Chọn Shipper nhận hàng:
+-- Chọn nhân viên giao hàng --
+Đã chọn: 0 đơn
+Bàn Giao Xuất Kho Đi Phát
+	Mã Vận Đơn	Người Nhận & Số Điện Thoại	Địa Chỉ Chi Tiết (Phường / Tuyến)	Khối Lượng	Tiền Thu Hộ COD	Trạng Thái
+	TRK-20261029-0002	
+
+Nguyễn Tiến Dũng
+
+[test]
+
+	
+
+Cầu Giấy, Hà Nội
+
+Cầu Giấy	1.200 g	0 ₫	Đã nhập kho
+[ [ 0, 'select-one', undefined, '', 1 ] ]
+/orders http://127.0.0.1:46568/orders inh
+
+	250.000 đ	Giao thành công	Phạm Văn Giao Hàng (Shipper Tuyến 1)	
+Xem
+
+3	
+TRK-20261029-0003
+	Shop Mỹ phẩm Hàn Quốc Glow	
+
+Lê Phương Thảo
+
+	480.000 đ	Đang giao hàng	Phạm Văn Giao Hàng (Shipper Tuyến 1)	
+Xem
+
+4	
+TRK-20261029-0002
+	Công ty Cổ phần Sách Fahasa	
+
+Nguyễn Tiến Dũng
+
+	0 đ	Đã nhập kho	Chưa gán	
+Xem
+Tổng số: 4 đơn hàng
+Tổng tiền COD:
+1.580.000 đ
+Trang 1 / 1
+[
+  [
+    0,
+    'text',
+    'Tìm theo Mã vận đơn (TRK) hoặc Số điện thoại người nhận...',
+    '',
+    undefined
+  ],
+  [ 1, 'submit', undefined, '', undefined ]
+]
+/tracking http://127.0.0.1:46568/tracking aff.cg
+HUB_STAFF
+Quay lại Bảng Đơn Hàng
+Phiên làm việc: staff.cg (HUB-HAN-01 - Trạm Giao Nhận Cầu Giấy - Hà Nội)
+THEO DÕI HÀNH TRÌNH BƯU PHẨM
+
+Nhập mã vận đơn để xem chi tiết lịch sử luân chuyển kiện hàng từ bưu cục gửi đến tay người nhận
+
+TRA CỨU
+Mã gợi ý:
+TRK-20261030-15MKWY
+•
+TRK-20261030-W4TE2Q
+
+© 2026 DeliveryHub - Hệ Thống Quản Lý Bưu Cục KiotViet Design System.
+[
+  [
+    0,
+    'text',
+    'Nhập mã vận đơn (VD: TRK-20261030-15MKWY)',
+    '',
+    undefined
+  ],
+  [ 1, 'submit', undefined, '', undefined ]
+]
+FINISHED 0 { PASS: 0, FAIL: 0, BLOCKED: 0 }

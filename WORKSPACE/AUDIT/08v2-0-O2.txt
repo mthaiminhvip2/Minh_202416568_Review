@@ -1,0 +1,93 @@
+Product Vision
+Mỗi món đồ còn dùng được đều tìm được người cần nó, qua một lượt trao tặng minh bạch, an toàn và đáng tin.
+Website trao tặng đồ từ thiện của Nhóm 8 kết nối người có đồ dư với người đang cần, trong cùng khu vực, hoàn toàn miễn phí. Sản phẩm đi cùng người dùng từ lúc đăng đồ đến lúc bàn giao xong và đánh giá lẫn nhau.
+Vấn đề cần giải quyết
+Đồ cũ còn tốt bị bỏ phí vì người cho và người cần không tìm thấy nhau, hoặc không tin nhau đủ để trao nhận.
+Phân tán: đồ tặng được rao trên nhóm mạng xã hội, bài trôi nhanh, không lọc được theo loại đồ hay khu vực.
+Lộn xộn khi chọn người nhận: người cho nhận hàng chục tin nhắn riêng, khó so sánh, không có cách báo kết quả cho người không được chọn.
+Thiếu niềm tin: không biết đối phương có đến nhận thật, có trao thật hay không; không có lịch sử hay đánh giá để tham khảo.
+Lộ thông tin cá nhân: số điện thoại, địa chỉ phải công khai ngay từ đầu, trước khi hai bên thống nhất trao nhận.
+Người dùng mục tiêu
+Sản phẩm phục vụ ba nhóm, trong đó người cho và người nhận là cùng một tài khoản đổi vai theo từng lượt.
+Nhóm
+Họ là ai
+Điều họ cần
+Người cho
+Gia đình, sinh viên, người chuyển nhà có đồ dư còn dùng được
+Đăng nhanh, chọn được người nhận phù hợp, trao xong gọn gàng
+Người nhận
+Người có hoàn cảnh khó khăn, sinh viên, người cần đồ dùng thiết yếu
+Tìm đúng món gần mình, biết rõ yêu cầu được duyệt hay chưa
+Quản trị viên
+Thành viên vận hành nền tảng
+Khóa tài khoản vi phạm, ẩn bài và đánh giá không phù hợp, quản lý danh mục
+Khách chưa đăng nhập vẫn xem được danh sách và chi tiết bài đăng, để thấy giá trị trước khi đăng ký.
+Giải pháp và giá trị cốt lõi
+Sản phẩm biến việc cho đồ thành một quy trình có trạng thái rõ ràng, thay cho chuỗi tin nhắn rời rạc:
+Người cho đăng món đồ, bài ở trạng thái còn đồ.
+Người cần tìm theo từ khóa, danh mục, khu vực rồi gửi yêu cầu kèm lời nhắn.
+Người cho xem mọi yêu cầu ở một chỗ, chấp nhận một người; bài chuyển sang đã giữ.
+Hai bên thấy liên hệ của nhau, thống nhất thời gian, địa điểm bàn giao.
+Người cho xác nhận đã trao; bài chuyển sang đã trao, các yêu cầu còn lại tự bị từ chối.
+Hai bên chấm sao cho nhau; điểm hiện trên hồ sơ công khai.
+Bốn giá trị cốt lõi:
+Minh bạch: ai cũng biết món đồ và yêu cầu của mình đang ở bước nào; mỗi thay đổi đều có thông báo.
+Công bằng: người cho chọn dựa trên lời nhắn và lịch sử của người xin, không phải ai nhắn trước.
+Riêng tư: email, số điện thoại, địa chỉ chỉ lộ cho đúng người được chọn, chỉ khi đã chấp nhận.
+Đáng tin: đánh giá hai chiều và kiểm duyệt của admin giữ cộng đồng sạch.
+Tính năng chính
+Tính năng chia thành bảy nhóm, bám theo hành trình của một món đồ.
+Nhóm
+Tính năng
+Tài khoản và hồ sơ
+Đăng ký, đăng nhập, xem và sửa hồ sơ, xem bài mình đã đăng
+Bài đăng
+Đăng, sửa, xóa bài; cập nhật trạng thái còn đồ, đã giữ, đã trao
+Tìm kiếm
+Tìm theo từ khóa; lọc theo danh mục, khu vực, trạng thái
+Xin nhận và xét duyệt
+Gửi yêu cầu kèm lời nhắn, hủy yêu cầu; chủ bài chấp nhận, từ chối, hủy giữ đồ
+Bàn giao
+Xem liên hệ của đối phương, ghi thời gian và địa điểm, xác nhận đã trao, lịch sử trao nhận
+Thông báo và đánh giá
+Thông báo cho yêu cầu mới, kết quả duyệt, thay đổi bàn giao, đánh giá mới; chấm 1–5 sao kèm nhận xét; hồ sơ công khai có điểm trung bình
+Quản trị
+Khóa, mở khóa tài khoản; ẩn, hiện bài và đánh giá kèm lý do; thêm, đổi tên danh mục
+Điểm khác biệt
+So với việc rao tặng trên nhóm mạng xã hội hay chợ đồ cũ, sản phẩm khác ở chỗ nó quản lý cả lượt trao nhận, không chỉ bài đăng.
+Khía cạnh
+Nhóm mạng xã hội
+Sản phẩm này
+Tìm đồ
+Cuộn bài, tìm thủ công
+Lọc theo danh mục, khu vực, trạng thái
+Chọn người nhận
+Tin nhắn riêng lẻ, ai nhanh người đó được
+Danh sách yêu cầu có lời nhắn, chủ bài chọn một người
+Người không được chọn
+Thường không được báo
+Tự nhận thông báo từ chối, kèm lý do nếu có
+Thông tin liên hệ
+Công khai từ đầu
+Chỉ lộ cho người được chấp nhận
+Niềm tin
+Không có lịch sử
+Số lượt cho và nhận, điểm sao, phân bố đánh giá
+Kiểm soát vi phạm
+Phụ thuộc admin nhóm
+Khóa tài khoản, ẩn bài, ẩn đánh giá có lý do
+Sản phẩm không thu phí, không mua bán và không trung gian vận chuyển: hai bên tự gặp nhau để bàn giao.
+Phạm vi và lộ trình
+Phiên bản hiện tại gồm 52 user story chia ba sprint, đủ một vòng trao nhận trọn vẹn từ đăng bài đến đánh giá.
+Sprint
+Phạm vi
+Số user story
+Sprint 3
+Thông báo, đánh giá hai chiều, chức năng admin
+21
+Sprint 2
+Hồ sơ, tìm kiếm, yêu cầu nhận đồ, xét duyệt, bàn giao
+22
+Sprint 1
+Tài khoản và quản lý bài đăng
+9

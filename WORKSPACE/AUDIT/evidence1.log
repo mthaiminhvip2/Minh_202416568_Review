@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+seeded15 26 ℹ duration_ms 8252.9078
+e2e15 9 ℹ duration_ms 1915.3251
+frontend-icu 21   ✓ Form validation follows field limits and rejects unsafe image URLs
+pytest-icu 88 ================= 87 passed, 2 warnings in 100.24s (0:01:40) ==================
+system-icu 156 155/155 test case đạt. Kết quả: ..\AUDIT\icu-02-system-test-results.md
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\evidence.py", line 73, in <module>
+    if __name__=='__main__':gen()
+                            ^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\evidence.py", line 69, in gen
+    write(out/'Logs'/(prefix+'-SUITES.txt'),'\n'.join(logs2))
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\evidence.py", line 27, in write
+    if isinstance(v,str):v=clean(v);scan(v);v=(v.strip()+'\n').encode('utf8')
+                                    ^^^^^^^
+  File "C:\Projects\Trần Thái Minh\WORKSPACE\tools\evidence.py", line 24, in scan
+    if re.search(pat,v):raise ValueError('RESTRICTED '+pat)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: RESTRICTED (?i)(?:[a-z]:\\|\.env\b|bearer\s+\S+|https?://localhost|authorization:|cookie[=:]|password\s*[:=]|postgres(?:ql)?://|access_token=|api[_-]?key=|-----BEGIN [A-Z ]*PRIVATE KEY)

@@ -1,0 +1,11 @@
+2026-12-27T10:54:45+07:00 Trần Thái Minh 3
+2026-12-27T10:54:47+07:00 Evidence_Index 1
+Verify 1 of 1
+2026-12-27T10:54:49+07:00 Evidence_Index/EVIDENCE_MANIFEST.md True 
+Verified 76 / 76 missing 0
+ConvertFrom-Json: 
+Line |
+   2 |  … ntent AUDIT/drive.json -Raw -Encoding UTF8 | ConvertFrom-Json).files. …
+     |                                                 ~~~~~~~~~~~~~~~~
+     | The provided JSON includes a property whose name is an empty string, this is only supported using the -AsHashTable switch.
+

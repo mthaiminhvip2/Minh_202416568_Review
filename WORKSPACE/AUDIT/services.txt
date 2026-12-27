@@ -1,0 +1,8 @@
+PG 56568 PID 16852 AUDIT/postgres.log
+Postgres 56568 PID 11092 AUDIT/postgres.log 2026-12-27T04:13:27.4455750+07:00
+api-dr-202416568 46569 PID 18408 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\api-dr-202416568-041738 -m uvicorn app.main:app --host 127.0.0.1 --port 46569
+web-dr-202416568 46570 PID 17796 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\web-dr-202416568-041738 -u ..\..\tools\static08.py 46570
+ur202416568 46568 PID 24016 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\ur202416568-041738 node_modules/next/dist/bin/next dev --webpack -H 127.0.0.1 -p 46568
+ur202416568 46568 PID 17068 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\ur202416568-042000 node_modules/next/dist/bin/next dev --webpack -H 127.0.0.1 -p 46568
+api-fix-202416568 46571 PID 19820 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\api-fix-202416568-042938 -m uvicorn app.main:app --host 127.0.0.1 --port 46571
+web-fix-202416568 46572 PID 33440 C:\Projects\Trần Thái Minh\WORKSPACE\AUDIT\web-fix-202416568-042938 -u ..\..\tools\static08.py 46572

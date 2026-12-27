@@ -1,0 +1,8 @@
+C (False, '16.16', 'C')
+[('default', 'd'), ('und-x-icu', 'i'), ('vi-x-icu', 'i'), ('vi-VN-x-icu', 'i')]
+drvn202416568 LOCALE_PROVIDER=icu ICU_LOCALE='vi-VN'
+drvn202416568 (True, 'C')
+[('categories',), ('handovers',), ('notifications',), ('posts',), ('receive_requests',), ('reviews',), ('users',)]
+fixvn202416568 LOCALE_PROVIDER=icu ICU_LOCALE='vi-VN'
+fixvn202416568 (True, 'C')
+[('categories',), ('handovers',), ('notifications',), ('posts',), ('receive_requests',), ('reviews',), ('users',)]
